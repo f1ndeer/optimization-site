@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WinOptimizer — Строгая 3D Оптимизация Windows 10 & 11</title>
+    <meta name="description" content="Бескомпромиссная оптимизация Windows: 26 твиков реестра, отключение 18 фоновых служб, устранение микрофризов и чистый OLED Black режим.">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+    <!-- Шрифт Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS Стили: Чистый глубокий черный (Pure Black OLED) + 3D Анимации -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/sections.css">
+
+    <!-- Three.js CDN для интерактивной WebGL 3D Сцены -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <!-- Фоновый WebGL 3D холст (CPU Core Die, Data Bus Rings, Particle Streams) -->
+    <div id="webgl-canvas-container"></div>
+    <div class="bg-grid-lines" aria-hidden="true"></div>
+
+    <!-- ============ ШАПКА ============ -->
+    <header class="header" id="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span>
+                <span>WinOptimizer</span>
+            </a>
+
+            <nav class="nav" id="nav">
+                <a href="tweaks.html" class="nav__link">Твики (26)</a>
+                <a href="services.html" class="nav__link">Службы (18)</a>
+                <a href="benchmarks.html" class="nav__link">Тесты & FPS</a>
+                <a href="guides.html" class="nav__link">Гайды (15)</a>
+                <a href="download.html" class="nav__link">Скачать</a>
+            </nav>
+
+            <a href="download.html" class="btn btn--small btn--white">Скачать v2.0</a>
+
+            <button class="burger" id="burger" aria-label="Меню">
+                <span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="top" class="perspective-stage">
+
+        <!-- ============ СЕКЦИЯ 1: HERO (Прилёт слева и справа) ============ -->
+        <section class="section hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <!-- Синхронный прилёт СЛЕВА -->
+                    <div class="fly-in-left">
+                        <span class="badge-tag">
+                            <span class="badge-dot"></span>
+                            WINDOWS 10 & 11 · 64-BIT PRO
+                        </span>
+
+                        <h1 class="hero-title">
+                            Чистая система.<br>
+                            Максимум FPS.
+                        </h1>
+
+                        <p class="hero-desc">
+                            Никакой лишней мишуры. Отключение 18 фоновых служб, 26 проверенных твиков реестра, 
+                            снятие сетевого троттлинга и чистый OLED Black режим без микрофризов.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a href="download.html" class="btn btn--white">Скачать бесплатно</a>
+                            <a href="#comparison" class="btn btn--outline">Сравнение До и После ↓</a>
+                            <a href="#gallery" class="btn btn--outline">Скриншоты</a>
+                        </div>
+                    </div>
+
+                    <!-- Синхронный прилёт СПРАВА с 3D Tilt -->
+                    <div class="fly-in-right">
+                        <div class="hero-window-mockup card-3d-tilt img-zoom-hover" data-lightbox="assets/images/preview-dashboard.svg" data-title="WinOptimizer Pro Suite v2.0">
+                            <div class="mockup-bar">
+                                <span class="mockup-dot"></span>
+                                <span class="mockup-dot"></span>
+                                <span class="mockup-dot"></span>
+                                <span class="mockup-title">winoptimizer_engine.exe</span>
+                            </div>
+                            <div class="mockup-body">
+                                <div class="mockup-stats-row">
+                                    <div class="mockup-stat-box">
+                                        <div class="mockup-stat-label">СЛУЖБЫ</div>
+                                        <div class="mockup-stat-val">18 стоп</div>
+                                    </div>
+                                    <div class="mockup-stat-box">
+                                        <div class="mockup-stat-label">ТВИКИ</div>
+                                        <div class="mockup-stat-val">26 активны</div>
+                                    </div>
+                                    <div class="mockup-stat-box">
+                                        <div class="mockup-stat-label">ОЗУ</div>
+                                        <div class="mockup-stat-val">+2.8 ГБ</div>
+                                    </div>
+                                </div>
+                                <div class="mockup-console">
+                                    <div>[STATUS] <span class="ok">✔</span> MMCSS Gaming Priority: 8 (MAX)</div>
+                                    <div>[STATUS] <span class="ok">✔</span> NetworkThrottlingIndex: FFFFFFFF</div>
+                                    <div>[STATUS] <span class="ok">✔</span> Xbox GameDVR фоновый захват: ВЫКЛ</div>
+                                    <div>[STATUS] <span class="ok">✔</span> Режим обоев: Pure OLED Black</div>
+                                    <div><span class="t">Ready for competitive gaming. Нажмите для зума.</span></div>
+                                </div>
+                            </div>
+                            <div class="img-zoom-badge">🔍 Увеличить скриншот</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ СЕКЦИЯ: ИНТЕРАКТИВНОЕ СРАВНЕНИЕ ДО / ПОСЛЕ (BEFORE-AFTER SLIDER) ============ -->
+        <section class="section section--alt" id="comparison">
+            <div class="container">
+                <div class="section-head fly-in-left">
+                    <span class="badge-tag">ИНТЕРАКТИВНОЕ СРАВНЕНИЕ</span>
+                    <h2 class="section-title">Сравните фреймтайм: Сток vs Оптимизация</h2>
+                    <p class="section-text">
+                        Перемещайте разделитель мышью или пальцем, чтобы в деталях увидеть ликвидацию статтеров, 
+                        освобождение оперативной памяти и снижение задержки ввода.
+                    </p>
+                </div>
+
+                <div class="before-after-container fly-in-depth">
+                    <!-- Задний слой: ПОСЛЕ ОПТИМИЗАЦИИ (Изумрудный, ровный) -->
+                    <div class="before-after-slide">
+                        <img src="assets/images/preview-after-opt.svg" alt="После оптимизации WinOptimizer">
+                        <div class="before-after-label before-after-label--after">ПОСЛЕ: WINOPTIMIZER</div>
+                    </div>
+
+                    <!-- Передний слой со сдвигом: ДО ОПТИМИЗАЦИИ (Красный, спайки) -->
+                    <div class="before-after-overlay">
+                        <div class="before-after-overlay-inner">
+                            <img src="assets/images/preview-before-stock.svg" alt="До оптимизации Сток Windows">
+                            <div class="before-after-label before-after-label--before">ДО: СТОК WINDOWS</div>
+                        </div>
+                    </div>
+
+                    <!-- Ползунок-разделитель -->
+                    <div class="before-after-handle" title="Тяните для сравнения">
+                        <div class="before-after-handle-btn">◀ ▶</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ СЕКЦИЯ: ГАЛЕРЕЯ СКРИНШОТОВ С 3D КАРУСЕЛЬЮ ============ -->
+        <section class="section" id="gallery">
+            <div class="container">
+                <div class="section-head section-head--center fly-in-depth">
+                    <span class="badge-tag">ВИЗУАЛЬНЫЙ ТУР</span>
+                    <h2 class="section-title">Интерфейс и замеры производительности</h2>
+                    <p class="section-text" style="margin-inline: auto;">
+                        Плавные переходы экранов программы. Нажмите на любой скриншот для полноэкранного просмотра.
+                    </p>
+                </div>
+
+                <div class="gallery-showcase fly-in-depth" style="margin-top: 36px;">
+                    <div class="gallery-stage">
+                        <!-- Слайд 1 -->
+                        <div class="gallery-slide is-active" data-lightbox="assets/images/preview-dashboard.svg" data-title="Главная панель WinOptimizer Engine v2.0">
+                            <img src="assets/images/preview-dashboard.svg" alt="WinOptimizer Dashboard">
+                        </div>
+                        <!-- Слайд 2 -->
+                        <div class="gallery-slide" data-lightbox="assets/images/preview-benchmarks.svg" data-title="Сравнение 1% Low FPS в играх">
+                            <img src="assets/images/preview-benchmarks.svg" alt="Тесты и бенчмарки FPS">
+                        </div>
+                        <!-- Слайд 3 -->
+                        <div class="gallery-slide" data-lightbox="assets/images/preview-tweaks.svg" data-title="Матрица 26 системных твиков">
+                            <img src="assets/images/preview-tweaks.svg" alt="Твики реестра и QoS">
+                        </div>
+                        <!-- Слайд 4 -->
+                        <div class="gallery-slide" data-lightbox="assets/images/preview-after-opt.svg" data-title="Идеально выровненный фреймтайм">
+                            <img src="assets/images/preview-after-opt.svg" alt="Фреймтайм 6.2 мс">
+                        </div>
+                        <!-- Слайд 5 -->
+                        <div class="gallery-slide" data-lightbox="assets/images/preview-services.svg" data-title="Менеджер 18 фоновых служб">
+                            <img src="assets/images/preview-services.svg" alt="Службы Windows">
+                        </div>
+                    </div>
+
+                    <div class="gallery-caption-bar">
+                        <div>
+                            <div class="gallery-caption-title" id="gallery-caption-title">Панель WinOptimizer Engine v2.0</div>
+                            <div class="gallery-caption-sub" id="gallery-caption-sub">Мониторинг ядер процессора, ОЗУ и статуса DPC в реальном времени</div>
+                        </div>
+                        <div class="gallery-nav-controls">
+                            <button class="gallery-btn gallery-btn--prev" aria-label="Предыдущий слайд">◀</button>
+                            <button class="gallery-btn gallery-btn--next" aria-label="Следующий слайд">▶</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Миниатюры для быстрого переключения слайдов -->
+                <div class="gallery-thumbs fly-in-depth">
+                    <div class="gallery-thumb is-active" title="Главная панель">
+                        <img src="assets/images/preview-dashboard.svg" alt="Превью 1">
+                    </div>
+                    <div class="gallery-thumb" title="Бенчмарки игр">
+                        <img src="assets/images/preview-benchmarks.svg" alt="Превью 2">
+                    </div>
+                    <div class="gallery-thumb" title="Матрица твиков">
+                        <img src="assets/images/preview-tweaks.svg" alt="Превью 3">
+                    </div>
+                    <div class="gallery-thumb" title="Фреймтайм кадра">
+                        <img src="assets/images/preview-after-opt.svg" alt="Превью 4">
+                    </div>
+                    <div class="gallery-thumb" title="Службы Windows">
+                        <img src="assets/images/preview-services.svg" alt="Превью 5">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ СЕКЦИЯ 2: ИНТЕРАКТИВНЫЙ РЕНТГЕН (Слева список, Справа экран) ============ -->
+        <section class="section section--alt" id="inspector">
+            <div class="container">
+                <div class="section-head fly-in-left">
+                    <span class="badge-tag">ИНТЕРАКТИВНЫЙ РЕНТГЕН</span>
+                    <h2 class="section-title">Наведите курсор для проверки компонента</h2>
+                    <p class="section-text">
+                        При наведении на системный компонент слева экран справа моментально 
+                        показывает точные изменения в реестре и измеряемый эффект.
+                    </p>
+                </div>
+
+                <div class="inspector-layout">
+                    <!-- Прилетает СЛЕВА -->
+                    <div class="inspector-list fly-in-left">
+                        <div class="inspector-item is-selected" data-inspect="gamedvr">
+                            <div class="inspector-item-head">
+                                <span>Xbox GameDVR & Фоновая запись</span>
+                                <span class="hover-hint">Инспектировать →</span>
+                            </div>
+                            <div class="inspector-item-sub">Скрытый захват экрана Windows, добавляющий инпут-лаг в играх.</div>
+                        </div>
+
+                        <div class="inspector-item" data-inspect="mmcss">
+                            <div class="inspector-item-head">
+                                <span>MMCSS Multimedia Scheduler</span>
+                                <span class="hover-hint">Инспектировать →</span>
+                            </div>
+                            <div class="inspector-item-sub">Резервирование 20% ресурсов процессора Windows под системные задачи.</div>
+                        </div>
+
+                        <div class="inspector-item" data-inspect="nagle">
+                            <div class="inspector-item-head">
+                                <span>Алгоритм Нейгла (TCPNoDelay)</span>
+                                <span class="hover-hint">Инспектировать →</span>
+                            </div>
+                            <div class="inspector-item-sub">Задержка сетевых пакетов перед отправкой — главная причина скачков пинга.</div>
+                        </div>
+
+                        <div class="inspector-item" data-inspect="sysmain">
+                            <div class="inspector-item-head">
+                                <span>Службы SysMain & Windows Search</span>
+                                <span class="hover-hint">Инспектировать →</span>
+                            </div>
+                            <div class="inspector-item-sub">Постоянное фоновое индексирование SSD во время открытых миров в играх.</div>
+                        </div>
+                    </div>
+
+                    <!-- Прилетает СПРАВА с 3D эффектом -->
+                    <div class="inspector-screen fly-in-right card-3d-tilt">
+                        <div class="screen-header">
+                            <span class="screen-title" id="inspector-screen-title">XBOX GAMEDVR & APP CAPTURE</span>
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                                <button class="btn-copy-code" id="btn-copy-inspector" data-copy='reg add "HKCU\System\GameConfigStore" /v GameDVR_Enabled /t REG_DWORD /d 0 /f'>📋 Копировать .bat</button>
+                                <span class="badge-tag" style="background: transparent;">LIVE INSPECT</span>
+                            </div>
+                        </div>
+
+                        <div class="screen-body">
+                            <div class="screen-big-val" id="inspector-screen-big">0 ms Delay</div>
+                            <div class="screen-sub-val" id="inspector-screen-sub">Фоновая запись экрана полностью отключена</div>
+                        </div>
+
+                        <div class="screen-code-block" id="inspector-screen-code">reg add "HKCU\System\GameConfigStore" /v GameDVR_Enabled /t REG_DWORD /d 0 /f</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ СЕКЦИЯ 3: ВОЗМОЖНОСТИ (Каскадный 3D прилёт) ============ -->
+        <section class="section" id="features">
+            <div class="container">
+                <div class="section-head fly-in-left">
+                    <span class="badge-tag">АРСЕНАЛ ОПТИМИЗАЦИИ</span>
+                    <h2 class="section-title">Наведите на карточку для скрытых деталей</h2>
+                    <p class="section-text">
+                        Каждый блок хранит в себе конкретные цифры и технические детали — просто наведите мышь.
+                    </p>
+                </div>
+
+                <div class="features-grid stagger-3d-grid">
+                    <!-- Карточка 1 -->
+                    <article class="feature-card hover-expand-card card-3d-tilt">
+                        <div>
+                            <div class="feature-top">
+                                <span class="feature-icon">⚡</span>
+                                <span class="feature-stat-badge">26 ТВЕАКОВ</span>
+                            </div>
+                            <h3 class="feature-title">Приоритет GPU и CPU</h3>
+                            <p class="feature-desc">Перевод планировщика Windows в режим максимальной отдачи для игрового процесса.</p>
+                        </div>
+                        <div class="feature-hover-payload hover-secret-info">
+                            <div class="feature-meta-row"><span>SystemResponsiveness:</span> <span class="feature-meta-val">0 (Было 20)</span></div>
+                            <div class="feature-meta-row"><span>GPU Priority:</span> <span class="feature-meta-val">8 (Максимум)</span></div>
+                            <div class="feature-meta-row"><span>Фоновые задержки:</span> <span class="feature-meta-val">-12..18%</span></div>
+                        </div>
+                    </article>
+
+                    <!-- Карточка 2 -->
+                    <article class="feature-card hover-expand-card card-3d-tilt">
+                        <div>
+                            <div class="feature-top">
+                                <span class="feature-icon">🌐</span>
+                                <span class="feature-stat-badge">ПИНГ И СЕТЬ</span>
+                            </div>
+                            <h3 class="feature-title">Снятие сетевого троттлинга</h3>
+                            <p class="feature-desc">Отключение встроенного лимита пакетов Windows при голосовых чатах и стриминге.</p>
+                        </div>
+                        <div class="feature-hover-payload hover-secret-info">
+                            <div class="feature-meta-row"><span>ThrottlingIndex:</span> <span class="feature-meta-val">0xFFFFFFFF</span></div>
+                            <div class="feature-meta-row"><span>TCPNoDelay:</span> <span class="feature-meta-val">1 (Включен)</span></div>
+                            <div class="feature-meta-row"><span>Потери пакетов:</span> <span class="feature-meta-val">Устранены</span></div>
+                        </div>
+                    </article>
+
+                    <!-- Карточка 3 -->
+                    <article class="feature-card hover-expand-card card-3d-tilt">
+                        <div>
+                            <div class="feature-top">
+                                <span class="feature-icon">🧹</span>
+                                <span class="feature-stat-badge">ПАМЯТЬ & ОЗУ</span>
+                            </div>
+                            <h3 class="feature-title">Сброс Working Set</h3>
+                            <p class="feature-desc">Мгновенная выгрузка застрявших страниц неактивных фоновых программ из физической ОЗУ.</p>
+                        </div>
+                        <div class="feature-hover-payload hover-secret-info">
+                            <div class="feature-meta-row"><span>Освобождение ОЗУ:</span> <span class="feature-meta-val">1.2 - 3.8 ГБ</span></div>
+                            <div class="feature-meta-row"><span>Вызов WinAPI:</span> <span class="feature-meta-val">EmptyWorkingSet</span></div>
+                            <div class="feature-meta-row"><span>Безопасность:</span> <span class="feature-meta-val">100% нативная</span></div>
+                        </div>
+                    </article>
+
+                    <!-- Карточка 4 -->
+                    <article class="feature-card hover-expand-card card-3d-tilt">
+                        <div>
+                            <div class="feature-top">
+                                <span class="feature-icon">⬛</span>
+                                <span class="feature-stat-badge">OLED BLACK</span>
+                            </div>
+                            <h3 class="feature-title">Чистый черный режим</h3>
+                            <p class="feature-desc">Смена обоев рабочего стола на глубокий черный цвет с сохранением исходных обоев в резерв.</p>
+                        </div>
+                        <div class="feature-hover-payload hover-secret-info">
+                            <div class="feature-meta-row"><span>Нагрузка DWM GPU:</span> <span class="feature-meta-val">Снижена до 0.1%</span></div>
+                            <div class="feature-meta-row"><span>Память видеокарты:</span> <span class="feature-meta-val">-350 МБ VRAM</span></div>
+                            <div class="feature-meta-row"><span>Возврат обоев:</span> <span class="feature-meta-val">В 1 клик</span></div>
+                        </div>
+                    </article>
+
+                    <!-- Карточка 5 -->
+                    <article class="feature-card hover-expand-card card-3d-tilt">
+                        <div>
+                            <div class="feature-top">
+                                <span class="feature-icon">🛡</span>
+                                <span class="feature-stat-badge">БЕЗОПАСНОСТЬ</span>
+                            </div>
+                            <h3 class="feature-title">Точка восстановления</h3>
+                            <p class="feature-desc">Создание контрольной точки Windows перед запуском любых системных изменений.</p>
+                        </div>
+                        <div class="feature-hover-payload hover-secret-info">
+                            <div class="feature-meta-row"><span>Резервная копия:</span> <span class="feature-meta-val">System Restore</span></div>
+                            <div class="feature-meta-row"><span>Службы:</span> <span class="feature-meta-val">До ребута</span></div>
+                            <div class="feature-meta-row"><span>Журнал изменений:</span> <span class="feature-meta-val">Пошаговый</span></div>
+                        </div>
+                    </article>
+
+                    <!-- Карточка 6 -->
+                    <article class="feature-card hover-expand-card card-3d-tilt">
+                        <div>
+                            <div class="feature-top">
+                                <span class="feature-icon">📚</span>
+                                <span class="feature-stat-badge">БАЗА ЗНАНИЙ</span>
+                            </div>
+                            <h3 class="feature-title">15 гайдов по разгону</h3>
+                            <p class="feature-desc">Глубокие руководства по настройке BIOS, XMP, ReBAR, драйверов GPU и игровых ноутбуков.</p>
+                        </div>
+                        <div class="feature-hover-payload hover-secret-info">
+                            <div class="feature-meta-row"><span>Быстрые ссылки:</span> <span class="feature-meta-val">ms-settings & cpl</span></div>
+                            <div class="feature-meta-row"><span>Диагностика:</span> <span class="feature-meta-val">Статтеры и вылеты</span></div>
+                            <div class="feature-meta-row"><span>Доступ:</span> <span class="feature-meta-val">Внутри софта</span></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ СЕКЦИЯ 4: СТЕНД И OLED BLACK (Вылет из 3D глубины) ============ -->
+        <section class="section section--alt" id="simulator">
+            <div class="container">
+                <div class="section-head fly-in-left">
+                    <span class="badge-tag">ИНТЕРАКТИВНЫЙ СТЕНД</span>
+                    <h2 class="section-title">Проверьте работу функции OLED Black и бенчмарка</h2>
+                    <p class="section-text">
+                        Нажмите кнопки на стенде, чтобы увидеть переключение режима обоев и сглаживание графика кадра.
+                    </p>
+                </div>
+
+                <div class="sim-black-box fly-in-depth card-3d-tilt">
+                    <div class="sim-top-bar">
+                        <div class="sim-btn-row">
+                            <button class="sim-action-btn" id="btn-sim-run">Тест: Оптимизировать</button>
+                            <button class="sim-action-btn" id="btn-sim-oled">Обои OLED Black</button>
+                        </div>
+                        <div class="badge-tag">
+                            РЕЖИМ: <span id="sim-wall-status" style="margin-left: 6px; color: #ffffff;">Windows Stock (По умолчанию)</span>
+                        </div>
+                    </div>
+
+                    <div class="sim-two-col">
+                        <!-- График фреймтайма -->
+                        <div class="sim-graph-card">
+                            <div class="sim-graph-header">
+                                <span style="color: var(--text-muted);">ВРЕМЯ КАДРА (FRAMETIME В РЕАЛЬНОМ ВРЕМЕНИ)</span>
+                                <div>
+                                    <span id="sim-fps-num" style="color: #ffffff; font-weight: 700;">72 FPS</span> · 
+                                    <span id="sim-ms-num" style="color: var(--text-muted);">13.8 ms</span>
+                                </div>
+                            </div>
+                            <div class="sim-canvas-container">
+                                <canvas id="sim-bench-canvas"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Консоль статуса -->
+                        <div class="sim-status-card">
+                            <div class="sim-console-lines" id="sim-console-text">
+                                <div>[00:00:00] Готов к проверке...</div>
+                                <div>[00:00:00] Нажмите «Тест: Оптимизировать» для симуляции сглаживания кадра</div>
+                            </div>
+                            <div style="font-size: 12px; color: var(--text-dim); margin-top: 14px;">
+                                * При оптимизации график устраняет случайные спайки (статтеры) и держит ровную задержку.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ СЕКЦИЯ 5: ПЕРЕХОДЫ НА ДРУГИЕ СТРАНИЦЫ ============ -->
+        <section class="section" id="pages-preview">
+            <div class="container">
+                <div class="section-head section-head--center fly-in-depth">
+                    <span class="badge-tag">РАЗДЕЛЫ ПОРТАЛА</span>
+                    <h2 class="section-title">Исследуйте детальные базы данных</h2>
+                    <p class="section-text" style="margin-inline: auto;">
+                        Переходите в отдельные страницы сайта с подробными таблицами твиков, служб и замеров FPS.
+                    </p>
+                </div>
+
+                <div class="benchmarks-grid stagger-3d-grid" style="margin-top: 36px;">
+                    <a href="tweaks.html" class="benchmark-card card-3d-tilt">
+                        <div class="feature-icon">🛠</div>
+                        <h3 class="bench-game-title">Каталог 26 Твиков</h3>
+                        <p class="feature-desc">Полный перечень всех системных твиков реестра с разбивкой по 5 категориям, фильтрами и поиском.</p>
+                        <span class="hover-hint" style="margin-top: 18px; display: inline-block;">Открыть базу твиков →</span>
+                    </a>
+
+                    <a href="services.html" class="benchmark-card card-3d-tilt">
+                        <div class="feature-icon">⚙</div>
+                        <h3 class="bench-game-title">База 18 Фоновых Служб</h3>
+                        <p class="feature-desc">Подробный анализ SysMain, DiagTrack, WSearch: сколько ОЗУ освобождает и почему безопасно глушить.</p>
+                        <span class="hover-hint" style="margin-top: 18px; display: inline-block;">Открыть базу служб →</span>
+                    </a>
+
+                    <a href="benchmarks.html" class="benchmark-card card-3d-tilt">
+                        <div class="feature-icon">📊</div>
+                        <h3 class="bench-game-title">Тесты & Замеры FPS</h3>
+                        <p class="feature-desc">Сравнение 1% Low FPS и DPC Latency в CS2, Valorant, Cyberpunk 2077, Warzone и Apex Legends.</p>
+                        <span class="hover-hint" style="margin-top: 18px; display: inline-block;">Смотреть графики →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ СЕКЦИЯ: ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР ПРИРОСТА FPS ============ -->
+        <section class="section section--alt" id="calculator">
+            <div class="container">
+                <div class="section-head fly-in-left">
+                    <span class="badge-tag">ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР</span>
+                    <h2 class="section-title">Рассчитайте прирост FPS и отклика для вашего ПК</h2>
+                    <p class="section-text">
+                        Выберите желаемые модули оптимизации и наблюдайте расчетный расчет прироста 1% Low FPS, 
+                        сокращения системного DPC-инпутлага и объема освобождаемой памяти.
+                    </p>
+                </div>
+
+                <div class="calc-card fly-in-depth" id="opt-calculator">
+                    <div>
+                        <!-- Пресеты -->
+                        <div class="calc-preset-bar">
+                            <span style="font-size: 13px; color: var(--text-dim); align-self: center; margin-right: 6px;">Быстрый пресет:</span>
+                            <button class="calc-preset-btn is-active" data-preset="all">⚡ Киберспорт (Максимум FPS)</button>
+                            <button class="calc-preset-btn" data-preset="gaming">🎮 Игры + Стриминг</button>
+                            <button class="calc-preset-btn" data-preset="safe">🛡 100% Безопасный</button>
+                        </div>
+
+                        <!-- Чекбоксы компонентов -->
+                        <div class="calc-options-list">
+                            <label class="calc-option-item">
+                                <input type="checkbox" class="calc-check" data-fps="14" data-lat="36" data-ram="200" data-type="gaming" data-safe="true" checked>
+                                <div class="calc-option-info">
+                                    <div class="calc-option-title">MMCSS Multimedia Scheduling (GPU Priority 8)</div>
+                                    <div class="calc-option-sub">Выделяет 100% процессорных квантов активной игре вместо системных задач</div>
+                                </div>
+                            </label>
+
+                            <label class="calc-option-item">
+                                <input type="checkbox" class="calc-check" data-fps="9" data-lat="28" data-ram="120" data-type="gaming" data-safe="true" checked>
+                                <div class="calc-option-info">
+                                    <div class="calc-option-title">Отключение Xbox GameDVR & AppCapture</div>
+                                    <div class="calc-option-sub">Убирает скрытую буферизацию кадров и задержку мыши</div>
+                                </div>
+                            </label>
+
+                            <label class="calc-option-item">
+                                <input type="checkbox" class="calc-check" data-fps="7" data-lat="34" data-ram="80" data-type="network" data-safe="true" checked>
+                                <div class="calc-option-info">
+                                    <div class="calc-option-title">TCPNoDelay & Снятие NetworkThrottlingIndex</div>
+                                    <div class="calc-option-sub">Мгновенный сброс сетевых пакетов без накопления буфера и джиттера</div>
+                                </div>
+                            </label>
+
+                            <label class="calc-option-item">
+                                <input type="checkbox" class="calc-check" data-fps="8" data-lat="24" data-ram="1200" data-type="services" data-safe="true" checked>
+                                <div class="calc-option-info">
+                                    <div class="calc-option-title">Остановка 18 фоновых служб (SysMain, DiagTrack, WSearch)</div>
+                                    <div class="calc-option-sub">Ликвидация фонового чтения SSD и возврат более 1.2 ГБ ОЗУ</div>
+                                </div>
+                            </label>
+
+                            <label class="calc-option-item">
+                                <input type="checkbox" class="calc-check" data-fps="5" data-lat="12" data-ram="1300" data-type="memory" data-safe="true" checked>
+                                <div class="calc-option-info">
+                                    <div class="calc-option-title">Сброс Working Set неактивных процессов</div>
+                                    <div class="calc-option-sub">Выгрузка застрявших страниц браузера и системных утилит из физической памяти</div>
+                                </div>
+                            </label>
+
+                            <label class="calc-option-item">
+                                <input type="checkbox" class="calc-check" data-fps="3" data-lat="6" data-ram="350" data-type="oled" data-safe="true" checked>
+                                <div class="calc-option-info">
+                                    <div class="calc-option-title">Режим OLED Pure Black Desktop</div>
+                                    <div class="calc-option-sub">Снижение нагрузки DWM видеокарты и экономия 350 МБ видеопамяти</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Панель результатов расчёта -->
+                    <div class="calc-stats-panel">
+                        <div style="font-size: 13px; font-weight: 700; color: #ffffff; letter-spacing: 0.04em;">ПРОГНОЗ ЭФФЕКТА:</div>
+
+                        <div class="calc-stat-metric">
+                            <span class="calc-metric-label">Прирост 1% Low FPS</span>
+                            <span class="calc-metric-val" id="calc-fps-val">+46%</span>
+                        </div>
+
+                        <div class="calc-stat-metric">
+                            <span class="calc-metric-label">Системный DPC-инпутлаг</span>
+                            <span class="calc-metric-val" id="calc-latency-val">8.2 µs</span>
+                        </div>
+
+                        <div class="calc-stat-metric">
+                            <span class="calc-metric-label">Возврат физической ОЗУ</span>
+                            <span class="calc-metric-val" id="calc-ram-val">+3.25 ГБ</span>
+                        </div>
+
+                        <div class="calc-stat-metric" style="border-bottom: none; padding-bottom: 0;">
+                            <span class="calc-metric-label">Индекс стабильности</span>
+                            <span class="calc-metric-val" id="calc-score-val" style="color: #ffffff;">99%</span>
+                        </div>
+
+                        <a href="download.html" class="btn btn--white" style="margin-top: 12px; width: 100%;">Применить в WinOptimizer v2.0 →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ СЕКЦИЯ 6: FAQ ============ -->
+        <section class="section section--alt" id="faq">
+            <div class="container">
+                <div class="section-head section-head--center fly-in-depth">
+                    <span class="badge-tag">ВОПРОСЫ И ОТВЕТЫ</span>
+                    <h2 class="section-title">Частые вопросы</h2>
+                </div>
+
+                <div class="faq-box fly-in-depth" style="max-width: 800px; margin: 0 auto;">
+                    <div class="faq-row">
+                        <div class="faq-header">
+                            <span>Это безопасно для системы?</span>
+                            <span class="faq-symbol">+</span>
+                        </div>
+                        <div class="faq-body">
+                            Да. Все изменения на 100% обратимы. Перед началом оптимизации программа предлагает создать точку восстановления Windows, а службы останавливаются только на текущий сеанс до перезагрузки.
+                        </div>
+                    </div>
+
+                    <div class="faq-row">
+                        <div class="faq-header">
+                            <span>Как вернуть стандартные обои после режима OLED Black?</span>
+                            <span class="faq-symbol">+</span>
+                        </div>
+                        <div class="faq-body">
+                            Программа автоматически сохраняет путь к вашим исходным обоям. Одной кнопкой «Восстановить всё» ваши прежние обои моментально возвращаются на рабочий стол.
+                        </div>
+                    </div>
+
+                    <div class="faq-row">
+                        <div class="faq-header">
+                            <span>Зачем нужны права администратора?</span>
+                            <span class="faq-symbol">+</span>
+                        </div>
+                        <div class="faq-body">
+                            Остановка системных служб (SysMain, DiagTrack) и запись параметров MMCSS в реестр HKLM требуют повышенных прав UAC.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ СЕКЦИЯ 7: СКАЧАТЬ CTA (Вылет из глубины) ============ -->
+        <section class="section" id="download">
+            <div class="container">
+                <div class="cta-box fly-in-depth card-3d-tilt">
+                    <h2 class="section-title">Готовы ускорить Windows?</h2>
+                    <p class="section-text" style="margin-inline: auto; max-width: 500px;">
+                        Бесплатно. Без мусорных установщиков и скрытых процессов. Windows 10 & 11 (64-bit).
+                    </p>
+                    <div class="hero-actions" style="justify-content: center; margin-top: 32px;">
+                        <a href="download.html" class="btn btn--white">Скачать WinOptimizer v2.0 (.exe)</a>
+                        <a href="https://github.com" target="_blank" class="btn btn--outline">GitHub репозиторий</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============ ПОДВАЛ ============ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span>WinOptimizer</span>
+                </a>
+                <nav class="footer-nav">
+                    <a href="tweaks.html">Твики (26)</a>
+                    <a href="services.html">Службы (18)</a>
+                    <a href="benchmarks.html">Тесты FPS</a>
+                    <a href="guides.html">Гайды</a>
+                    <a href="download.html">Скачать</a>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <span>© <span id="year"></span> WinOptimizer. Строгая оптимизация без компромиссов.</span>
+                <span>Все изменения обратимы. Создавайте точку восстановления.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипты: 3D сцена Three.js + Главный интерактивный движок -->
+    <script src="js/three-scene.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

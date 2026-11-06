@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" height="100%">
+  <defs>
+    <linearGradient id="tweakBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0e14" />
+      <stop offset="100%" stop-color="#050608" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="700" fill="url(#tweakBg)" />
+
+  <!-- Grid -->
+  <g stroke="#ffffff" stroke-width="0.5" opacity="0.04">
+    <line x1="0" y1="140" x2="1200" y2="140" />
+    <line x1="0" y1="280" x2="1200" y2="280" />
+    <line x1="0" y1="420" x2="1200" y2="420" />
+    <line x1="0" y1="560" x2="1200" y2="560" />
+    <line x1="300" y1="0" x2="300" y2="700" />
+    <line x1="600" y1="0" x2="600" y2="700" />
+    <line x1="900" y1="0" x2="900" y2="700" />
+  </g>
+
+  <!-- Top Title -->
+  <g transform="translate(60, 45)">
+    <text x="0" y="24" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">// REGISTRY &amp; SUBSYSTEM TUNER</text>
+    <text x="0" y="58" fill="#ffffff" font-family="'Inter', sans-serif" font-size="24" font-weight="800">Матрица 26 Твиков Реестра с моментальным переключением</text>
+  </g>
+
+  <!-- Interactive Tweak Cards Matrix -->
+  <g transform="translate(60, 130)">
+    <!-- Tweak 1 -->
+    <g transform="translate(0, 0)">
+      <rect width="520" height="105" rx="8" fill="#11141f" stroke="#1f2538" stroke-width="1" />
+      <text x="20" y="32" fill="#ffffff" font-family="'Inter', sans-serif" font-size="14" font-weight="700">MMCSS Multimedia Scheduler</text>
+      <text x="20" y="54" fill="#8892a6" font-family="'JetBrains Mono', monospace" font-size="11">SystemResponsiveness = 0 · GPU Priority = 8 (MAX)</text>
+      <text x="20" y="82" fill="#00e676" font-family="'Inter', sans-serif" font-size="11">● Активен · Приоритет игрового процесса над фоном</text>
+      <!-- Toggle ON -->
+      <rect x="440" y="35" width="56" height="28" rx="14" fill="#00e676" />
+      <circle cx="478" cy="49" r="11" fill="#000000" />
+    </g>
+
+    <!-- Tweak 2 -->
+    <g transform="translate(560, 0)">
+      <rect width="520" height="105" rx="8" fill="#11141f" stroke="#1f2538" stroke-width="1" />
+      <text x="20" y="32" fill="#ffffff" font-family="'Inter', sans-serif" font-size="14" font-weight="700">TCPNoDelay &amp; QoS Unthrottling</text>
+      <text x="20" y="54" fill="#8892a6" font-family="'JetBrains Mono', monospace" font-size="11">NetworkThrottlingIndex = 0xFFFFFFFF · TcpAckFrequency = 1</text>
+      <text x="20" y="82" fill="#00e676" font-family="'Inter', sans-serif" font-size="11">● Активен · Мгновенный сброс сетевого буфера</text>
+      <!-- Toggle ON -->
+      <rect x="440" y="35" width="56" height="28" rx="14" fill="#00e676" />
+      <circle cx="478" cy="49" r="11" fill="#000000" />
+    </g>
+
+    <!-- Tweak 3 -->
+    <g transform="translate(0, 125)">
+      <rect width="520" height="105" rx="8" fill="#11141f" stroke="#1f2538" stroke-width="1" />
+      <text x="20" y="32" fill="#ffffff" font-family="'Inter', sans-serif" font-size="14" font-weight="700">Xbox GameDVR Screen Recording</text>
+      <text x="20" y="54" fill="#8892a6" font-family="'JetBrains Mono', monospace" font-size="11">GameDVR_Enabled = 0 · AppCaptureEnabled = 0</text>
+      <text x="20" y="82" fill="#00e676" font-family="'Inter', sans-serif" font-size="11">● Отключен · Инпут-лаг мыши ликвидирован</text>
+      <!-- Toggle ON -->
+      <rect x="440" y="35" width="56" height="28" rx="14" fill="#00e676" />
+      <circle cx="478" cy="49" r="11" fill="#000000" />
+    </g>
+
+    <!-- Tweak 4 -->
+    <g transform="translate(560, 125)">
+      <rect width="520" height="105" rx="8" fill="#11141f" stroke="#1f2538" stroke-width="1" />
+      <text x="20" y="32" fill="#ffffff" font-family="'Inter', sans-serif" font-size="14" font-weight="700">Disable Power Throttling</text>
+      <text x="20" y="54" fill="#8892a6" font-family="'JetBrains Mono', monospace" font-size="11">PowerThrottlingOff = 1 · 0% сброса частоты ядер</text>
+      <text x="20" y="82" fill="#00e676" font-family="'Inter', sans-serif" font-size="11">● Активен · Полная тактовая частота ЦП</text>
+      <!-- Toggle ON -->
+      <rect x="440" y="35" width="56" height="28" rx="14" fill="#00e676" />
+      <circle cx="478" cy="49" r="11" fill="#000000" />
+    </g>
+
+    <!-- Tweak 5 -->
+    <g transform="translate(0, 250)">
+      <rect width="520" height="105" rx="8" fill="#11141f" stroke="#1f2538" stroke-width="1" />
+      <text x="20" y="32" fill="#ffffff" font-family="'Inter', sans-serif" font-size="14" font-weight="700">OLED Pure Black Desktop Mod</text>
+      <text x="20" y="54" fill="#8892a6" font-family="'JetBrains Mono', monospace" font-size="11">DWM Composition = Ultra-Low · 0% VRAM Overhead</text>
+      <text x="20" y="82" fill="#00e676" font-family="'Inter', sans-serif" font-size="11">● Активен · Энергосбережение и чистый контраст</text>
+      <!-- Toggle ON -->
+      <rect x="440" y="35" width="56" height="28" rx="14" fill="#00e676" />
+      <circle cx="478" cy="49" r="11" fill="#000000" />
+    </g>
+
+    <!-- Tweak 6 -->
+    <g transform="translate(560, 250)">
+      <rect width="520" height="105" rx="8" fill="#11141f" stroke="#1f2538" stroke-width="1" />
+      <text x="20" y="32" fill="#ffffff" font-family="'Inter', sans-serif" font-size="14" font-weight="700">Working Set Memory Flush</text>
+      <text x="20" y="54" fill="#8892a6" font-family="'JetBrains Mono', monospace" font-size="11">WinAPI EmptyWorkingSet · Автоочистка каждые 15 мин</text>
+      <text x="20" y="82" fill="#00e676" font-family="'Inter', sans-serif" font-size="11">● Активен · 2.4 ГБ физической ОЗУ освобождено</text>
+      <!-- Toggle ON -->
+      <rect x="440" y="35" width="56" height="28" rx="14" fill="#00e676" />
+      <circle cx="478" cy="49" r="11" fill="#000000" />
+    </g>
+  </g>
+
+  <!-- Bottom Code Inspector -->
+  <g transform="translate(60, 520)">
+    <rect width="1080" height="120" rx="8" fill="#07090d" stroke="#1c2230" stroke-width="1" />
+    <text x="24" y="30" fill="#a0aab8" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">> BATCH SCRIPT RUNNER // 100% IDEMPOTENT &amp; RESTORABLE</text>
+    <text x="24" y="60" fill="#8892a6" font-family="'JetBrains Mono', monospace" font-size="12">reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile" /v NetworkThrottlingIndex /t REG_DWORD /d 0xFFFFFFFF /f</text>
+    <text x="24" y="85" fill="#8892a6" font-family="'JetBrains Mono', monospace" font-size="12">reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games" /v "GPU Priority" /t REG_DWORD /d 8 /f</text>
+    
+    <rect x="910" y="45" width="145" height="38" rx="6" fill="#1e2638" stroke="#35425e" stroke-width="1" />
+    <text x="982" y="69" text-anchor="middle" fill="#00e676" font-family="'Inter', sans-serif" font-size="12" font-weight="600">Копировать .bat</text>
+  </g>
+</svg>

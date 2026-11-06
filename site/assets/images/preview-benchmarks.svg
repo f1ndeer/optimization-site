@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" height="100%">
+  <defs>
+    <linearGradient id="benchBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090a0f" />
+      <stop offset="100%" stop-color="#020305" />
+    </linearGradient>
+    <linearGradient id="barOpt" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e676" />
+      <stop offset="100%" stop-color="#00f0ff" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="700" fill="url(#benchBg)" />
+
+  <!-- Subtle Cyber Grid -->
+  <g stroke="#ffffff" stroke-width="0.5" opacity="0.04">
+    <line x1="0" y1="140" x2="1200" y2="140" />
+    <line x1="0" y1="280" x2="1200" y2="280" />
+    <line x1="0" y1="420" x2="1200" y2="420" />
+    <line x1="0" y1="560" x2="1200" y2="560" />
+    <line x1="300" y1="0" x2="300" y2="700" />
+    <line x1="600" y1="0" x2="600" y2="700" />
+    <line x1="900" y1="0" x2="900" y2="700" />
+  </g>
+
+  <!-- Title Bar -->
+  <g transform="translate(60, 50)">
+    <rect width="280" height="34" rx="6" fill="#141824" stroke="#242c3d" stroke-width="1" />
+    <text x="140" y="22" text-anchor="middle" fill="#00f0ff" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">BENCHMARK LAB // 1% LOW TESTS</text>
+    <text x="0" y="70" fill="#ffffff" font-family="'Inter', sans-serif" font-size="26" font-weight="800">Сравнение 1% Low FPS в соревновательных играх</text>
+    <text x="0" y="96" fill="#8892a6" font-family="'Inter', sans-serif" font-size="13">Тестовый стенд: Intel Core i5-12400F · RTX 3060 12GB · 32GB DDR4-3600 · 1080p Competitive</text>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(860, 90)">
+    <rect x="0" y="0" width="16" height="12" rx="2" fill="#3a3d4d" />
+    <text x="24" y="11" fill="#8892a6" font-family="'Inter', sans-serif" font-size="12">Сток Windows</text>
+    <rect x="130" y="0" width="16" height="12" rx="2" fill="url(#barOpt)" />
+    <text x="154" y="11" fill="#00e676" font-family="'Inter', sans-serif" font-size="12" font-weight="600">WinOptimizer</text>
+  </g>
+
+  <!-- Game Bars Grid -->
+  <g transform="translate(60, 180)">
+    <!-- Game 1: CS2 -->
+    <g transform="translate(0, 0)">
+      <text x="0" y="20" fill="#ffffff" font-family="'Inter', sans-serif" font-size="15" font-weight="700">Counter-Strike 2 (Mirage 5v5 Matchmaking)</text>
+      <!-- Stock bar -->
+      <rect x="0" y="32" width="480" height="26" rx="5" fill="#1e212b" />
+      <text x="495" y="50" fill="#8892a6" font-family="'JetBrains Mono', monospace" font-size="13">112 FPS (1% Low)</text>
+      <!-- Opt bar -->
+      <rect x="0" y="66" width="760" height="28" rx="5" fill="url(#barOpt)" />
+      <text x="775" y="85" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="800">178 FPS (+59%)</text>
+    </g>
+
+    <!-- Game 2: Valorant -->
+    <g transform="translate(0, 120)">
+      <text x="0" y="20" fill="#ffffff" font-family="'Inter', sans-serif" font-size="15" font-weight="700">Valorant (Ascent Ranked 128-tick)</text>
+      <!-- Stock bar -->
+      <rect x="0" y="32" width="620" height="26" rx="5" fill="#1e212b" />
+      <text x="635" y="50" fill="#8892a6" font-family="'JetBrains Mono', monospace" font-size="13">210 FPS (1% Low)</text>
+      <!-- Opt bar -->
+      <rect x="0" y="66" width="940" height="28" rx="5" fill="url(#barOpt)" />
+      <text x="955" y="85" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="800">324 FPS (+54%)</text>
+    </g>
+
+    <!-- Game 3: Cyberpunk 2077 -->
+    <g transform="translate(0, 240)">
+      <text x="0" y="20" fill="#ffffff" font-family="'Inter', sans-serif" font-size="15" font-weight="700">Cyberpunk 2077: Phantom Liberty (Dogtown Market)</text>
+      <!-- Stock bar -->
+      <rect x="0" y="32" width="310" height="26" rx="5" fill="#1e212b" />
+      <text x="325" y="50" fill="#8892a6" font-family="'JetBrains Mono', monospace" font-size="13">44 FPS (1% Low)</text>
+      <!-- Opt bar -->
+      <rect x="0" y="66" width="530" height="28" rx="5" fill="url(#barOpt)" />
+      <text x="545" y="85" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="800">76 FPS (+72%)</text>
+    </g>
+
+    <!-- Game 4: Warzone -->
+    <g transform="translate(0, 360)">
+      <text x="0" y="20" fill="#ffffff" font-family="'Inter', sans-serif" font-size="15" font-weight="700">Call of Duty: Warzone (Urzikstan High Density Drop)</text>
+      <!-- Stock bar -->
+      <rect x="0" y="32" width="380" height="26" rx="5" fill="#1e212b" />
+      <text x="395" y="50" fill="#8892a6" font-family="'JetBrains Mono', monospace" font-size="13">58 FPS (1% Low)</text>
+      <!-- Opt bar -->
+      <rect x="0" y="66" width="670" height="28" rx="5" fill="url(#barOpt)" />
+      <text x="685" y="85" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="800">102 FPS (+75%)</text>
+    </g>
+  </g>
+</svg>

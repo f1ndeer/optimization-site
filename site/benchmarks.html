@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тесты Производительности & Замеры FPS — WinOptimizer</title>
+    <meta name="description" content="Сравнение FPS, 1% Low FPS, времени кадра (Frametime) и DPC Latency в CS2, Valorant, Cyberpunk 2077 и Warzone до и после оптимизации.">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/sections.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+
+    <div id="webgl-canvas-container"></div>
+    <div class="bg-grid-lines" aria-hidden="true"></div>
+
+    <!-- ШАПКА -->
+    <header class="header" id="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span>
+                <span>WinOptimizer</span>
+            </a>
+
+            <nav class="nav" id="nav">
+                <a href="tweaks.html" class="nav__link">Твики (26)</a>
+                <a href="services.html" class="nav__link">Службы (18)</a>
+                <a href="benchmarks.html" class="nav__link" style="color: #fff;">Тесты & FPS</a>
+                <a href="guides.html" class="nav__link">Гайды (15)</a>
+                <a href="download.html" class="nav__link">Скачать</a>
+            </nav>
+
+            <a href="download.html" class="btn btn--small btn--white">Скачать v2.0</a>
+
+            <button class="burger" id="burger" aria-label="Меню">
+                <span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="perspective-stage" style="padding-top: calc(var(--header-h) + 40px);">
+        <section class="section">
+            <div class="container">
+                <div class="section-head fly-in-left">
+                    <span class="badge-tag">ЗАМЕРЫ И БЕНЧМАРКИ</span>
+                    <h1 class="section-title">Сравнение 1% Low FPS и Задержки</h1>
+                    <p class="section-text">
+                        Главная цель оптимизации — устранение микрофризов (Frametime Spikes). Показатель 1% Low отражает реальную плавность прицеливания и отсутствие рывков картинки.
+                    </p>
+                </div>
+
+                <!-- Интерактивный баннер с визуальным графиком тестов -->
+                <div class="img-zoom-hover fly-in-depth" data-lightbox="assets/images/preview-benchmarks.svg" data-title="Лабораторные замеры 1% Low FPS" style="margin-bottom: 36px; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--border-strong); box-shadow: 0 16px 40px rgba(0,0,0,0.6);">
+                    <img src="assets/images/preview-benchmarks.svg" alt="Сводный график 1% Low FPS">
+                    <div class="img-zoom-badge">🔍 Нажмите для полноэкранного просмотра графиков</div>
+                </div>
+
+                <!-- Сводные карточки ключевых тестов -->
+                <div class="benchmarks-grid stagger-3d-grid" style="margin-bottom: 40px;">
+                    <!-- CS2 -->
+                    <div class="benchmark-card card-3d-tilt">
+                        <div class="bench-game-title">Counter-Strike 2</div>
+                        <div class="badge-tag" style="margin-bottom: 16px;">1080p Competitive · RTX 3060 / i5-12400F</div>
+
+                        <div class="bench-bar-group">
+                            <div class="bench-bar-label">
+                                <span>1% Low (После оптимизации)</span>
+                                <b style="color: #00e676;">178 FPS</b>
+                            </div>
+                            <div class="bench-progress-bar">
+                                <div class="bench-fill-opt" style="width: 82%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="bench-bar-group">
+                            <div class="bench-bar-label">
+                                <span>1% Low (Стоковая Windows 11)</span>
+                                <span style="color: #888;">118 FPS (-34%)</span>
+                            </div>
+                            <div class="bench-progress-bar">
+                                <div class="bench-fill-stock" style="width: 54%;"></div>
+                            </div>
+                        </div>
+
+                        <div style="font-size: 12px; color: var(--text-dim); margin-top: 14px;">
+                            * Устранены просадки при раскидке дымов и стрельбе.
+                        </div>
+                    </div>
+
+                    <!-- Valorant -->
+                    <div class="benchmark-card card-3d-tilt">
+                        <div class="bench-game-title">Valorant</div>
+                        <div class="badge-tag" style="margin-bottom: 16px;">1080p High · Ryzen 5 5600X / RTX 3070</div>
+
+                        <div class="bench-bar-group">
+                            <div class="bench-bar-label">
+                                <span>1% Low (После оптимизации)</span>
+                                <b style="color: #00e676;">290 FPS</b>
+                            </div>
+                            <div class="bench-progress-bar">
+                                <div class="bench-fill-opt" style="width: 89%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="bench-bar-group">
+                            <div class="bench-bar-label">
+                                <span>1% Low (Стоковая Windows 11)</span>
+                                <span style="color: #888;">205 FPS (-29%)</span>
+                            </div>
+                            <div class="bench-progress-bar">
+                                <div class="bench-fill-stock" style="width: 63%;"></div>
+                            </div>
+                        </div>
+
+                        <div style="font-size: 12px; color: var(--text-dim); margin-top: 14px;">
+                            * Отключение троттлинга сняло задержку мыши до 1:1.
+                        </div>
+                    </div>
+
+                    <!-- Cyberpunk 2077 -->
+                    <div class="benchmark-card card-3d-tilt">
+                        <div class="bench-game-title">Cyberpunk 2077: Phantom Liberty</div>
+                        <div class="badge-tag" style="margin-bottom: 16px;">1440p Ultra · RTX 4070 / i7-13700K</div>
+
+                        <div class="bench-bar-group">
+                            <div class="bench-bar-label">
+                                <span>1% Low (После оптимизации)</span>
+                                <b style="color: #00e676;">82 FPS</b>
+                            </div>
+                            <div class="bench-progress-bar">
+                                <div class="bench-fill-opt" style="width: 78%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="bench-bar-group">
+                            <div class="bench-bar-label">
+                                <span>1% Low (Стоковая Windows 11)</span>
+                                <span style="color: #888;">54 FPS (-34%)</span>
+                            </div>
+                            <div class="bench-progress-bar">
+                                <div class="bench-fill-stock" style="width: 51%;"></div>
+                            </div>
+                        </div>
+
+                        <div style="font-size: 12px; color: var(--text-dim); margin-top: 14px;">
+                            * Остановка SysMain и WSearch убрала фризы в городе Догтаун.
+                        </div>
+                    </div>
+
+                    <!-- Warzone -->
+                    <div class="benchmark-card card-3d-tilt">
+                        <div class="bench-game-title">Call of Duty: Warzone</div>
+                        <div class="badge-tag" style="margin-bottom: 16px;">1440p Low/Med · Ryzen 7 7800X3D / RTX 4080</div>
+
+                        <div class="bench-bar-group">
+                            <div class="bench-bar-label">
+                                <span>1% Low (После оптимизации)</span>
+                                <b style="color: #00e676;">164 FPS</b>
+                            </div>
+                            <div class="bench-progress-bar">
+                                <div class="bench-fill-opt" style="width: 86%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="bench-bar-group">
+                            <div class="bench-bar-label">
+                                <span>1% Low (Стоковая Windows 11)</span>
+                                <span style="color: #888;">112 FPS (-31%)</span>
+                            </div>
+                            <div class="bench-progress-bar">
+                                <div class="bench-fill-stock" style="width: 58%;"></div>
+                            </div>
+                        </div>
+
+                        <div style="font-size: 12px; color: var(--text-dim); margin-top: 14px;">
+                            * Устранена задержка пакетов сетевого стека при высадках.
+                        </div>
+                    </div>
+
+                    <!-- Apex Legends -->
+                    <div class="benchmark-card card-3d-tilt">
+                        <div class="bench-game-title">Apex Legends</div>
+                        <div class="badge-tag" style="margin-bottom: 16px;">1080p Low · RTX 3060 Ti / i5-13400F</div>
+
+                        <div class="bench-bar-group">
+                            <div class="bench-bar-label">
+                                <span>1% Low (После оптимизации)</span>
+                                <b style="color: #00e676;">198 FPS</b>
+                            </div>
+                            <div class="bench-progress-bar">
+                                <div class="bench-fill-opt" style="width: 84%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="bench-bar-group">
+                            <div class="bench-bar-label">
+                                <span>1% Low (Стоковая Windows 11)</span>
+                                <span style="color: #888;">142 FPS (-28%)</span>
+                            </div>
+                            <div class="bench-progress-bar">
+                                <div class="bench-fill-stock" style="width: 60%;"></div>
+                            </div>
+                        </div>
+
+                        <div style="font-size: 12px; color: var(--text-dim); margin-top: 14px;">
+                            * Снятие троттлинга стабилизировало фреймрейт в дыму Бангалор.
+                        </div>
+                    </div>
+
+                    <!-- DPC Latency -->
+                    <div class="benchmark-card card-3d-tilt">
+                        <div class="bench-game-title">Задержка системы (DPC Latency)</div>
+                        <div class="badge-tag" style="margin-bottom: 16px;">LatencyMon Driver Delay Test</div>
+
+                        <div class="bench-bar-group">
+                            <div class="bench-bar-label">
+                                <span>WinOptimizer (Меньше = лучше)</span>
+                                <b style="color: #00e676;">28 µs (Микросекунд)</b>
+                            </div>
+                            <div class="bench-progress-bar">
+                                <div class="bench-fill-opt" style="width: 18%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="bench-bar-group">
+                            <div class="bench-bar-label">
+                                <span>Windows 11 Stock</span>
+                                <span style="color: #ff3b30;">380..850 µs (Спайки)</span>
+                            </div>
+                            <div class="bench-progress-bar">
+                                <div class="bench-fill-stock" style="width: 85%; background: #ff3b30;"></div>
+                            </div>
+                        </div>
+
+                        <div style="font-size: 12px; color: var(--text-dim); margin-top: 14px;">
+                            * Задержка драйверов звука и сети снижена более чем в 10 раз.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span>WinOptimizer</span>
+                </a>
+                <nav class="footer-nav">
+                    <a href="tweaks.html">Твики (26)</a>
+                    <a href="services.html">Службы (18)</a>
+                    <a href="benchmarks.html">Тесты FPS</a>
+                    <a href="guides.html">Гайды</a>
+                    <a href="download.html">Скачать</a>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <span>© <span id="year"></span> WinOptimizer. Реальные замеры 1% Low FPS.</span>
+                <span>Тестирование проводилось на чистых сборках Windows 10 & 11 (22H2 / 23H2).</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/three-scene.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

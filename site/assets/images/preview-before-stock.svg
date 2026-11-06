@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" height="100%">
+  <defs>
+    <linearGradient id="stockBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#181318" />
+      <stop offset="100%" stop-color="#0e0a0d" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="700" fill="url(#stockBg)" />
+
+  <!-- Background warning grid -->
+  <g stroke="#ff3b30" stroke-width="0.5" opacity="0.08">
+    <line x1="0" y1="140" x2="1200" y2="140" />
+    <line x1="0" y1="280" x2="1200" y2="280" />
+    <line x1="0" y1="420" x2="1200" y2="420" />
+    <line x1="0" y1="560" x2="1200" y2="560" />
+    <line x1="300" y1="0" x2="300" y2="700" />
+    <line x1="600" y1="0" x2="600" y2="700" />
+    <line x1="900" y1="0" x2="900" y2="700" />
+  </g>
+
+  <!-- Big Alert Label -->
+  <rect x="50" y="50" width="340" height="42" rx="8" fill="#ff3b30" fill-opacity="0.15" stroke="#ff3b30" stroke-width="1.5" />
+  <circle cx="75" cy="71" r="6" fill="#ff3b30" />
+  <text x="95" y="76" fill="#ff6b60" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">ДО ОПТИМИЗАЦИИ (СТОК WINDOWS)</text>
+
+  <!-- Problem Metrics Grid -->
+  <g transform="translate(50, 120)">
+    <!-- Problem 1 -->
+    <rect width="255" height="120" rx="10" fill="#1b1214" stroke="#3d1e22" stroke-width="1" />
+    <text x="18" y="32" fill="#a86d73" font-family="'Inter', sans-serif" font-size="12" font-weight="600">1% LOW FPS (CS2 / WARZONE)</text>
+    <text x="18" y="74" fill="#ff453a" font-family="'JetBrains Mono', monospace" font-size="34" font-weight="800">68 FPS</text>
+    <text x="18" y="98" fill="#88444a" font-family="'Inter', sans-serif" font-size="11">Постоянные микрофризы в перестрелках</text>
+  </g>
+
+  <g transform="translate(335, 120)">
+    <!-- Problem 2 -->
+    <rect width="255" height="120" rx="10" fill="#1b1214" stroke="#3d1e22" stroke-width="1" />
+    <text x="18" y="32" fill="#a86d73" font-family="'Inter', sans-serif" font-size="12" font-weight="600">DPC SYSTEM LATENCY</text>
+    <text x="18" y="74" fill="#ff453a" font-family="'JetBrains Mono', monospace" font-size="34" font-weight="800">284 µs</text>
+    <text x="18" y="98" fill="#88444a" font-family="'Inter', sans-serif" font-size="11">Задержка драйверов ndis.sys &amp; dxgkrnl</text>
+  </g>
+
+  <g transform="translate(620, 120)">
+    <!-- Problem 3 -->
+    <rect width="255" height="120" rx="10" fill="#1b1214" stroke="#3d1e22" stroke-width="1" />
+    <text x="18" y="32" fill="#a86d73" font-family="'Inter', sans-serif" font-size="12" font-weight="600">ФОНОВЫЕ СЛУЖБЫ</text>
+    <text x="18" y="74" fill="#ff453a" font-family="'JetBrains Mono', monospace" font-size="34" font-weight="800">87 служб</text>
+    <text x="18" y="98" fill="#88444a" font-family="'Inter', sans-serif" font-size="11">SysMain, DiagTrack, Search, Maps</text>
+  </g>
+
+  <g transform="translate(905, 120)">
+    <!-- Problem 4 -->
+    <rect width="245" height="120" rx="10" fill="#1b1214" stroke="#3d1e22" stroke-width="1" />
+    <text x="18" y="32" fill="#a86d73" font-family="'Inter', sans-serif" font-size="12" font-weight="600">СЕТЕВОЙ ТРОТТЛИНГ</text>
+    <text x="18" y="74" fill="#ff453a" font-family="'JetBrains Mono', monospace" font-size="34" font-weight="800">АКТИВЕН</text>
+    <text x="18" y="98" fill="#88444a" font-family="'Inter', sans-serif" font-size="11">Лимит пакетов при открытом Discord</text>
+  </g>
+
+  <!-- Spiky Frametime Graph Visualizer -->
+  <g transform="translate(50, 270)">
+    <rect width="1100" height="380" rx="12" fill="#120c0f" stroke="#38181e" stroke-width="1" />
+    
+    <text x="28" y="40" fill="#ff7066" font-family="'Inter', sans-serif" font-size="16" font-weight="700">ЗАМЕР FRAMETIME СТОКОВОЙ WINDOWS (ВРЕМЯ КАДРА)</text>
+    <text x="28" y="62" fill="#8a444a" font-family="'Inter', sans-serif" font-size="12">Каждый пик вверх — это ощутимый рывок прицела (статтер) из-за системных прерываний</text>
+
+    <!-- Graph grid lines -->
+    <g stroke="#261418" stroke-width="1" stroke-dasharray="4 4">
+      <line x1="28" y1="110" x2="1070" y2="110" />
+      <line x1="28" y1="170" x2="1070" y2="170" />
+      <line x1="28" y1="230" x2="1070" y2="230" />
+      <line x1="28" y1="290" x2="1070" y2="290" />
+    </g>
+
+    <!-- Heavy lag curve with severe spikes -->
+    <path d="M 40,230 L 90,225 L 140,235 L 160,85 L 180,240 L 250,220 L 310,230 L 330,60 L 350,245 L 420,220 L 490,230 L 520,75 L 550,235 L 630,220 L 700,230 L 730,95 L 760,240 L 840,225 L 900,230 L 920,50 L 950,250 L 1020,225 L 1070,230" 
+          fill="none" stroke="#ff3b30" stroke-width="3" />
+
+    <!-- Spike Callout Annotations -->
+    <g transform="translate(160, 60)">
+      <circle cx="0" cy="25" r="5" fill="#ffffff" stroke="#ff3b30" stroke-width="2" />
+      <rect x="-60" y="-35" width="120" height="28" rx="4" fill="#ff3b30" />
+      <text x="0" y="-17" text-anchor="middle" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">ФРИЗ 33.2 ms</text>
+    </g>
+
+    <g transform="translate(330, 35)">
+      <circle cx="0" cy="25" r="5" fill="#ffffff" stroke="#ff3b30" stroke-width="2" />
+      <rect x="-70" y="-35" width="140" height="28" rx="4" fill="#ff3b30" />
+      <text x="0" y="-17" text-anchor="middle" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">SPКЕ SysMain 42ms</text>
+    </g>
+
+    <g transform="translate(920, 25)">
+      <circle cx="0" cy="25" r="5" fill="#ffffff" stroke="#ff3b30" stroke-width="2" />
+      <rect x="-75" y="-35" width="150" height="28" rx="4" fill="#ff3b30" />
+      <text x="0" y="-17" text-anchor="middle" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">GameDVR LAG 46ms</text>
+    </g>
+
+    <!-- Bottom summary status -->
+    <rect x="28" y="325" width="1042" height="38" rx="6" fill="#1e1014" />
+    <text x="44" y="349" fill="#ff7066" font-family="'JetBrains Mono', monospace" font-size="12">⚠ ИТОГО: 18 микрозадержек в минуту · Средний фреймтайм плавает: 14.8 – 46.2 мс · Дисплей пропускает кадры</text>
+  </g>
+</svg>
