@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>18 фоновых служб Windows — WinOptimizer</title>
-    <meta name="description" content="Список 18 фоновых служб Windows 10 и 11, которые WinOptimizer останавливает на текущий сеанс без изменения типа запуска.">
+    <title>18 фонових служб Windows — WinOptimizer</title>
+    <meta name="description" content="Перелік 18 фонових служб Windows 10 та 11, які WinOptimizer зупиняє на поточний сеанс без зміни типу запуску.">
     <meta name="theme-color" content="#0a0b0d">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,11 +19,11 @@
             <a href="index.html" class="logo">WinOptimizer</a>
 
             <nav class="nav" id="nav">
-                <a href="tweaks.html" class="nav__link">Твики</a>
-                <a href="services.html" class="nav__link is-active">Службы</a>
-                <a href="benchmarks.html" class="nav__link">Тесты</a>
-                <a href="guides.html" class="nav__link">Гайды</a>
-                <a href="download.html" class="nav__link">Скачать</a>
+                <a href="tweaks.html" class="nav__link">Твіки</a>
+                <a href="services.html" class="nav__link is-active">Служби</a>
+                <a href="benchmarks.html" class="nav__link">Тести</a>
+                <a href="guides.html" class="nav__link">Гайди</a>
+                <a href="download.html" class="nav__link">Завантажити</a>
             </nav>
 
             <button class="burger" id="burger" aria-label="Меню" type="button">
@@ -35,10 +35,10 @@
     <main>
         <section class="page-intro">
             <div class="container">
-                <span class="kicker">Временная остановка · 18 служб</span>
-                <h1>Фоновые службы Windows</h1>
+                <span class="kicker">Тимчасова зупинка · 18 служб</span>
+                <h1>Фонові служби Windows</h1>
                 <p class="lead">
-                    Службы останавливаются только на текущий сеанс работы Windows. Тип запуска в системе не меняется, поэтому после перезагрузки все службы возвращаются в стандартное состояние.
+                    Служби зупиняються лише на поточний сеанс роботи Windows. Тип запуску в системі не змінюється, тому після перезавантаження всі служби повертаються у стандартний стан.
                 </p>
             </div>
         </section>
@@ -47,14 +47,14 @@
             <div class="container">
                 <div class="toolbar">
                     <div class="filter-tabs">
-                        <button class="catalog-filter-btn is-active" data-cat="all" type="button">Все (18)</button>
-                        <button class="catalog-filter-btn" data-cat="telemetry" type="button">Телеметрия (3)</button>
-                        <button class="catalog-filter-btn" data-cat="disk" type="button">Диск и ОЗУ (3)</button>
+                        <button class="catalog-filter-btn is-active" data-cat="all" type="button">Усі (18)</button>
+                        <button class="catalog-filter-btn" data-cat="telemetry" type="button">Телеметрія (3)</button>
+                        <button class="catalog-filter-btn" data-cat="disk" type="button">Диск і ОЗП (3)</button>
                         <button class="catalog-filter-btn" data-cat="xbox" type="button">Xbox (3)</button>
-                        <button class="catalog-filter-btn" data-cat="legacy" type="button">Прочие (9)</button>
+                        <button class="catalog-filter-btn" data-cat="legacy" type="button">Інші (9)</button>
                     </div>
 
-                    <input class="search-input" type="text" id="catalog-search-input" placeholder="Поиск службы (SysMain, WSearch...)">
+                    <input class="search-input" type="text" id="catalog-search-input" placeholder="Пошук служби (SysMain, WSearch...)">
                 </div>
 
                 <div class="grid-2">
@@ -63,8 +63,8 @@
                             <h3>SysMain (SuperFetch)</h3>
                             <span class="entry__meta">SysMain</span>
                         </div>
-                        <p class="entry__desc">Фоновая предзагрузка программ в ОЗУ. На SSD часто создает лишние операции чтения и микрофризы.</p>
-                        <div class="entry__code"><strong>net stop SysMain /y</strong> · освобождает до 400-1200 МБ ОЗУ</div>
+                        <p class="entry__desc">Фонове попереднє завантаження програм в ОЗП. На SSD часто створює зайві операції читання та мікрофрізи.</p>
+                        <div class="entry__code"><strong>net stop SysMain /y</strong> · звільняє до 400-1200 МБ ОЗП</div>
                     </div>
 
                     <div class="entry" data-category="disk">
@@ -72,88 +72,88 @@
                             <h3>Windows Search</h3>
                             <span class="entry__meta">WSearch</span>
                         </div>
-                        <p class="entry__desc">Фоновая индексация файлов на дисках. Может вызывать просадки при подгрузке локаций в играх.</p>
-                        <div class="entry__code"><strong>net stop WSearch /y</strong> · убирает фоновую нагрузку на диск</div>
+                        <p class="entry__desc">Фонове індексування файлів на дисках. Може викликати просідання під час підвантаження локацій в іграх.</p>
+                        <div class="entry__code"><strong>net stop WSearch /y</strong> · прибирає фонове навантаження на диск</div>
                     </div>
 
                     <div class="entry" data-category="telemetry">
                         <div class="entry__head">
-                            <h3>Телеметрия Windows</h3>
+                            <h3>Телеметрія Windows</h3>
                             <span class="entry__meta">DiagTrack</span>
                         </div>
-                        <p class="entry__desc">Сбор диагностических логов и отправка телеметрии на серверы Microsoft.</p>
+                        <p class="entry__desc">Збір діагностичних логів і надсилання телеметрії на сервери Microsoft.</p>
                         <div class="entry__code"><strong>net stop DiagTrack /y</strong></div>
                     </div>
 
                     <div class="entry" data-category="telemetry">
                         <div class="entry__head">
-                            <h3>Маршрутизация push-сообщений</h3>
+                            <h3>Маршрутизація push-повідомлень</h3>
                             <span class="entry__meta">dmwappushservice</span>
                         </div>
-                        <p class="entry__desc">Вспомогательная служба телеметрии, работающая вместе с DiagTrack.</p>
+                        <p class="entry__desc">Допоміжна служба телеметрії, що працює разом із DiagTrack.</p>
                         <div class="entry__code"><strong>net stop dmwappushservice /y</strong></div>
                     </div>
 
                     <div class="entry" data-category="telemetry">
                         <div class="entry__head">
-                            <h3>Отчеты об ошибках (WER)</h3>
+                            <h3>Звіти про помилки (WER)</h3>
                             <span class="entry__meta">WerSvc</span>
                         </div>
-                        <p class="entry__desc">Сбор и запись дампов при падении приложений, что может надолго нагружать диск при сбое.</p>
+                        <p class="entry__desc">Збір і запис дампів при падінні програм, що може надовго навантажувати диск під час збою.</p>
                         <div class="entry__code"><strong>net stop WerSvc /y</strong></div>
                     </div>
 
                     <div class="entry" data-category="legacy">
                         <div class="entry__head">
-                            <h3>Диспетчер печати</h3>
+                            <h3>Диспетчер друку</h3>
                             <span class="entry__meta">Spooler</span>
                         </div>
-                        <p class="entry__desc">Очередь печати принтера. Если печать в этом сеансе не нужна, службу можно безопасно остановить.</p>
-                        <div class="entry__code"><strong>net stop Spooler /y</strong> · возврат: net start Spooler</div>
+                        <p class="entry__desc">Черга друку принтера. Якщо друк у цьому сеансі не потрібен, службу можна безпечно зупинити.</p>
+                        <div class="entry__code"><strong>net stop Spooler /y</strong> · повернення: net start Spooler</div>
                     </div>
 
                     <div class="entry" data-category="legacy">
                         <div class="entry__head">
-                            <h3>Диспетчер скачанных карт</h3>
+                            <h3>Диспетчер завантажених карт</h3>
                             <span class="entry__meta">MapsBroker</span>
                         </div>
-                        <p class="entry__desc">Фоновое обновление офлайн-карт для встроенного приложения Карты.</p>
+                        <p class="entry__desc">Фонове оновлення офлайн-карт для вбудованого застосунку Карти.</p>
                         <div class="entry__code"><strong>net stop MapsBroker /y</strong></div>
                     </div>
 
                     <div class="entry" data-category="legacy">
                         <div class="entry__head">
-                            <h3>Служба геолокации</h3>
+                            <h3>Служба геолокації</h3>
                             <span class="entry__meta">lfsvc</span>
                         </div>
-                        <p class="entry__desc">Определение координат ПК через Wi-Fi и сетевые интерфейсы.</p>
+                        <p class="entry__desc">Визначення координат ПК через Wi-Fi та мережеві інтерфейси.</p>
                         <div class="entry__code"><strong>net stop lfsvc /y</strong></div>
                     </div>
 
                     <div class="entry" data-category="legacy">
                         <div class="entry__head">
-                            <h3>Удаленный реестр</h3>
+                            <h3>Віддалений реєстр</h3>
                             <span class="entry__meta">RemoteRegistry</span>
                         </div>
-                        <p class="entry__desc">Удаленный доступ к реестру по сети. Для домашнего ПК не нужен.</p>
+                        <p class="entry__desc">Віддалений доступ до реєстру через мережу. Для домашнього ПК не потрібен.</p>
                         <div class="entry__code"><strong>net stop RemoteRegistry /y</strong></div>
                     </div>
 
                     <div class="entry" data-category="legacy">
                         <div class="entry__head">
-                            <h3>Демонстрационный режим</h3>
+                            <h3>Демонстраційний режим</h3>
                             <span class="entry__meta">RetailDemo</span>
                         </div>
-                        <p class="entry__desc">Витринный режим для демонстрационных компьютеров в магазинах электроники.</p>
+                        <p class="entry__desc">Вітринний режим для демонстраційних комп'ютерів у магазинах електроніки.</p>
                         <div class="entry__code"><strong>net stop RetailDemo /y</strong></div>
                     </div>
 
                     <div class="entry" data-category="legacy">
                         <div class="entry__head">
-                            <h3>Служба факсов</h3>
+                            <h3>Служба факсів</h3>
                             <span class="entry__meta">Fax</span>
                         </div>
-                        <p class="entry__desc">Устаревшая служба отправки и приема факсов через модем.</p>
+                        <p class="entry__desc">Застаріла служба надсилання та приймання факсів через модем.</p>
                         <div class="entry__code"><strong>net stop Fax /y</strong></div>
                     </div>
 
@@ -162,61 +162,61 @@
                             <h3>Windows Insider Service</h3>
                             <span class="entry__meta">wisvc</span>
                         </div>
-                        <p class="entry__desc">Служба программы предварительной оценки Windows. Нужна только участникам Insider Preview.</p>
+                        <p class="entry__desc">Служба програми попереднього оцінювання Windows. Потрібна лише учасникам Insider Preview.</p>
                         <div class="entry__code"><strong>net stop wisvc /y</strong></div>
                     </div>
 
                     <div class="entry" data-category="disk">
                         <div class="entry__head">
-                            <h3>Помощник по совместимости программ</h3>
+                            <h3>Помічник із сумісності програм</h3>
                             <span class="entry__meta">PcaSvc</span>
                         </div>
-                        <p class="entry__desc">Отслеживает запуск старых приложений и добавляет проверку при старте exe-файлов.</p>
+                        <p class="entry__desc">Відстежує запуск старих програм і додає перевірку під час старту exe-файлів.</p>
                         <div class="entry__code"><strong>net stop PcaSvc /y</strong></div>
                     </div>
 
                     <div class="entry" data-category="legacy">
                         <div class="entry__head">
-                            <h3>Сенсорная клавиатура и рукописный ввод</h3>
+                            <h3>Сенсорна клавіатура та рукописний ввід</h3>
                             <span class="entry__meta">TabletInputService</span>
                         </div>
-                        <p class="entry__desc">Служба экранной клавиатуры для планшетов и ноутбуков с сенсорным экраном.</p>
+                        <p class="entry__desc">Служба екранної клавіатури для планшетів і ноутбуків із сенсорним екраном.</p>
                         <div class="entry__code"><strong>net stop TabletInputService /y</strong></div>
                     </div>
 
                     <div class="entry" data-category="xbox">
                         <div class="entry__head">
-                            <h3>Сетевая служба сохранений Xbox</h3>
+                            <h3>Мережева служба збережень Xbox</h3>
                             <span class="entry__meta">XblGameSave</span>
                         </div>
-                        <p class="entry__desc">Синхронизация сохранений Game Pass. Можно отключать, если вы играете через Steam или другие лаунчеры.</p>
+                        <p class="entry__desc">Синхронізація збережень Game Pass. Можна вимикати, якщо ви граєте через Steam чи інші лаунчери.</p>
                         <div class="entry__code"><strong>net stop XblGameSave /y</strong></div>
                     </div>
 
                     <div class="entry" data-category="xbox">
                         <div class="entry__head">
-                            <h3>Сетевая служба Xbox Live</h3>
+                            <h3>Мережева служба Xbox Live</h3>
                             <span class="entry__meta">XboxNetApiSvc</span>
                         </div>
-                        <p class="entry__desc">Аутентификация сетевых функций приложения Xbox.</p>
+                        <p class="entry__desc">Автентифікація мережевих функцій застосунку Xbox.</p>
                         <div class="entry__code"><strong>net stop XboxNetApiSvc /y</strong></div>
                     </div>
 
                     <div class="entry" data-category="xbox">
                         <div class="entry__head">
-                            <h3>Управление аксессуарами Xbox</h3>
+                            <h3>Керування аксесуарами Xbox</h3>
                             <span class="entry__meta">XboxGipSvc</span>
                         </div>
-                        <p class="entry__desc">Служебное обновление прошивок геймпадов Xbox по кабелю.</p>
+                        <p class="entry__desc">Службове оновлення прошивок геймпадів Xbox по кабелю.</p>
                         <div class="entry__code"><strong>net stop XboxGipSvc /y</strong></div>
                     </div>
 
                     <div class="entry" data-category="legacy">
                         <div class="entry__head">
-                            <h3>Служба Bluetooth (опционально)</h3>
+                            <h3>Служба Bluetooth (опціонально)</h3>
                             <span class="entry__meta">bthserv</span>
                         </div>
-                        <p class="entry__desc">Стек Bluetooth. Стоит останавливать только если вся периферия и звук подключены по проводу.</p>
+                        <p class="entry__desc">Стек Bluetooth. Варто зупиняти лише якщо вся периферія та звук підключені по дроту.</p>
                         <div class="entry__code"><strong>net stop bthserv /y</strong></div>
                     </div>
                 </div>
@@ -229,11 +229,11 @@
             <div class="footer__top">
                 <a href="index.html" class="logo">WinOptimizer</a>
                 <nav class="footer__nav">
-                    <a href="tweaks.html">Твики</a>
-                    <a href="services.html">Службы</a>
-                    <a href="benchmarks.html">Тесты</a>
-                    <a href="guides.html">Гайды</a>
-                    <a href="download.html">Скачать</a>
+                    <a href="tweaks.html">Твіки</a>
+                    <a href="services.html">Служби</a>
+                    <a href="benchmarks.html">Тести</a>
+                    <a href="guides.html">Гайди</a>
+                    <a href="download.html">Завантажити</a>
                     <a href="https://github.com/f1ndeer/optimization" target="_blank" rel="noopener">GitHub</a>
                 </nav>
             </div>

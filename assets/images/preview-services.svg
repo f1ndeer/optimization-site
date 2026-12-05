@@ -22,7 +22,7 @@
   <!-- Title -->
   <g transform="translate(60, 45)">
     <text x="0" y="24" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">// SERVICES DECOUPLER &amp; TELEMETRY BLOCKER</text>
-    <text x="0" y="58" fill="#ffffff" font-family="'Inter', sans-serif" font-size="24" font-weight="800">18 Фоновых служб остановлены без вреда для стабильности</text>
+    <text x="0" y="58" fill="#ffffff" font-family="'Inter', sans-serif" font-size="24" font-weight="800">18 фонових служб зупинено на поточний сеанс</text>
   </g>
 
   <!-- Service List Table -->
@@ -35,65 +35,65 @@
     <line x1="0" y1="48" x2="1080" y2="48" stroke="#252c40" stroke-width="1" />
 
     <text x="30" y="30" fill="#8892a6" font-family="'Inter', sans-serif" font-size="12" font-weight="600">СЛУЖБА WINDOWS</text>
-    <text x="360" y="30" fill="#8892a6" font-family="'Inter', sans-serif" font-size="12" font-weight="600">ВЛИЯНИЕ НА СИСТЕМУ</text>
-    <text x="680" y="30" fill="#8892a6" font-family="'Inter', sans-serif" font-size="12" font-weight="600">ОСВОБОЖДЕНО</text>
+    <text x="360" y="30" fill="#8892a6" font-family="'Inter', sans-serif" font-size="12" font-weight="600">ВПЛИВ НА СИСТЕМУ</text>
+    <text x="680" y="30" fill="#8892a6" font-family="'Inter', sans-serif" font-size="12" font-weight="600">ЗВІЛЬНЕНО</text>
     <text x="920" y="30" fill="#8892a6" font-family="'Inter', sans-serif" font-size="12" font-weight="600">СТАТУС</text>
 
     <!-- Row 1: SysMain -->
     <g transform="translate(0, 48)">
       <text x="30" y="42" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">SysMain (Superfetch)</text>
-      <text x="360" y="42" fill="#a0aab8" font-family="'Inter', sans-serif" font-size="13">Фоновое сжатие памяти и спайки SSD</text>
-      <text x="680" y="42" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">~650 МБ ОЗУ</text>
+      <text x="360" y="42" fill="#a0aab8" font-family="'Inter', sans-serif" font-size="13">Фонове стиснення пам'яті та спайки SSD</text>
+      <text x="680" y="42" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">~650 МБ ОЗП</text>
       <rect x="920" y="24" width="120" height="26" rx="4" fill="#00e676" fill-opacity="0.15" stroke="#00e676" stroke-width="1" />
-      <text x="980" y="41" text-anchor="middle" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">ОСТАНОВЛЕНА</text>
+      <text x="980" y="41" text-anchor="middle" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">ЗУПИНЕНО</text>
       <line x1="0" y1="65" x2="1080" y2="65" stroke="#1b202e" stroke-width="1" />
     </g>
 
     <!-- Row 2: DiagTrack -->
     <g transform="translate(0, 113)">
-      <text x="30" y="42" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">DiagTrack (Телеметрия)</text>
-      <text x="360" y="42" fill="#a0aab8" font-family="'Inter', sans-serif" font-size="13">Скрытый сбор логов и передача на серверы MS</text>
-      <text x="680" y="42" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">~220 МБ ОЗУ</text>
+      <text x="30" y="42" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">DiagTrack (Телеметрія)</text>
+      <text x="360" y="42" fill="#a0aab8" font-family="'Inter', sans-serif" font-size="13">Збір логів і надсилання телеметрії на сервери MS</text>
+      <text x="680" y="42" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">~220 МБ ОЗП</text>
       <rect x="920" y="24" width="120" height="26" rx="4" fill="#00e676" fill-opacity="0.15" stroke="#00e676" stroke-width="1" />
-      <text x="980" y="41" text-anchor="middle" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">ОСТАНОВЛЕНА</text>
+      <text x="980" y="41" text-anchor="middle" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">ЗУПИНЕНО</text>
       <line x1="0" y1="65" x2="1080" y2="65" stroke="#1b202e" stroke-width="1" />
     </g>
 
     <!-- Row 3: Windows Search -->
     <g transform="translate(0, 178)">
       <text x="30" y="42" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">WSearch (Windows Search)</text>
-      <text x="360" y="42" fill="#a0aab8" font-family="'Inter', sans-serif" font-size="13">Постоянная фоновая индексация файлов диска</text>
-      <text x="680" y="42" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">~180 МБ ОЗУ</text>
+      <text x="360" y="42" fill="#a0aab8" font-family="'Inter', sans-serif" font-size="13">Постійне фонове індексування файлів диска</text>
+      <text x="680" y="42" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">~180 МБ ОЗП</text>
       <rect x="920" y="24" width="120" height="26" rx="4" fill="#00e676" fill-opacity="0.15" stroke="#00e676" stroke-width="1" />
-      <text x="980" y="41" text-anchor="middle" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">ОСТАНОВЛЕНА</text>
+      <text x="980" y="41" text-anchor="middle" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">ЗУПИНЕНО</text>
       <line x1="0" y1="65" x2="1080" y2="65" stroke="#1b202e" stroke-width="1" />
     </g>
 
     <!-- Row 4: MapsBroker -->
     <g transform="translate(0, 243)">
-      <text x="30" y="42" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">MapsBroker (Загрузка карт)</text>
-      <text x="360" y="42" fill="#a0aab8" font-family="'Inter', sans-serif" font-size="13">Фоновое скачивание карт офлайн для UWP</text>
-      <text x="680" y="42" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">~95 МБ ОЗУ</text>
+      <text x="30" y="42" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">MapsBroker (Завантаження карт)</text>
+      <text x="360" y="42" fill="#a0aab8" font-family="'Inter', sans-serif" font-size="13">Фонове завантаження офлайн-карт для UWP</text>
+      <text x="680" y="42" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">~95 МБ ОЗП</text>
       <rect x="920" y="24" width="120" height="26" rx="4" fill="#00e676" fill-opacity="0.15" stroke="#00e676" stroke-width="1" />
-      <text x="980" y="41" text-anchor="middle" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">ОСТАНОВЛЕНА</text>
+      <text x="980" y="41" text-anchor="middle" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">ЗУПИНЕНО</text>
       <line x1="0" y1="65" x2="1080" y2="65" stroke="#1b202e" stroke-width="1" />
     </g>
 
     <!-- Row 5: RetailDemo -->
     <g transform="translate(0, 308)">
-      <text x="30" y="42" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">RetailDemo (Демо-режим витрин)</text>
-      <text x="360" y="42" fill="#a0aab8" font-family="'Inter', sans-serif" font-size="13">Служба для магазинов электроники</text>
-      <text x="680" y="42" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">~70 МБ ОЗУ</text>
+      <text x="30" y="42" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">RetailDemo (Демо-режим вітрин)</text>
+      <text x="360" y="42" fill="#a0aab8" font-family="'Inter', sans-serif" font-size="13">Служба для магазинів електроніки</text>
+      <text x="680" y="42" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">~70 МБ ОЗП</text>
       <rect x="920" y="24" width="120" height="26" rx="4" fill="#00e676" fill-opacity="0.15" stroke="#00e676" stroke-width="1" />
-      <text x="980" y="41" text-anchor="middle" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">ОСТАНОВЛЕНА</text>
+      <text x="980" y="41" text-anchor="middle" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">ЗУПИНЕНО</text>
       <line x1="0" y1="65" x2="1080" y2="65" stroke="#1b202e" stroke-width="1" />
     </g>
 
     <!-- Bottom Total Line -->
     <g transform="translate(0, 395)">
       <rect x="20" y="10" width="1040" height="50" rx="8" fill="#141c17" stroke="#1e3a29" stroke-width="1" />
-      <text x="40" y="41" fill="#ffffff" font-family="'Inter', sans-serif" font-size="14" font-weight="700">Суммарная экономия ресурсов:</text>
-      <text x="290" y="41" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="800">18 служб отключено · 2.8+ ГБ физической памяти возвращено в игры</text>
+      <text x="40" y="41" fill="#ffffff" font-family="'Inter', sans-serif" font-size="14" font-weight="700">Сумарна економія ресурсів:</text>
+      <text x="290" y="41" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="800">18 служб зупинено · до 2.8 ГБ фізичної пам'яті звільнено</text>
     </g>
   </g>
 </svg>

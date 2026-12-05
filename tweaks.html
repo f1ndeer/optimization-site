@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>26 твиков реестра — WinOptimizer</title>
-    <meta name="description" content="Список всех 26 параметров реестра и системных команд в WinOptimizer с точными путями HKLM/HKCU и исходными значениями.">
+    <title>26 твіків реєстру — WinOptimizer</title>
+    <meta name="description" content="Перелік усіх 26 параметрів реєстру та системних команд у WinOptimizer із точними шляхами HKLM/HKCU та початковими значеннями.">
     <meta name="theme-color" content="#0a0b0d">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,11 +19,11 @@
             <a href="index.html" class="logo">WinOptimizer</a>
 
             <nav class="nav" id="nav">
-                <a href="tweaks.html" class="nav__link is-active">Твики</a>
-                <a href="services.html" class="nav__link">Службы</a>
-                <a href="benchmarks.html" class="nav__link">Тесты</a>
-                <a href="guides.html" class="nav__link">Гайды</a>
-                <a href="download.html" class="nav__link">Скачать</a>
+                <a href="tweaks.html" class="nav__link is-active">Твіки</a>
+                <a href="services.html" class="nav__link">Служби</a>
+                <a href="benchmarks.html" class="nav__link">Тести</a>
+                <a href="guides.html" class="nav__link">Гайди</a>
+                <a href="download.html" class="nav__link">Завантажити</a>
             </nav>
 
             <button class="burger" id="burger" aria-label="Меню" type="button">
@@ -35,10 +35,10 @@
     <main>
         <section class="page-intro">
             <div class="container">
-                <span class="kicker">Реестр и системные команды · 26 пунктов</span>
-                <h1>Параметры реестра</h1>
+                <span class="kicker">Реєстр і системні команди · 26 пунктів</span>
+                <h1>Параметри реєстру</h1>
                 <p class="lead">
-                    Полный список изменений, которые умеет применять WinOptimizer. Для каждого пункта указан точный путь в реестре или команда — при желании всё можно проверить и применить вручную.
+                    Повний перелік змін, які вміє застосовувати WinOptimizer. Для кожного пункту вказано точний шлях у реєстрі або команду — за бажання все можна перевірити та застосувати вручну.
                 </p>
             </div>
         </section>
@@ -47,250 +47,250 @@
             <div class="container">
                 <div class="toolbar">
                     <div class="filter-tabs">
-                        <button class="catalog-filter-btn is-active" data-cat="all" type="button">Все (26)</button>
-                        <button class="catalog-filter-btn" data-cat="games" type="button">Игры (9)</button>
-                        <button class="catalog-filter-btn" data-cat="network" type="button">Сеть (3)</button>
+                        <button class="catalog-filter-btn is-active" data-cat="all" type="button">Усі (26)</button>
+                        <button class="catalog-filter-btn" data-cat="games" type="button">Ігри (9)</button>
+                        <button class="catalog-filter-btn" data-cat="network" type="button">Мережа (3)</button>
                         <button class="catalog-filter-btn" data-cat="system" type="button">Система (5)</button>
-                        <button class="catalog-filter-btn" data-cat="privacy" type="button">Приватность (5)</button>
-                        <button class="catalog-filter-btn" data-cat="ui" type="button">Интерфейс (4)</button>
+                        <button class="catalog-filter-btn" data-cat="privacy" type="button">Приватність (5)</button>
+                        <button class="catalog-filter-btn" data-cat="ui" type="button">Інтерфейс (4)</button>
                     </div>
 
-                    <input class="search-input" type="text" id="catalog-search-input" placeholder="Поиск по названию или ключу">
+                    <input class="search-input" type="text" id="catalog-search-input" placeholder="Пошук за назвою або ключем">
                 </div>
 
                 <div class="grid-2">
                     <div class="entry" data-category="games">
                         <div class="entry__head">
-                            <h3>Xbox GameDVR и AppCapture</h3>
-                            <span class="entry__meta">Игры</span>
+                            <h3>Xbox GameDVR та AppCapture</h3>
+                            <span class="entry__meta">Ігри</span>
                         </div>
-                        <p class="entry__desc">Отключает фоновую запись экрана Windows и оверлей захвата.</p>
-                        <div class="entry__code">HKCU\System\GameConfigStore<br><strong>GameDVR_Enabled = 0</strong> (по умолчанию: 1)</div>
+                        <p class="entry__desc">Вимикає фоновий запис екрана Windows та оверлей захоплення.</p>
+                        <div class="entry__code">HKCU\System\GameConfigStore<br><strong>GameDVR_Enabled = 0</strong> (за замовчуванням: 1)</div>
                     </div>
 
                     <div class="entry" data-category="games">
                         <div class="entry__head">
-                            <h3>Приоритет MMCSS Gaming</h3>
-                            <span class="entry__meta">Игры</span>
+                            <h3>Пріоритет MMCSS Gaming</h3>
+                            <span class="entry__meta">Ігри</span>
                         </div>
-                        <p class="entry__desc">Выделяет максимальный приоритет GPU (8) и потоков (6) для игровых задач.</p>
+                        <p class="entry__desc">Виділяє максимальний пріоритет GPU (8) та потоків (6) для ігрових задач.</p>
                         <div class="entry__code">HKLM\...\Multimedia\SystemProfile\Tasks\Games<br><strong>SystemResponsiveness = 0; GPU Priority = 8</strong></div>
                     </div>
 
                     <div class="entry" data-category="games">
                         <div class="entry__head">
                             <h3>Win32PrioritySeparation</h3>
-                            <span class="entry__meta">Игры</span>
+                            <span class="entry__meta">Ігри</span>
                         </div>
-                        <p class="entry__desc">Приоритет кванта процессорного времени для активного окна.</p>
-                        <div class="entry__code">HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl<br><strong>Win32PrioritySeparation = 0x26</strong> (по умолчанию: 2)</div>
+                        <p class="entry__desc">Пріоритет кванта процесорного часу для активного вікна.</p>
+                        <div class="entry__code">HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl<br><strong>Win32PrioritySeparation = 0x26</strong> (за замовчуванням: 2)</div>
                     </div>
 
                     <div class="entry" data-category="games">
                         <div class="entry__head">
-                            <h3>Отключение Power Throttling</h3>
-                            <span class="entry__meta">Игры · ребут</span>
+                            <h3>Вимкнення Power Throttling</h3>
+                            <span class="entry__meta">Ігри · ребут</span>
                         </div>
-                        <p class="entry__desc">Запрещает Windows снижать частоты процессора для фоновых и игровых процессов.</p>
-                        <div class="entry__code">HKLM\...\Control\Power\PowerThrottling<br><strong>PowerThrottlingOff = 1</strong> (по умолчанию: 0)</div>
+                        <p class="entry__desc">Забороняє Windows знижувати частоти процесора для фонових та ігрових процесів.</p>
+                        <div class="entry__code">HKLM\...\Control\Power\PowerThrottling<br><strong>PowerThrottlingOff = 1</strong> (за замовчуванням: 0)</div>
                     </div>
 
                     <div class="entry" data-category="games">
                         <div class="entry__head">
-                            <h3>Оптимизация полноэкранного режима (FSO)</h3>
-                            <span class="entry__meta">Игры</span>
+                            <h3>Оптимізація повноекранного режиму (FSO)</h3>
+                            <span class="entry__meta">Ігри</span>
                         </div>
-                        <p class="entry__desc">Снижает задержку вывода в режиме окна без рамки.</p>
+                        <p class="entry__desc">Зменшує затримку виведення в режимі вікна без рамки.</p>
                         <div class="entry__code">HKCU\System\GameConfigStore<br><strong>GameDVR_FSEBehavior = 2; GameDVR_HonorUserFSEBehaviorMode = 1</strong></div>
                     </div>
 
                     <div class="entry" data-category="games">
                         <div class="entry__head">
-                            <h3>Аппаратное планирование GPU (HAGS)</h3>
-                            <span class="entry__meta">Игры · ребут</span>
+                            <h3>Апаратне планування GPU (HAGS)</h3>
+                            <span class="entry__meta">Ігри · ребут</span>
                         </div>
-                        <p class="entry__desc">Передает управление очередью видеопамяти напрямую видеокарте. Требуется для генерации кадров DLSS 3.</p>
+                        <p class="entry__desc">Передає керування чергою відеопам'яті напряму відеокарті. Потрібне для генерації кадрів DLSS 3.</p>
                         <div class="entry__code">HKLM\...\GraphicsDrivers<br><strong>HwSchMode = 2</strong></div>
                     </div>
 
                     <div class="entry" data-category="games">
                         <div class="entry__head">
-                            <h3>Отключение акселерации мыши</h3>
-                            <span class="entry__meta">Игры</span>
+                            <h3>Вимкнення акселерації миші</h3>
+                            <span class="entry__meta">Ігри</span>
                         </div>
-                        <p class="entry__desc">Убирает нелинейное ускорение курсора для предсказуемого движения 1:1.</p>
+                        <p class="entry__desc">Прибирає нелінійне прискорення курсора для передбачуваного руху 1:1.</p>
                         <div class="entry__code">HKCU\Control Panel\Mouse<br><strong>MouseSpeed = 0; MouseThreshold1 = 0</strong></div>
                     </div>
 
                     <div class="entry" data-category="games">
                         <div class="entry__head">
-                            <h3>Отклик клавиатуры</h3>
-                            <span class="entry__meta">Игры</span>
+                            <h3>Відгук клавіатури</h3>
+                            <span class="entry__meta">Ігри</span>
                         </div>
-                        <p class="entry__desc">Уменьшает задержку перед повтором нажатий и ускоряет частоту повтора.</p>
+                        <p class="entry__desc">Зменшує затримку перед повтором натискань і прискорює частоту повтору.</p>
                         <div class="entry__code">HKCU\Control Panel\Keyboard<br><strong>KeyboardDelay = 0; KeyboardSpeed = 31</strong></div>
                     </div>
 
                     <div class="entry" data-category="games">
                         <div class="entry__head">
-                            <h3>Отключение залипания клавиш (StickyKeys)</h3>
-                            <span class="entry__meta">Игры</span>
+                            <h3>Вимкнення залипання клавіш (StickyKeys)</h3>
+                            <span class="entry__meta">Ігри</span>
                         </div>
-                        <p class="entry__desc">Убирает системное окно при пятикратном нажатии Shift.</p>
+                        <p class="entry__desc">Прибирає системне вікно після п'ятикратного натискання Shift.</p>
                         <div class="entry__code">HKCU\Control Panel\Accessibility\StickyKeys<br><strong>Flags = 506</strong></div>
                     </div>
 
                     <div class="entry" data-category="network">
                         <div class="entry__head">
-                            <h3>Снятие сетевого троттлинга</h3>
-                            <span class="entry__meta">Сеть</span>
+                            <h3>Зняття мережевого тротлінгу</h3>
+                            <span class="entry__meta">Мережа</span>
                         </div>
-                        <p class="entry__desc">Убирает ограничение Windows на обработку не-мультимедийного сетевого трафика.</p>
-                        <div class="entry__code">HKLM\...\Multimedia\SystemProfile<br><strong>NetworkThrottlingIndex = 0xFFFFFFFF</strong> (по умолчанию: 10)</div>
+                        <p class="entry__desc">Прибирає обмеження Windows на обробку немультимедійного мережевого трафіку.</p>
+                        <div class="entry__code">HKLM\...\Multimedia\SystemProfile<br><strong>NetworkThrottlingIndex = 0xFFFFFFFF</strong> (за замовчуванням: 10)</div>
                     </div>
 
                     <div class="entry" data-category="network">
                         <div class="entry__head">
                             <h3>Алгоритм Нейгла (TCPNoDelay)</h3>
-                            <span class="entry__meta">Сеть · ребут</span>
+                            <span class="entry__meta">Мережа · ребут</span>
                         </div>
-                        <p class="entry__desc">Отправляет мелкие TCP-пакеты сразу без накопления в буфере.</p>
+                        <p class="entry__desc">Надсилає дрібні TCP-пакети одразу без накопичення в буфері.</p>
                         <div class="entry__code">HKLM\Services\Tcpip\Parameters\Interfaces<br><strong>TcpAckFrequency = 1; TCPNoDelay = 1</strong></div>
                     </div>
 
                     <div class="entry" data-category="network">
                         <div class="entry__head">
-                            <h3>Приоритет локального DNS</h3>
-                            <span class="entry__meta">Сеть</span>
+                            <h3>Пріоритет локального DNS</h3>
+                            <span class="entry__meta">Мережа</span>
                         </div>
-                        <p class="entry__desc">Повышает приоритет системного DNS-резолвера и файла hosts.</p>
+                        <p class="entry__desc">Підвищує пріоритет системного DNS-резолвера та файлу hosts.</p>
                         <div class="entry__code">HKLM\...\Tcpip\ServiceProvider<br><strong>DnsPriority = 6; HostsPriority = 5</strong></div>
                     </div>
 
                     <div class="entry" data-category="system">
                         <div class="entry__head">
-                            <h3>Схема питания «Высокая производительность»</h3>
+                            <h3>Схема живлення «Висока продуктивність»</h3>
                             <span class="entry__meta">Система</span>
                         </div>
-                        <p class="entry__desc">Отключает парковку ядер и сброс частот при питании от сети.</p>
+                        <p class="entry__desc">Вимикає паркування ядер і скидання частот під час живлення від мережі.</p>
                         <div class="entry__code"><strong>powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c</strong><br>CPMINCORES = 100; PROCTHROTTLEMIN = 100</div>
                     </div>
 
                     <div class="entry" data-category="system">
                         <div class="entry__head">
-                            <h3>Задержка автозагрузки</h3>
+                            <h3>Затримка автозавантаження</h3>
                             <span class="entry__meta">Система</span>
                         </div>
-                        <p class="entry__desc">Убирает 10-секундную паузу Windows перед запуском программ при входе в систему.</p>
+                        <p class="entry__desc">Прибирає 10-секундну паузу Windows перед запуском програм після входу в систему.</p>
                         <div class="entry__code">HKCU\...\Explorer\Serialize<br><strong>StartupDelayInMSec = 0</strong></div>
                     </div>
 
                     <div class="entry" data-category="system">
                         <div class="entry__head">
-                            <h3>Метки последнего доступа NTFS</h3>
+                            <h3>Мітки останнього доступу NTFS</h3>
                             <span class="entry__meta">Система · ребут</span>
                         </div>
-                        <p class="entry__desc">Отключает запись времени последнего чтения файла, сокращая лишние обращения к SSD.</p>
+                        <p class="entry__desc">Вимикає запис часу останнього читання файлу, зменшуючи зайві звернення до SSD.</p>
                         <div class="entry__code">HKLM\SYSTEM\CurrentControlSet\Control\FileSystem<br><strong>NtfsDisableLastAccessUpdate = 0x80000001</strong></div>
                     </div>
 
                     <div class="entry" data-category="system">
                         <div class="entry__head">
-                            <h3>Таймаут завершения служб</h3>
+                            <h3>Таймаут завершення служб</h3>
                             <span class="entry__meta">Система</span>
                         </div>
-                        <p class="entry__desc">Сокращает ожидание зависших служб при выключении ПК с 5000 мс до 2000 мс.</p>
+                        <p class="entry__desc">Скорочує очікування завислих служб під час вимкнення ПК з 5000 мс до 2000 мс.</p>
                         <div class="entry__code">HKLM\SYSTEM\CurrentControlSet\Control<br><strong>WaitToKillServiceTimeout = 2000</strong></div>
                     </div>
 
                     <div class="entry" data-category="system">
                         <div class="entry__head">
-                            <h3>Отключение гибернации (hiberfil.sys)</h3>
+                            <h3>Вимкнення гібернації (hiberfil.sys)</h3>
                             <span class="entry__meta">Система</span>
                         </div>
-                        <p class="entry__desc">Удаляет файл гибернации, освобождая на системном диске объем, сопоставимый с объемом ОЗУ.</p>
+                        <p class="entry__desc">Видаляє файл гібернації, звільняючи на системному диску обсяг, близький до обсягу ОЗП.</p>
                         <div class="entry__code"><strong>powercfg -h off</strong></div>
                     </div>
 
                     <div class="entry" data-category="privacy">
                         <div class="entry__head">
-                            <h3>Ограничение телеметрии</h3>
-                            <span class="entry__meta">Приватность</span>
+                            <h3>Обмеження телеметрії</h3>
+                            <span class="entry__meta">Приватність</span>
                         </div>
-                        <p class="entry__desc">Снижает объем диагностических данных, отправляемых в фоне на серверы Microsoft.</p>
+                        <p class="entry__desc">Зменшує обсяг діагностичних даних, які надсилаються у фоні на сервери Microsoft.</p>
                         <div class="entry__code">HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection<br><strong>AllowTelemetry = 0</strong></div>
                     </div>
 
                     <div class="entry" data-category="privacy">
                         <div class="entry__head">
-                            <h3>Отключение рекламного ID</h3>
-                            <span class="entry__meta">Приватность</span>
+                            <h3>Вимкнення рекламного ID</h3>
+                            <span class="entry__meta">Приватність</span>
                         </div>
-                        <p class="entry__desc">Запрещает приложениям использовать системный идентификатор для персонализации рекламы.</p>
+                        <p class="entry__desc">Забороняє застосункам використовувати системний ідентифікатор для персоналізації реклами.</p>
                         <div class="entry__code">HKCU\...\AdvertisingInfo<br><strong>Enabled = 0</strong></div>
                     </div>
 
                     <div class="entry" data-category="privacy">
                         <div class="entry__head">
-                            <h3>Отключение рекомендаций и тихих установок</h3>
-                            <span class="entry__meta">Приватность</span>
+                            <h3>Вимкнення рекомендацій і тихих інсталяцій</h3>
+                            <span class="entry__meta">Приватність</span>
                         </div>
-                        <p class="entry__desc">Убирает советы в меню «Пуск» и автоматическую подгрузку рекламных UWP-приложений.</p>
+                        <p class="entry__desc">Прибирає підказки в меню «Пуск» та автоматичне завантаження рекламних UWP-застосунків.</p>
                         <div class="entry__code">HKCU\...\ContentDeliveryManager<br><strong>SilentInstalledAppsEnabled = 0; SystemPaneSuggestionsEnabled = 0</strong></div>
                     </div>
 
                     <div class="entry" data-category="privacy">
                         <div class="entry__head">
-                            <h3>Отключение поиска Bing в меню «Пуск»</h3>
-                            <span class="entry__meta">Приватность</span>
+                            <h3>Вимкнення пошуку Bing у меню «Пуск»</h3>
+                            <span class="entry__meta">Приватність</span>
                         </div>
-                        <p class="entry__desc">Оставляет в поиске только локальные файлы и программы без сетевых запросов.</p>
+                        <p class="entry__desc">Залишає в пошуку лише локальні файли та програми без мережевих запитів.</p>
                         <div class="entry__code">HKCU\Software\Microsoft\Windows\CurrentVersion\Search<br><strong>BingSearchEnabled = 0</strong></div>
                     </div>
 
                     <div class="entry" data-category="privacy">
                         <div class="entry__head">
-                            <h3>Запрет фоновой работы UWP-приложений</h3>
-                            <span class="entry__meta">Приватность</span>
+                            <h3>Заборона фонової роботи UWP-застосунків</h3>
+                            <span class="entry__meta">Приватність</span>
                         </div>
-                        <p class="entry__desc">Не дает приложениям Microsoft Store оставаться активными в фоне после закрытия.</p>
+                        <p class="entry__desc">Не дозволяє застосункам Microsoft Store залишатися активними у фоні після закриття.</p>
                         <div class="entry__code">HKCU\...\BackgroundAccessApplications<br><strong>GlobalUserDisabled = 1</strong></div>
                     </div>
 
                     <div class="entry" data-category="ui">
                         <div class="entry__head">
-                            <h3>Задержка контекстных меню</h3>
-                            <span class="entry__meta">Интерфейс</span>
+                            <h3>Затримка контекстних меню</h3>
+                            <span class="entry__meta">Інтерфейс</span>
                         </div>
-                        <p class="entry__desc">Убирает стандартную задержку раскрытия меню с 400 мс до 0 мс.</p>
-                        <div class="entry__code">HKCU\Control Panel\Desktop<br><strong>MenuShowDelay = 0</strong> (по умолчанию: 400)</div>
+                        <p class="entry__desc">Прибирає стандартну затримку відкриття меню з 400 мс до 0 мс.</p>
+                        <div class="entry__code">HKCU\Control Panel\Desktop<br><strong>MenuShowDelay = 0</strong> (за замовчуванням: 400)</div>
                     </div>
 
                     <div class="entry" data-category="ui">
                         <div class="entry__head">
-                            <h3>Отключение эффектов прозрачности</h3>
-                            <span class="entry__meta">Интерфейс</span>
+                            <h3>Вимкнення ефектів прозорості</h3>
+                            <span class="entry__meta">Інтерфейс</span>
                         </div>
-                        <p class="entry__desc">Снижает нагрузку на композитор окон DWM и экономит видеопамять.</p>
-                        <div class="entry__code">HKCU\...\Themes\Personalize<br><strong>EnableTransparency = 0</strong> (по умолчанию: 1)</div>
+                        <p class="entry__desc">Знижує навантаження на композитор вікон DWM та економить відеопам'ять.</p>
+                        <div class="entry__code">HKCU\...\Themes\Personalize<br><strong>EnableTransparency = 0</strong> (за замовчуванням: 1)</div>
                     </div>
 
                     <div class="entry" data-category="ui">
                         <div class="entry__head">
-                            <h3>Отключение анимации сворачивания окон</h3>
-                            <span class="entry__meta">Интерфейс · ребут</span>
+                            <h3>Вимкнення анімації згортання вікон</h3>
+                            <span class="entry__meta">Інтерфейс · ребут</span>
                         </div>
-                        <p class="entry__desc">Окна сворачиваются и разворачиваются без плавной задержки.</p>
+                        <p class="entry__desc">Вікна згортаються та розгортаються без плавної затримки.</p>
                         <div class="entry__code">HKCU\Control Panel\Desktop\WindowMetrics<br><strong>MinAnimate = 0</strong></div>
                     </div>
 
                     <div class="entry" data-category="ui">
                         <div class="entry__head">
-                            <h3>Сплошной черный фон рабочего стола</h3>
-                            <span class="entry__meta">Интерфейс</span>
+                            <h3>Суцільний чорний фон робочого столу</h3>
+                            <span class="entry__meta">Інтерфейс</span>
                         </div>
-                        <p class="entry__desc">Устанавливает черный фон через WinAPI и сохраняет исходные обои для отката.</p>
-                        <div class="entry__code"><strong>SystemParametersInfoW (SPI_SETDESKWALLPAPER)</strong><br>Копия исходного файла сохраняется в backup/state.json</div>
+                        <p class="entry__desc">Встановлює чорний фон через WinAPI та зберігає початкові шпалери для відкату.</p>
+                        <div class="entry__code"><strong>SystemParametersInfoW (SPI_SETDESKWALLPAPER)</strong><br>Копія початкового файлу зберігається в backup/state.json</div>
                     </div>
                 </div>
             </div>
@@ -302,11 +302,11 @@
             <div class="footer__top">
                 <a href="index.html" class="logo">WinOptimizer</a>
                 <nav class="footer__nav">
-                    <a href="tweaks.html">Твики</a>
-                    <a href="services.html">Службы</a>
-                    <a href="benchmarks.html">Тесты</a>
-                    <a href="guides.html">Гайды</a>
-                    <a href="download.html">Скачать</a>
+                    <a href="tweaks.html">Твіки</a>
+                    <a href="services.html">Служби</a>
+                    <a href="benchmarks.html">Тести</a>
+                    <a href="guides.html">Гайди</a>
+                    <a href="download.html">Завантажити</a>
                     <a href="https://github.com/f1ndeer/optimization" target="_blank" rel="noopener">GitHub</a>
                 </nav>
             </div>

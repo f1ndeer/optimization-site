@@ -22,7 +22,7 @@
   <!-- Big Alert Label -->
   <rect x="50" y="50" width="340" height="42" rx="8" fill="#ff3b30" fill-opacity="0.15" stroke="#ff3b30" stroke-width="1.5" />
   <circle cx="75" cy="71" r="6" fill="#ff3b30" />
-  <text x="95" y="76" fill="#ff6b60" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">ДО ОПТИМИЗАЦИИ (СТОК WINDOWS)</text>
+  <text x="95" y="76" fill="#ff6b60" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">ДО НАЛАШТУВАННЯ (СТОК WINDOWS)</text>
 
   <!-- Problem Metrics Grid -->
   <g transform="translate(50, 120)">
@@ -30,7 +30,7 @@
     <rect width="255" height="120" rx="10" fill="#1b1214" stroke="#3d1e22" stroke-width="1" />
     <text x="18" y="32" fill="#a86d73" font-family="'Inter', sans-serif" font-size="12" font-weight="600">1% LOW FPS (CS2 / WARZONE)</text>
     <text x="18" y="74" fill="#ff453a" font-family="'JetBrains Mono', monospace" font-size="34" font-weight="800">68 FPS</text>
-    <text x="18" y="98" fill="#88444a" font-family="'Inter', sans-serif" font-size="11">Постоянные микрофризы в перестрелках</text>
+    <text x="18" y="98" fill="#88444a" font-family="'Inter', sans-serif" font-size="11">Постійні мікрофрізи під час навантаження</text>
   </g>
 
   <g transform="translate(335, 120)">
@@ -38,13 +38,13 @@
     <rect width="255" height="120" rx="10" fill="#1b1214" stroke="#3d1e22" stroke-width="1" />
     <text x="18" y="32" fill="#a86d73" font-family="'Inter', sans-serif" font-size="12" font-weight="600">DPC SYSTEM LATENCY</text>
     <text x="18" y="74" fill="#ff453a" font-family="'JetBrains Mono', monospace" font-size="34" font-weight="800">284 µs</text>
-    <text x="18" y="98" fill="#88444a" font-family="'Inter', sans-serif" font-size="11">Задержка драйверов ndis.sys &amp; dxgkrnl</text>
+    <text x="18" y="98" fill="#88444a" font-family="'Inter', sans-serif" font-size="11">Затримка драйверів ndis.sys &amp; dxgkrnl</text>
   </g>
 
   <g transform="translate(620, 120)">
     <!-- Problem 3 -->
     <rect width="255" height="120" rx="10" fill="#1b1214" stroke="#3d1e22" stroke-width="1" />
-    <text x="18" y="32" fill="#a86d73" font-family="'Inter', sans-serif" font-size="12" font-weight="600">ФОНОВЫЕ СЛУЖБЫ</text>
+    <text x="18" y="32" fill="#a86d73" font-family="'Inter', sans-serif" font-size="12" font-weight="600">ФОНОВІ СЛУЖБИ</text>
     <text x="18" y="74" fill="#ff453a" font-family="'JetBrains Mono', monospace" font-size="34" font-weight="800">87 служб</text>
     <text x="18" y="98" fill="#88444a" font-family="'Inter', sans-serif" font-size="11">SysMain, DiagTrack, Search, Maps</text>
   </g>
@@ -52,17 +52,17 @@
   <g transform="translate(905, 120)">
     <!-- Problem 4 -->
     <rect width="245" height="120" rx="10" fill="#1b1214" stroke="#3d1e22" stroke-width="1" />
-    <text x="18" y="32" fill="#a86d73" font-family="'Inter', sans-serif" font-size="12" font-weight="600">СЕТЕВОЙ ТРОТТЛИНГ</text>
-    <text x="18" y="74" fill="#ff453a" font-family="'JetBrains Mono', monospace" font-size="34" font-weight="800">АКТИВЕН</text>
-    <text x="18" y="98" fill="#88444a" font-family="'Inter', sans-serif" font-size="11">Лимит пакетов при открытом Discord</text>
+    <text x="18" y="32" fill="#a86d73" font-family="'Inter', sans-serif" font-size="12" font-weight="600">МЕРЕЖЕВИЙ ТРОТЛІНГ</text>
+    <text x="18" y="74" fill="#ff453a" font-family="'JetBrains Mono', monospace" font-size="34" font-weight="800">АКТИВНИЙ</text>
+    <text x="18" y="98" fill="#88444a" font-family="'Inter', sans-serif" font-size="11">Ліміт пакетів при відкритому Discord</text>
   </g>
 
   <!-- Spiky Frametime Graph Visualizer -->
   <g transform="translate(50, 270)">
     <rect width="1100" height="380" rx="12" fill="#120c0f" stroke="#38181e" stroke-width="1" />
     
-    <text x="28" y="40" fill="#ff7066" font-family="'Inter', sans-serif" font-size="16" font-weight="700">ЗАМЕР FRAMETIME СТОКОВОЙ WINDOWS (ВРЕМЯ КАДРА)</text>
-    <text x="28" y="62" fill="#8a444a" font-family="'Inter', sans-serif" font-size="12">Каждый пик вверх — это ощутимый рывок прицела (статтер) из-за системных прерываний</text>
+    <text x="28" y="40" fill="#ff7066" font-family="'Inter', sans-serif" font-size="16" font-weight="700">ЗАМІР FRAMETIME СТОКОВОЇ WINDOWS (ЧАС КАДРУ)</text>
+    <text x="28" y="62" fill="#8a444a" font-family="'Inter', sans-serif" font-size="12">Кожен пік угору — помітний ривок кадру (статтер) через системні переривання</text>
 
     <!-- Graph grid lines -->
     <g stroke="#261418" stroke-width="1" stroke-dasharray="4 4">
@@ -80,13 +80,13 @@
     <g transform="translate(160, 60)">
       <circle cx="0" cy="25" r="5" fill="#ffffff" stroke="#ff3b30" stroke-width="2" />
       <rect x="-60" y="-35" width="120" height="28" rx="4" fill="#ff3b30" />
-      <text x="0" y="-17" text-anchor="middle" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">ФРИЗ 33.2 ms</text>
+      <text x="0" y="-17" text-anchor="middle" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">ФРІЗ 33.2 ms</text>
     </g>
 
     <g transform="translate(330, 35)">
       <circle cx="0" cy="25" r="5" fill="#ffffff" stroke="#ff3b30" stroke-width="2" />
       <rect x="-70" y="-35" width="140" height="28" rx="4" fill="#ff3b30" />
-      <text x="0" y="-17" text-anchor="middle" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">SPКЕ SysMain 42ms</text>
+      <text x="0" y="-17" text-anchor="middle" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">SPIKE SysMain 42ms</text>
     </g>
 
     <g transform="translate(920, 25)">
@@ -97,6 +97,6 @@
 
     <!-- Bottom summary status -->
     <rect x="28" y="325" width="1042" height="38" rx="6" fill="#1e1014" />
-    <text x="44" y="349" fill="#ff7066" font-family="'JetBrains Mono', monospace" font-size="12">ИТОГО: 18 микрозадержек в минуту · Средний фреймтайм плавает: 14.8 – 46.2 мс · Дисплей пропускает кадры</text>
+    <text x="44" y="349" fill="#ff7066" font-family="'JetBrains Mono', monospace" font-size="12">ПІДСУМОК: 18 мікрозатримок за хвилину · фреймтайм коливається 14.8-46.2 мс</text>
   </g>
 </svg>

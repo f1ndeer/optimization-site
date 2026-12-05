@@ -34,25 +34,25 @@ function initInspector() {
         gamedvr: {
             label: "HKCU\\System\\GameConfigStore",
             val: "GameDVR_Enabled = 0",
-            desc: "Отключает фоновый захват видео и оверлей Game Bar, которые добавляют лишнюю буферизацию кадров.",
+            desc: "Вимикає фоновий запис відео та оверлей Game Bar, які додають зайву буферизацію кадрів.",
             code: 'reg add "HKCU\\System\\GameConfigStore" /v GameDVR_Enabled /t REG_DWORD /d 0 /f'
         },
         mmcss: {
             label: "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
             val: "SystemResponsiveness = 0 / GPU Priority = 8",
-            desc: "Убирает резерв процессорного времени под фоновые системные задачи и задает играм повышенный приоритет GPU.",
+            desc: "Прибирає резерв процесорного часу під фонові системні задачі та надає іграм підвищений пріоритет GPU.",
             code: 'reg add "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile" /v SystemResponsiveness /t REG_DWORD /d 0 /f'
         },
         nagle: {
             label: "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces",
             val: "TcpAckFrequency = 1 / TCPNoDelay = 1",
-            desc: "Отключает буферизацию мелких TCP-пакетов (алгоритм Нейгла), чтобы пакеты уходили в сеть без ожидания.",
+            desc: "Вимикає буферизацію дрібних TCP-пакетів (алгоритм Нейгла), щоб пакети надсилалися в мережу без очікування.",
             code: 'reg add "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile" /v NetworkThrottlingIndex /t REG_DWORD /d 0xffffffff /f'
         },
         sysmain: {
-            label: "Службы Windows (только на текущий сеанс)",
+            label: "Служби Windows (лише на поточний сеанс)",
             val: "SysMain, WSearch, DiagTrack",
-            desc: "Временная остановка фоновой индексации и телеметрии до перезагрузки. Тип запуска служб не изменяется.",
+            desc: "Тимчасова зупинка фонового індексування та телеметрії до перезавантаження. Тип запуску служб не змінюється.",
             code: "net stop SysMain /y && net stop WSearch /y && net stop DiagTrack /y"
         }
     };
@@ -160,7 +160,7 @@ function initLightbox() {
         <div class="lightbox-content">
             <div class="lightbox-top">
                 <span id="lightbox-caption"></span>
-                <button class="lightbox-close-btn" type="button">Закрыть</button>
+                <button class="lightbox-close-btn" type="button">Закрити</button>
             </div>
             <img id="lightbox-img" src="" alt="">
         </div>
@@ -205,8 +205,8 @@ function initCopyButtons() {
             const text = btn.getAttribute("data-copy");
             if (!text) return;
             navigator.clipboard.writeText(text)
-                .then(() => showToast("Скопировано"))
-                .catch(() => showToast("Не удалось скопировать"));
+                .then(() => showToast("Скопійовано"))
+                .catch(() => showToast("Не вдалося скопіювати"));
         });
     });
 }

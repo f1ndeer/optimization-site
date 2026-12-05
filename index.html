@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WinOptimizer — настройка Windows 10 и 11</title>
-    <meta name="description" content="Нативная утилита для Windows 10 и 11: 26 параметров реестра, временная остановка 18 фоновых служб, очистка памяти и полный откат изменений.">
+    <title>WinOptimizer — налаштування Windows 10 та 11</title>
+    <meta name="description" content="Нативна утиліта для Windows 10 та 11: 26 параметрів реєстру, тимчасова зупинка 18 фонових служб, очищення пам'яті та повний відкат змін.">
     <meta name="theme-color" content="#0a0b0d">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,11 +19,11 @@
             <a href="index.html" class="logo">WinOptimizer</a>
 
             <nav class="nav" id="nav">
-                <a href="tweaks.html" class="nav__link">Твики</a>
-                <a href="services.html" class="nav__link">Службы</a>
-                <a href="benchmarks.html" class="nav__link">Тесты</a>
-                <a href="guides.html" class="nav__link">Гайды</a>
-                <a href="download.html" class="nav__link">Скачать</a>
+                <a href="tweaks.html" class="nav__link">Твіки</a>
+                <a href="services.html" class="nav__link">Служби</a>
+                <a href="benchmarks.html" class="nav__link">Тести</a>
+                <a href="guides.html" class="nav__link">Гайди</a>
+                <a href="download.html" class="nav__link">Завантажити</a>
             </nav>
 
             <button class="burger" id="burger" aria-label="Меню" type="button">
@@ -36,33 +36,33 @@
         <section class="page-intro">
             <div class="container">
                 <span class="kicker">Windows 10 / 11 x64 · v2.0.0 · Rust</span>
-                <h1>Настройка Windows без лишних оболочек и скрытых скриптов</h1>
+                <h1>Налаштування Windows без зайвих оболонок і прихованих скриптів</h1>
                 <p class="lead">
-                    WinOptimizer — небольшой автономный exe-файл с открытым исходным кодом. Применяет 26 параметров реестра, останавливает 18 фоновых служб на текущий сеанс, сбрасывает неактивный кэш ОЗУ и сохраняет резервную копию всех изменений для отката.
+                    WinOptimizer — невеликий автономний exe-файл із відкритим вихідним кодом. Застосовує 26 параметрів реєстру, зупиняє 18 фонових служб на поточний сеанс, скидає неактивний кеш ОЗП і зберігає резервну копію всіх змін для відкату.
                 </p>
 
                 <div class="actions">
-                    <a href="https://github.com/f1ndeer/optimization/releases/download/v2.0.0/WinOptimizer.exe" download="WinOptimizer.exe" class="btn">Скачать WinOptimizer.exe (3.3 МБ)</a>
-                    <a href="download.html" class="text-link">Контрольная сумма и инструкция</a>
-                    <a href="https://github.com/f1ndeer/optimization" target="_blank" rel="noopener" class="text-link">Исходный код на GitHub</a>
+                    <a href="https://github.com/f1ndeer/optimization/releases/download/v2.0.0/WinOptimizer.exe" download="WinOptimizer.exe" class="btn">Завантажити WinOptimizer.exe (3.3 МБ)</a>
+                    <a href="download.html" class="text-link">Контрольна сума та інструкція</a>
+                    <a href="https://github.com/f1ndeer/optimization" target="_blank" rel="noopener" class="text-link">Вихідний код на GitHub</a>
                 </div>
 
                 <div class="meta-strip">
                     <div class="meta-item">
-                        <span class="meta-label">Реестр</span>
-                        <span class="meta-value">26 параметров</span>
+                        <span class="meta-label">Реєстр</span>
+                        <span class="meta-value">26 параметрів</span>
                     </div>
                     <div class="meta-item">
-                        <span class="meta-label">Службы</span>
-                        <span class="meta-value">18 на текущий сеанс</span>
+                        <span class="meta-label">Служби</span>
+                        <span class="meta-value">18 на поточний сеанс</span>
                     </div>
                     <div class="meta-item">
-                        <span class="meta-label">Сборка</span>
-                        <span class="meta-value">3.3 МБ, без установщика</span>
+                        <span class="meta-label">Збірка</span>
+                        <span class="meta-value">3.3 МБ, без інсталятора</span>
                     </div>
                     <div class="meta-item">
-                        <span class="meta-label">Откат</span>
-                        <span class="meta-value">backup/state.json и Restore Point</span>
+                        <span class="meta-label">Відкат</span>
+                        <span class="meta-value">backup/state.json та Restore Point</span>
                     </div>
                 </div>
             </div>
@@ -70,64 +70,64 @@
 
         <section class="section" id="modules">
             <div class="container">
-                <h2>Что именно делает программа</h2>
+                <h2>Що саме робить програма</h2>
                 <p class="section-desc">
-                    Каждый модуль работает с конкретными параметрами системы. Ничего не выполняется скрыто — перед применением можно посмотреть ключи реестра и команды.
+                    Кожен модуль працює з конкретними параметрами системи. Нічого не виконується приховано — перед застосуванням можна перевірити ключі реєстру та команди.
                 </p>
 
                 <div class="grid-2">
                     <div class="entry">
                         <div class="entry__head">
-                            <h3>Планировщик CPU и GPU</h3>
+                            <h3>Планувальник CPU та GPU</h3>
                             <span class="entry__meta">MMCSS</span>
                         </div>
-                        <p class="entry__desc">Снижает резерв системных потоков и повышает приоритет активного полноэкранного приложения.</p>
+                        <p class="entry__desc">Зменшує резерв системних потоків і підвищує пріоритет активного повноекранного застосунку.</p>
                         <div class="entry__code"><strong>SystemResponsiveness = 0</strong>, <strong>GPU Priority = 8</strong>, Win32PrioritySeparation = 0x26</div>
                     </div>
 
                     <div class="entry">
                         <div class="entry__head">
-                            <h3>Сетевой стек</h3>
+                            <h3>Мережевий стек</h3>
                             <span class="entry__meta">TCP/IP</span>
                         </div>
-                        <p class="entry__desc">Отключает системный лимит сетевых пакетов и буферизацию алгоритма Нейгла для сетевых интерфейсов.</p>
+                        <p class="entry__desc">Вимикає системне обмеження мережевих пакетів і буферизацію алгоритму Нейгла для мережевих інтерфейсів.</p>
                         <div class="entry__code"><strong>NetworkThrottlingIndex = 0xFFFFFFFF</strong>, TcpAckFrequency = 1, TCPNoDelay = 1</div>
                     </div>
 
                     <div class="entry">
                         <div class="entry__head">
-                            <h3>Фоновые службы</h3>
+                            <h3>Фонові служби</h3>
                             <span class="entry__meta">18 служб</span>
                         </div>
-                        <p class="entry__desc">Останавливает SysMain, WSearch, DiagTrack и неиспользуемые службы Xbox только до следующей перезагрузки.</p>
-                        <div class="entry__code">Тип запуска в реестре не ломается — после перезапуска службы работают штатно.</div>
+                        <p class="entry__desc">Зупиняє SysMain, WSearch, DiagTrack та невикористовувані служби Xbox лише до наступного перезавантаження.</p>
+                        <div class="entry__code">Тип запуску в реєстрі не змінюється — після перезапуску служби працюють штатно.</div>
                     </div>
 
                     <div class="entry">
                         <div class="entry__head">
-                            <h3>Очистка памяти и кэша</h3>
+                            <h3>Очищення пам'яті та кешу</h3>
                             <span class="entry__meta">WinAPI</span>
                         </div>
-                        <p class="entry__desc">Сбрасывает рабочий набор неактивных процессов через EmptyWorkingSet и чистит кэш шейдеров DirectX, NVIDIA и AMD.</p>
-                        <div class="entry__code"><strong>EmptyWorkingSet</strong> + очистка временных файлов и поврежденных шейдеров</div>
+                        <p class="entry__desc">Скидає робочий набір неактивних процесів через EmptyWorkingSet і очищає кеш шейдерів DirectX, NVIDIA та AMD.</p>
+                        <div class="entry__code"><strong>EmptyWorkingSet</strong> + очищення тимчасових файлів і пошкоджених шейдерів</div>
                     </div>
 
                     <div class="entry">
                         <div class="entry__head">
-                            <h3>Черный фон рабочего стола</h3>
+                            <h3>Чорний фон робочого столу</h3>
                             <span class="entry__meta">DWM</span>
                         </div>
-                        <p class="entry__desc">Переключает обои на сплошной черный цвет для снижения расхода видеопамяти проводником и сохраняет исходный файл.</p>
-                        <div class="entry__code">Оригинальные обои сохраняются в <strong>backup/</strong> и возвращаются одной кнопкой.</div>
+                        <p class="entry__desc">Перемикає шпалери на суцільний чорний колір для зменшення витрат відеопам'яті провідником і зберігає початковий файл.</p>
+                        <div class="entry__code">Оригінальні шпалери зберігаються в <strong>backup/</strong> і повертаються однією кнопкою.</div>
                     </div>
 
                     <div class="entry">
                         <div class="entry__head">
-                            <h3>Резервное копирование</h3>
-                            <span class="entry__meta">Откат</span>
+                            <h3>Резервне копіювання</h3>
+                            <span class="entry__meta">Відкат</span>
                         </div>
-                        <p class="entry__desc">Перед записью любого параметра сохраняет исходное значение ключа и позволяет создать системную точку восстановления.</p>
-                        <div class="entry__code">Состояние хранится локально в <strong>backup/state.json</strong> рядом с exe-файлом.</div>
+                        <p class="entry__desc">Перед записом будь-якого параметра зберігає початкове значення ключа та дозволяє створити системну точку відновлення.</p>
+                        <div class="entry__code">Стан зберігається локально в <strong>backup/state.json</strong> поруч із exe-файлом.</div>
                     </div>
                 </div>
             </div>
@@ -135,43 +135,43 @@
 
         <section class="section" id="inspector">
             <div class="container">
-                <h2>Примеры команд и ключей реестра</h2>
+                <h2>Приклади команд і ключів реєстру</h2>
                 <p class="section-desc">
-                    Выберите пункт слева, чтобы посмотреть, какие именно значения изменяет утилита. Любую команду можно выполнить вручную без самой программы.
+                    Оберіть пункт ліворуч, щоб побачити, які саме значення змінює утиліта. Будь-яку команду можна виконати вручну без самої програми.
                 </p>
 
                 <div class="inspector">
                     <div class="inspector-list">
                         <button class="inspector-item is-selected" data-inspect="gamedvr" type="button">
-                            <div class="inspector-item__title">Xbox GameDVR и фоновая запись</div>
-                            <div class="inspector-item__sub">Отключает скрытую запись экрана и оверлей Game Bar.</div>
+                            <div class="inspector-item__title">Xbox GameDVR та фоновий запис</div>
+                            <div class="inspector-item__sub">Вимикає прихований запис екрана й оверлей Game Bar.</div>
                         </button>
 
                         <button class="inspector-item" data-inspect="mmcss" type="button">
                             <div class="inspector-item__title">MMCSS Multimedia Scheduler</div>
-                            <div class="inspector-item__sub">Снимает 20% резерв процессора под фоновые задачи Windows.</div>
+                            <div class="inspector-item__sub">Прибирає 20% резерв процесора під фонові задачі Windows.</div>
                         </button>
 
                         <button class="inspector-item" data-inspect="nagle" type="button">
-                            <div class="inspector-item__title">Сетевой троттлинг и TCPNoDelay</div>
-                            <div class="inspector-item__sub">Убирает ограничение обработки пакетов и буферизацию TCP.</div>
+                            <div class="inspector-item__title">Мережевий тротлінг і TCPNoDelay</div>
+                            <div class="inspector-item__sub">Прибирає обмеження обробки пакетів і буферизацію TCP.</div>
                         </button>
 
                         <button class="inspector-item" data-inspect="sysmain" type="button">
-                            <div class="inspector-item__title">Службы SysMain, WSearch, DiagTrack</div>
-                            <div class="inspector-item__sub">Останавливает фоновое индексирование диска и телеметрию на сеанс.</div>
+                            <div class="inspector-item__title">Служби SysMain, WSearch, DiagTrack</div>
+                            <div class="inspector-item__sub">Зупиняє фонове індексування диска та телеметрію на сеанс.</div>
                         </button>
                     </div>
 
                     <div class="inspector-detail">
                         <div class="inspector-detail__label" id="inspector-label">HKCU\System\GameConfigStore</div>
                         <div class="inspector-detail__val" id="inspector-val">GameDVR_Enabled = 0</div>
-                        <p class="inspector-detail__desc" id="inspector-desc">Отключает фоновый захват видео и оверлей Game Bar, которые добавляют лишнюю буферизацию кадров.</p>
+                        <p class="inspector-detail__desc" id="inspector-desc">Вимикає фоновий запис відео та оверлей Game Bar, які додають зайву буферизацію кадрів.</p>
 
                         <div class="code-block">
                             <div class="code-block__bar">
                                 <span>Команда</span>
-                                <button class="copy-btn" id="inspector-copy" data-copy='reg add "HKCU\System\GameConfigStore" /v GameDVR_Enabled /t REG_DWORD /d 0 /f' type="button">Скопировать</button>
+                                <button class="copy-btn" id="inspector-copy" data-copy='reg add "HKCU\System\GameConfigStore" /v GameDVR_Enabled /t REG_DWORD /d 0 /f' type="button">Скопіювати</button>
                             </div>
                             <div id="inspector-code">reg add "HKCU\System\GameConfigStore" /v GameDVR_Enabled /t REG_DWORD /d 0 /f</div>
                         </div>
@@ -182,52 +182,52 @@
 
         <section class="section" id="gallery">
             <div class="container">
-                <h2>Интерфейс программы</h2>
+                <h2>Інтерфейс програми</h2>
                 <p class="section-desc">
-                    Нажмите на изображение, чтобы открыть его в полном размере.
+                    Натисніть на зображення, щоб відкрити його в повному розмірі.
                 </p>
 
                 <div class="gallery-tabs">
-                    <button class="gallery-tab is-active" type="button">Обзор</button>
-                    <button class="gallery-tab" type="button">Твики</button>
-                    <button class="gallery-tab" type="button">Службы</button>
-                    <button class="gallery-tab" type="button">Замеры</button>
+                    <button class="gallery-tab is-active" type="button">Огляд</button>
+                    <button class="gallery-tab" type="button">Твіки</button>
+                    <button class="gallery-tab" type="button">Служби</button>
+                    <button class="gallery-tab" type="button">Заміри</button>
                     <button class="gallery-tab" type="button">Фреймтайм</button>
                 </div>
 
-                <div class="gallery-slide is-active" data-lightbox="assets/images/preview-dashboard.svg" data-title="Главная панель WinOptimizer">
-                    <img src="assets/images/preview-dashboard.svg" alt="Главная панель WinOptimizer">
+                <div class="gallery-slide is-active" data-lightbox="assets/images/preview-dashboard.svg" data-title="Головна панель WinOptimizer">
+                    <img src="assets/images/preview-dashboard.svg" alt="Головна панель WinOptimizer">
                 </div>
-                <div class="gallery-slide" data-lightbox="assets/images/preview-tweaks.svg" data-title="Раздел твиков реестра">
-                    <img src="assets/images/preview-tweaks.svg" alt="Раздел твиков реестра">
+                <div class="gallery-slide" data-lightbox="assets/images/preview-tweaks.svg" data-title="Розділ твіків реєстру">
+                    <img src="assets/images/preview-tweaks.svg" alt="Розділ твіків реєстру">
                 </div>
-                <div class="gallery-slide" data-lightbox="assets/images/preview-services.svg" data-title="Раздел фоновых служб">
-                    <img src="assets/images/preview-services.svg" alt="Раздел фоновых служб">
+                <div class="gallery-slide" data-lightbox="assets/images/preview-services.svg" data-title="Розділ фонових служб">
+                    <img src="assets/images/preview-services.svg" alt="Розділ фонових служб">
                 </div>
-                <div class="gallery-slide" data-lightbox="assets/images/preview-benchmarks.svg" data-title="Сравнение 1% Low FPS">
-                    <img src="assets/images/preview-benchmarks.svg" alt="Сравнение 1% Low FPS">
+                <div class="gallery-slide" data-lightbox="assets/images/preview-benchmarks.svg" data-title="Порівняння 1% Low FPS">
+                    <img src="assets/images/preview-benchmarks.svg" alt="Порівняння 1% Low FPS">
                 </div>
-                <div class="gallery-slide" data-lightbox="assets/images/preview-after-opt.svg" data-title="График времени кадра после настройки">
-                    <img src="assets/images/preview-after-opt.svg" alt="График времени кадра после настройки">
+                <div class="gallery-slide" data-lightbox="assets/images/preview-after-opt.svg" data-title="Графік часу кадру після налаштування">
+                    <img src="assets/images/preview-after-opt.svg" alt="Графік часу кадру після налаштування">
                 </div>
             </div>
         </section>
 
         <section class="section" id="docs">
             <div class="container">
-                <h2>Документация и справочники</h2>
+                <h2>Документація та довідники</h2>
                 <div class="grid-3">
                     <div class="entry">
-                        <h3><a href="tweaks.html" class="text-link">26 твиков реестра</a></h3>
-                        <p class="entry__desc" style="margin-top: 8px;">Полный список параметров с путями в HKLM/HKCU, исходными и новыми значениями.</p>
+                        <h3><a href="tweaks.html" class="text-link">26 твіків реєстру</a></h3>
+                        <p class="entry__desc" style="margin-top: 8px;">Повний перелік параметрів зі шляхами в HKLM/HKCU, початковими та новими значеннями.</p>
                     </div>
                     <div class="entry">
-                        <h3><a href="services.html" class="text-link">18 фоновых служб</a></h3>
-                        <p class="entry__desc" style="margin-top: 8px;">Описание каждой службы, команда остановки и влияние на систему.</p>
+                        <h3><a href="services.html" class="text-link">18 фонових служб</a></h3>
+                        <p class="entry__desc" style="margin-top: 8px;">Опис кожної служби, команда зупинки та вплив на роботу системи.</p>
                     </div>
                     <div class="entry">
-                        <h3><a href="benchmarks.html" class="text-link">Тесты и 15 гайдов</a></h3>
-                        <p class="entry__desc" style="margin-top: 8px;">Замеры 1% Low FPS, DPC Latency и заметки по настройке BIOS, драйверов и Windows.</p>
+                        <h3><a href="benchmarks.html" class="text-link">Тести та 15 гайдів</a></h3>
+                        <p class="entry__desc" style="margin-top: 8px;">Заміри 1% Low FPS, DPC Latency та нотатки щодо налаштування BIOS, драйверів і Windows.</p>
                     </div>
                 </div>
             </div>
@@ -235,35 +235,35 @@
 
         <section class="section" id="faq">
             <div class="container">
-                <h2>Частые вопросы</h2>
+                <h2>Часті запитання</h2>
                 <div class="faq-list">
                     <div class="faq-row">
                         <button class="faq-header" type="button">
-                            <span>Насколько это безопасно для системы?</span>
+                            <span>Наскільки це безпечно для системи?</span>
                             <span class="faq-symbol">+</span>
                         </button>
                         <div class="faq-body">
-                            Все изменения обратимы. Перед применением программа сохраняет исходные ключи реестра в <code>backup/state.json</code> и позволяет создать точку восстановления Windows. Службы останавливаются только до перезагрузки.
+                            Усі зміни зворотні. Перед застосуванням програма зберігає початкові ключі реєстру в <code>backup/state.json</code> і дозволяє створити точку відновлення Windows. Служби зупиняються лише до перезавантаження.
                         </div>
                     </div>
 
                     <div class="faq-row">
                         <button class="faq-header" type="button">
-                            <span>Как вернуть прежние обои после черного режима?</span>
+                            <span>Як повернути попередні шпалери після чорного режиму?</span>
                             <span class="faq-symbol">+</span>
                         </button>
                         <div class="faq-body">
-                            При переключении на черный фон утилита копирует путь и файл исходных обоев в папку <code>backup/</code>. В интерфейсе есть кнопка возврата, которая восстанавливает прежнюю картинку.
+                            Під час перемикання на чорний фон утиліта копіює шлях і файл початкових шпалер у папку <code>backup/</code>. В інтерфейсі є кнопка повернення, яка відновлює попереднє зображення.
                         </div>
                     </div>
 
                     <div class="faq-row">
                         <button class="faq-header" type="button">
-                            <span>Зачем программе права администратора?</span>
+                            <span>Навіщо програмі права адміністратора?</span>
                             <span class="faq-symbol">+</span>
                         </button>
                         <div class="faq-body">
-                            Windows не дает обычным процессам останавливать системные службы и записывать параметры в ветку <code>HKEY_LOCAL_MACHINE</code>. Исходный код открыт на GitHub, при желании можно собрать exe самостоятельно через <code>cargo build --release</code>.
+                            Windows не дозволяє звичайним процесам зупиняти системні служби та записувати параметри у гілку <code>HKEY_LOCAL_MACHINE</code>. Вихідний код відкритий на GitHub — за бажання exe можна зібрати самостійно через <code>cargo build --release</code>.
                         </div>
                     </div>
                 </div>
@@ -276,11 +276,11 @@
             <div class="footer__top">
                 <a href="index.html" class="logo">WinOptimizer</a>
                 <nav class="footer__nav">
-                    <a href="tweaks.html">Твики</a>
-                    <a href="services.html">Службы</a>
-                    <a href="benchmarks.html">Тесты</a>
-                    <a href="guides.html">Гайды</a>
-                    <a href="download.html">Скачать</a>
+                    <a href="tweaks.html">Твіки</a>
+                    <a href="services.html">Служби</a>
+                    <a href="benchmarks.html">Тести</a>
+                    <a href="guides.html">Гайди</a>
+                    <a href="download.html">Завантажити</a>
                     <a href="https://github.com/f1ndeer/optimization" target="_blank" rel="noopener">GitHub</a>
                 </nav>
             </div>

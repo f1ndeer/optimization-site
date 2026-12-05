@@ -27,14 +27,14 @@
   <g transform="translate(60, 50)">
     <rect width="280" height="34" rx="6" fill="#141824" stroke="#242c3d" stroke-width="1" />
     <text x="140" y="22" text-anchor="middle" fill="#00f0ff" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">BENCHMARK LAB // 1% LOW TESTS</text>
-    <text x="0" y="70" fill="#ffffff" font-family="'Inter', sans-serif" font-size="26" font-weight="800">Сравнение 1% Low FPS в соревновательных играх</text>
-    <text x="0" y="96" fill="#8892a6" font-family="'Inter', sans-serif" font-size="13">Тестовый стенд: Intel Core i5-12400F · RTX 3060 12GB · 32GB DDR4-3600 · 1080p Competitive</text>
+    <text x="0" y="70" fill="#ffffff" font-family="'Inter', sans-serif" font-size="26" font-weight="800">Порівняння 1% Low FPS в іграх</text>
+    <text x="0" y="96" fill="#8892a6" font-family="'Inter', sans-serif" font-size="13">Тестовий стенд: Intel Core i5-12400F · RTX 3060 12GB · 32GB DDR4-3600 · 1080p Competitive</text>
   </g>
 
   <!-- Legend -->
   <g transform="translate(860, 90)">
     <rect x="0" y="0" width="16" height="12" rx="2" fill="#3a3d4d" />
-    <text x="24" y="11" fill="#8892a6" font-family="'Inter', sans-serif" font-size="12">Сток Windows</text>
+    <text x="24" y="11" fill="#8892a6" font-family="'Inter', sans-serif" font-size="12">Стокова Windows</text>
     <rect x="130" y="0" width="16" height="12" rx="2" fill="url(#barOpt)" />
     <text x="154" y="11" fill="#00e676" font-family="'Inter', sans-serif" font-size="12" font-weight="600">WinOptimizer</text>
   </g>
