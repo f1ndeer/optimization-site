@@ -49,7 +49,7 @@
   <!-- Window Title -->
   <text x="145" y="70" fill="#a0a0b0" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600">WINOPTIMIZER // PRO SYSTEM CONTROL SUITE v2.0</text>
   <rect x="1010" y="52" width="130" height="26" rx="4" fill="#00e676" fill-opacity="0.12" stroke="#00e676" stroke-width="1" />
-  <text x="1075" y="69" text-anchor="middle" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">● LIVE MONITOR</text>
+  <text x="1075" y="69" text-anchor="middle" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">LIVE MONITOR</text>
 
   <!-- Left Sidebar Navigation -->
   <rect x="40" y="90" width="220" height="570" fill="#101014" />
@@ -59,16 +59,16 @@
     <!-- Active Nav Item -->
     <rect x="52" y="115" width="196" height="38" rx="6" fill="#1f1f28" stroke="#383848" stroke-width="1" />
     <rect x="52" y="115" width="3" height="38" rx="1.5" fill="#00e676" />
-    <text x="75" y="139" fill="#ffffff" font-weight="600">⚡ Обзор системы</text>
+    <text x="75" y="139" fill="#ffffff" font-weight="600">Обзор системы</text>
 
     <!-- Nav Items -->
-    <text x="75" y="184" fill="#888898">🛠 Твики реестра (26)</text>
-    <text x="75" y="228" fill="#888898">⚙ Службы Windows (18)</text>
-    <text x="75" y="272" fill="#888898">🌐 Сетевой стек QoS</text>
-    <text x="75" y="316" fill="#888898">🧹 Очистка Working Set</text>
-    <text x="75" y="360" fill="#888898">🎮 Игровой бустер 1% Low</text>
+    <text x="75" y="184" fill="#888898">Твики реестра (26)</text>
+    <text x="75" y="228" fill="#888898">Службы Windows (18)</text>
+    <text x="75" y="272" fill="#888898">Сетевой стек QoS</text>
+    <text x="75" y="316" fill="#888898">Очистка Working Set</text>
+    <text x="75" y="360" fill="#888898">Игровой режим 1% Low</text>
     <text x="75" y="404" fill="#888898">⬛ OLED Pure Black</text>
-    <text x="75" y="448" fill="#888898">🛡 Резервные копии</text>
+    <text x="75" y="448" fill="#888898">Резервные копии</text>
   </g>
 
   <!-- System Spec Pill -->
@@ -84,7 +84,7 @@
     <text x="18" y="70" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="34" font-weight="800">+38.4%</text>
     <text x="18" y="94" fill="#505060" font-family="'Inter', sans-serif" font-size="11">Без статтеров в CS2 &amp; Warzone</text>
     <circle cx="230" cy="35" r="14" fill="#00e676" fill-opacity="0.1" />
-    <text x="230" y="40" text-anchor="middle" fill="#00e676" font-size="14">▲</text>
+    <text x="230" y="40" text-anchor="middle" fill="#00e676" font-size="14">+</text>
   </g>
 
   <!-- Card 2: DPC Latency -->
@@ -94,7 +94,7 @@
     <text x="18" y="70" fill="#00b0ff" font-family="'JetBrains Mono', monospace" font-size="34" font-weight="800">8.2 µs</text>
     <text x="18" y="94" fill="#505060" font-family="'Inter', sans-serif" font-size="11">Было: 142 µs (Снижено на 94%)</text>
     <circle cx="230" cy="35" r="14" fill="#00b0ff" fill-opacity="0.1" />
-    <text x="230" y="40" text-anchor="middle" fill="#00b0ff" font-size="14">⚡</text>
+    <text x="230" y="40" text-anchor="middle" fill="#00b0ff" font-size="14">OK</text>
   </g>
 
   <!-- Card 3: RAM Freed -->
@@ -104,7 +104,7 @@
     <text x="18" y="70" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="34" font-weight="800">2.84 GB</text>
     <text x="18" y="94" fill="#505060" font-family="'Inter', sans-serif" font-size="11">SysMain + Telemetry выгружены</text>
     <circle cx="230" cy="35" r="14" fill="#ffffff" fill-opacity="0.1" />
-    <text x="230" y="40" text-anchor="middle" fill="#ffffff" font-size="14">✓</text>
+    <text x="230" y="40" text-anchor="middle" fill="#ffffff" font-size="14">OK</text>
   </g>
 
   <!-- Big Graph Section: Frametime Consistency -->
@@ -147,10 +147,10 @@
     <text x="24" y="28" fill="#a0a0b5" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600">> REAL-TIME KERNEL EVENTS</text>
     
     <g font-family="'JetBrains Mono', monospace" font-size="11" fill="#c0c0d0">
-      <text x="24" y="55"><tspan fill="#00e676">✔ [02:29:14]</tspan> MMCSS Gaming Priority: 8 (GPU MAX Assigned)</text>
-      <text x="24" y="78"><tspan fill="#00e676">✔ [02:29:15]</tspan> TCPNoDelay = 1, NetworkThrottlingIndex = 0xFFFFFFFF applied</text>
-      <text x="24" y="101"><tspan fill="#00e676">✔ [02:29:16]</tspan> SysMain (Superfetch) and DiagTrack telemetry disabled</text>
-      <text x="24" y="124"><tspan fill="#00b0ff">⚡ [02:29:17]</tspan> Ready for competitive matchmaking. 0 dropped frames detected.</text>
+      <text x="24" y="55"><tspan fill="#00e676">OK [02:29:14]</tspan> MMCSS Gaming Priority: 8 (GPU MAX Assigned)</text>
+      <text x="24" y="78"><tspan fill="#00e676">OK [02:29:15]</tspan> TCPNoDelay = 1, NetworkThrottlingIndex = 0xFFFFFFFF applied</text>
+      <text x="24" y="101"><tspan fill="#00e676">OK [02:29:16]</tspan> SysMain (Superfetch) and DiagTrack telemetry disabled</text>
+      <text x="24" y="124"><tspan fill="#00b0ff">OK [02:29:17]</tspan> Ready for competitive matchmaking. 0 dropped frames detected.</text>
     </g>
 
     <!-- Quick Action Button in Console -->

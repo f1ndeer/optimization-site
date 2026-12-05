@@ -1,463 +1,200 @@
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Скачать WinOptimizer v2.0 — Официальный релиз для Windows 10 & 11</title>
-    <meta name="description" content="Бесплатная загрузка WinOptimizer v2.0. Пакет тонкой настройки ОС, оптимизации 1% Low FPS, отключения телеметрии и глубокой очистки. Проверено SHA-256.">
-    <meta name="theme-color" content="#000000">
+    <title>Скачать WinOptimizer v2.0.0</title>
+    <meta name="description" content="Скачать WinOptimizer v2.0.0 для Windows 10 и 11 x64. Автономный exe-файл на Rust, контрольная сумма SHA-256 и инструкция по запуску.">
+    <meta name="theme-color" content="#0a0b0d">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/variables.css">
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/animations.css">
-    <link rel="stylesheet" href="css/layout.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/sections.css">
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <style>
-        .download-hero-grid {
-            display: grid;
-            grid-template-columns: 1.3fr 0.9fr;
-            gap: 28px;
-            align-items: stretch;
-            margin-bottom: 50px;
-        }
-        
-        .main-download-box {
-            background: var(--surface);
-            border: 1px solid var(--border-strong);
-            border-radius: var(--radius-lg);
-            padding: 36px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .download-side-box {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        
-        .hash-card {
-            background: #000000;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            padding: 16px;
-            font-family: var(--font-mono);
-            font-size: 12px;
-            word-break: break-all;
-            position: relative;
-        }
-        
-        .hash-card b {
-            color: #ffffff;
-            display: block;
-            margin-bottom: 6px;
-            font-size: 11px;
-            letter-spacing: 0.05em;
-        }
-        
-        .copy-hash-btn {
-            margin-top: 10px;
-            padding: 4px 10px;
-            background: #141414;
-            border: 1px solid var(--border-strong);
-            color: #ffffff;
-            border-radius: 4px;
-            font-size: 11px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        
-        .copy-hash-btn:hover {
-            background: #222222;
-            border-color: #ffffff;
-        }
-        
-        .step-num-badge {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: #ffffff;
-            color: #000000;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 14px;
-            flex-shrink: 0;
-        }
-        
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-top: 30px;
-        }
-        
-        .step-item {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 24px;
-            transition: all 0.25s var(--ease);
-        }
-        
-        .step-item:hover {
-            background: var(--surface-hover);
-            border-color: var(--border-strong);
-            transform: translateY(-3px);
-        }
-        
-        .req-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 13px;
-        }
-        
-        .req-table th,
-        .req-table td {
-            padding: 12px 16px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-        }
-        
-        .req-table th {
-            color: var(--text-dim);
-            font-weight: 500;
-            background: rgba(255, 255, 255, 0.02);
-        }
-        
-        .changelog-pill {
-            display: inline-block;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 11px;
-            font-weight: 600;
-            font-family: var(--font-mono);
-            margin-right: 6px;
-        }
-        
-        .pill-new {
-            background: rgba(0, 230, 118, 0.15);
-            color: #00e676;
-            border: 1px solid rgba(0, 230, 118, 0.3);
-        }
-        
-        .pill-fix {
-            background: rgba(0, 176, 255, 0.15);
-            color: #00b0ff;
-            border: 1px solid rgba(0, 176, 255, 0.3);
-        }
-        
-        .pill-perf {
-            background: rgba(255, 171, 0, 0.15);
-            color: #ffab00;
-            border: 1px solid rgba(255, 171, 0, 0.3);
-        }
-        
-        @media (max-width: 900px) {
-            .download-hero-grid {
-                grid-template-columns: 1fr;
-            }
-            .steps-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-    <div id="webgl-canvas-container"></div>
-    <div class="bg-grid-lines" aria-hidden="true"></div>
-
-    <!-- ШАПКА -->
-    <header class="header" id="header">
+    <header class="header">
         <div class="container header__inner">
-            <a href="index.html" class="logo">
-                <span class="logo-icon">⚡</span>
-                <span>WinOptimizer</span>
-            </a>
+            <a href="index.html" class="logo">WinOptimizer</a>
 
             <nav class="nav" id="nav">
-                <a href="tweaks.html" class="nav__link">Твики (26)</a>
-                <a href="services.html" class="nav__link">Службы (18)</a>
-                <a href="benchmarks.html" class="nav__link">Тесты & FPS</a>
-                <a href="guides.html" class="nav__link">Гайды (15)</a>
-                <a href="download.html" class="nav__link" style="color: #ffffff;">Скачать</a>
+                <a href="tweaks.html" class="nav__link">Твики</a>
+                <a href="services.html" class="nav__link">Службы</a>
+                <a href="benchmarks.html" class="nav__link">Тесты</a>
+                <a href="guides.html" class="nav__link">Гайды</a>
+                <a href="download.html" class="nav__link is-active">Скачать</a>
             </nav>
 
-            <a href="#download-section" class="btn btn--small btn--white">Скачать v2.0</a>
-
-            <button class="burger" id="burger" aria-label="Меню">
+            <button class="burger" id="burger" aria-label="Меню" type="button">
                 <span></span><span></span>
             </button>
         </div>
     </header>
 
-    <main class="perspective-stage" style="padding-top: calc(var(--header-h) + 40px);">
-        <section class="section" id="download-section">
+    <main>
+        <section class="page-intro">
             <div class="container">
-                <div class="section-head fly-in-left">
-                    <span class="badge-tag">ОФИЦИАЛЬНЫЙ РЕЛИЗ 2026</span>
-                    <h1 class="section-title">Загрузка WinOptimizer v2.0</h1>
-                    <p class="section-text">
-                        Полная свобода от фоновой нагрузки Windows 10 & 11. Без скрытых майнеров, без сторонней телеметрии и рекламы. Нативная сборка на Rust (единый .exe без установки зависимостей) и открытый исходный код с автоматическим резервным копированием реестра и обоев рабочего стола.
-                    </p>
+                <span class="kicker">Релиз v2.0.0 · Windows 10 / 11 (64-bit)</span>
+                <h1>Скачать WinOptimizer</h1>
+                <p class="lead">
+                    Один исполняемый файл на Rust без установщика и внешних зависимостей. Не требует Python, .NET или сторонних библиотек — скачиваете и запускаете от имени администратора.
+                </p>
+
+                <div class="actions">
+                    <a href="https://github.com/f1ndeer/optimization/releases/download/v2.0.0/WinOptimizer.exe" download="WinOptimizer.exe" class="btn">Скачать WinOptimizer.exe (3.3 МБ)</a>
+                    <a href="https://github.com/f1ndeer/optimization/releases/tag/v2.0.0" target="_blank" rel="noopener" class="text-link">Страница релиза на GitHub</a>
+                    <a href="https://github.com/f1ndeer/optimization" target="_blank" rel="noopener" class="text-link">Исходный код</a>
                 </div>
 
-                <!-- Главная загрузочная витрина с 3D Tilt -->
-                <div class="download-hero-grid">
-                    <!-- Левая карточка: Загрузка -->
-                    <div class="main-download-box card-3d-tilt fly-in-left">
-                        <div>
-                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px;">
-                                <div>
-                                    <span class="badge-tag" style="background: rgba(0, 230, 118, 0.1); border-color: rgba(0, 230, 118, 0.3); color: #00e676;">
-                                        ● СТАБИЛЬНЫЙ ВЫПУСК
-                                    </span>
-                                    <h2 style="font-size: 28px; font-weight: 800; margin-top: 12px; letter-spacing: -0.02em;">
-                                        WinOptimizer Professional Suite
-                                    </h2>
-                                    <div style="font-family: var(--font-mono); color: var(--text-dim); font-size: 13px; margin-top: 4px;">
-                                        Сборка: v2.0.0-PROD (64-bit Native Rust) · 3.3 МБ
-                                    </div>
-                                </div>
-                                <div style="font-size: 40px;">⚡</div>
-                            </div>
+                <ul class="plain-list">
+                    <li>Поддерживаются Windows 10 (20H2 и новее) и Windows 11 (64-bit).</li>
+                    <li>Исходные значения ключей реестра сохраняются в <code>backup/state.json</code>.</li>
+                    <li>Перед применением изменений можно создать точку восстановления Windows прямо из программы.</li>
+                </ul>
+            </div>
+        </section>
 
-                            <p style="color: var(--text-muted); font-size: 14px; line-height: 1.6; margin-bottom: 24px;">
-                                Включает 26 оптимизаций ядра и сети, менеджер 18 фоновых служб с оценкой рисков, глубокую очистку кеша шейдеров DirectX/Vulkan и режим OLED Black с сохранением пути оригинальных обоев.
-                            </p>
+        <section class="section">
+            <div class="container">
+                <h2>Проверка целостности (SHA-256)</h2>
+                <p class="section-desc">
+                    После загрузки можно сверить хеш файла через PowerShell, чтобы убедиться, что файл не был поврежден или изменен.
+                </p>
 
-                            <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px;">
-                                <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #ffffff;">
-                                    <span style="color: #00e676;">✓</span> Полная совместимость с Windows 10 (20H2+) и Windows 11 (21H2 — 24H2)
-                                </div>
-                                <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #ffffff;">
-                                    <span style="color: #00e676;">✓</span> Автоматический бэкап веток реестра в <code>backup/state.json</code>
-                                </div>
-                                <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #ffffff;">
-                                    <span style="color: #00e676;">✓</span> 1-Click создание Точки Восстановления Windows перед любым твиком
-                                </div>
-                            </div>
+                <div class="code-block" style="margin-bottom: 16px;">
+                    <div class="code-block__bar">
+                        <span>SHA-256 · WinOptimizer.exe</span>
+                        <button class="copy-btn" data-copy="483ce59fe37696b6f6f7ffacc176fefaf2ab3622d92a5c3f13b7645124a09d28" type="button">Скопировать хеш</button>
+                    </div>
+                    <div id="sha-hash">483ce59fe37696b6f6f7ffacc176fefaf2ab3622d92a5c3f13b7645124a09d28</div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-block__bar">
+                        <span>Проверка в PowerShell</span>
+                        <button class="copy-btn" data-copy="Get-FileHash .\WinOptimizer.exe -Algorithm SHA256" type="button">Скопировать команду</button>
+                    </div>
+                    <div>Get-FileHash .\WinOptimizer.exe -Algorithm SHA256</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Порядок запуска</h2>
+                <div class="grid-3">
+                    <div class="entry">
+                        <div class="entry__head">
+                            <h3>1. Создайте точку восстановления</h3>
                         </div>
-
-                        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-                            <a href="https://github.com/f1ndeer/optimization/releases/download/v2.0.0/WinOptimizer.exe" download="WinOptimizer.exe" class="btn btn--white" style="flex: 1; min-width: 200px; font-size: 15px;">
-                                Скачать WinOptimizer.exe (3.3 МБ)
-                            </a>
-                            <a href="https://github.com/f1ndeer/optimization" target="_blank" rel="noopener" class="btn btn--outline" style="min-width: 150px;">
-                                Исходный код (GitHub)
-                            </a>
-                        </div>
+                        <p class="entry__desc">Запустите <code>WinOptimizer.exe</code> от имени администратора, откройте вкладку системы и сделайте точку восстановления перед первыми правками.</p>
                     </div>
 
-                    <!-- Правая карточка: Безопасность и Хэши -->
-                    <div class="download-side-box card-3d-tilt fly-in-right">
-                        <div>
-                            <span class="badge-tag">БЕЗОПАСНОСТЬ И ХЭШ</span>
-                            <h3 style="font-size: 18px; font-weight: 700; margin-top: 10px; margin-bottom: 12px;">Контрольные суммы</h3>
-                            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">
-                                Проверьте целостность файла перед запуском через PowerShell (<code>Get-FileHash</code>).
-                            </p>
-
-                            <div class="hash-card">
-                                <b>SHA-256 CHECKSUM</b>
-                                <span id="sha-hash">483ce59fe37696b6f6f7ffacc176fefaf2ab3622d92a5c3f13b7645124a09d28</span>
-                                <button class="copy-hash-btn" data-copy="483ce59fe37696b6f6f7ffacc176fefaf2ab3622d92a5c3f13b7645124a09d28">
-                                    Скопировать SHA-256
-                                </button>
-                            </div>
+                    <div class="entry">
+                        <div class="entry__head">
+                            <h3>2. Выберите нужные пункты</h3>
                         </div>
-
-                        <div style="border-top: 1px solid var(--border); padding-top: 16px;">
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                                <span style="font-size: 13px; color: var(--text-muted);">VirusTotal Scan</span>
-                                <span style="font-size: 13px; color: #00e676; font-weight: 700;">0 / 72 Детектов</span>
-                            </div>
-                            <div style="display: flex; justify-content: space-between; align-items: center;">
-                                <span style="font-size: 13px; color: var(--text-muted);">Лицензия</span>
-                                <span style="font-size: 13px; color: #ffffff; font-family: var(--font-mono);">MIT Open Source</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Быстрый старт: 3 шага -->
-                <div class="section-head fly-in-left" style="margin-top: 40px;">
-                    <span class="badge-tag">ИНСТРУКЦИЯ</span>
-                    <h2 class="section-title">Как начать оптимизацию за 3 шага</h2>
-                </div>
-
-                <div class="steps-grid stagger-3d-grid">
-                    <div class="step-item card-3d-tilt">
-                        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
-                            <div class="step-num-badge">1</div>
-                            <h3 style="font-size: 16px; font-weight: 700;">Создайте Точку Восстановления</h3>
-                        </div>
-                        <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
-                            В программе перейдите на вкладку <b>«Очистка & Система»</b> и нажмите кнопку <b>«Создать точку восстановления»</b>. Это гарантирует возврат в любое начальное состояние.
-                        </p>
+                        <p class="entry__desc">Отметьте твики реестра и службы вручную или используйте готовый набор. Исходные настройки запишутся в <code>backup/state.json</code>.</p>
                     </div>
 
-                    <div class="step-item card-3d-tilt">
-                        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
-                            <div class="step-num-badge">2</div>
-                            <h3 style="font-size: 16px; font-weight: 700;">Примените Твики и Обои</h3>
+                    <div class="entry">
+                        <div class="entry__head">
+                            <h3>3. Перезагрузите компьютер</h3>
                         </div>
-                        <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
-                            Выберите рекомендуемый пресет («Игровой» или «Максимальный») или отметьте нужные пункты вручную. Обои автоматически переключатся в режим OLED Black с бэкапом старой картинки.
-                        </p>
-                    </div>
-
-                    <div class="step-item card-3d-tilt">
-                        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
-                            <div class="step-num-badge">3</div>
-                            <h3 style="font-size: 16px; font-weight: 700;">Перезагрузите ПК</h3>
-                        </div>
-                        <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
-                            Для вступления в силу сетевого алгоритма Нагла, таймеров мультимедиа и разделения процессов Svchost требуется один перезапуск системы. Наслаждайтесь стабильным 1% Low!
-                        </p>
+                        <p class="entry__desc">Часть параметров вроде сетевого стека TCP/IP, HAGS и планировщика применяется только после перезагрузки Windows.</p>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- Системные требования -->
-                <div class="section-head fly-in-left" style="margin-top: 60px;">
-                    <span class="badge-tag">ТРЕБОВАНИЯ К СИСТЕМЕ</span>
-                    <h2 class="section-title">Совместимость и архитектура</h2>
-                </div>
+        <section class="section">
+            <div class="container">
+                <h2>Требования и сборка</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Параметр</th>
+                            <th>Значение</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Операционная система</td>
+                            <td>Windows 10 / 11, 64-bit</td>
+                        </tr>
+                        <tr>
+                            <td>Права доступа</td>
+                            <td>Администратор (для работы со службами и HKLM)</td>
+                        </tr>
+                        <tr>
+                            <td>Размер файла</td>
+                            <td>3.3 МБ (3 461 632 байт)</td>
+                        </tr>
+                        <tr>
+                            <td>Язык и сборка</td>
+                            <td>Rust (eframe / egui), данные встроены в бинарник</td>
+                        </tr>
+                        <tr>
+                            <td>Лицензия</td>
+                            <td>MIT, исходный код доступен на GitHub</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-                <div class="card-3d-tilt fly-in-depth" style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 50px;">
-                    <table class="req-table">
-                        <thead>
-                            <tr>
-                                <th>Компонент</th>
-                                <th>Минимальные требования</th>
-                                <th>Рекомендуемые</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><b>Операционная система</b></td>
-                                <td>Windows 10 x64 (20H2+)</td>
-                                <td>Windows 10 / 11 x64 (22H2 / 23H2 / 24H2)</td>
-                            </tr>
-                            <tr>
-                                <td><b>Права доступа</b></td>
-                                <td>Права Администратора (UAC)</td>
-                                <td>Права Администратора для службы реестра</td>
-                            </tr>
-                            <tr>
-                                <td><b>Процессор (CPU)</b></td>
-                                <td>2 ядра с тактовой частотой 1.8 GHz</td>
-                                <td>4+ ядра (Intel Core 8-th gen+ / AMD Ryzen 2000+)</td>
-                            </tr>
-                            <tr>
-                                <td><b>Оперативная память (RAM)</b></td>
-                                <td>2 ГБ RAM</td>
-                                <td>8–32 ГБ RAM (для безопасной оптимизации пула подкачки)</td>
-                            </tr>
-                            <tr>
-                                <td><b>Свободное место</b></td>
-                                <td>50 МБ свободного места на диске</td>
-                                <td>SSD / NVMe диск</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- Список изменений v2.0 vs v1.0 -->
-                <div class="section-head fly-in-left">
-                    <span class="badge-tag">CHANGELOG</span>
-                    <h2 class="section-title">История версий: Что нового в v2.0</h2>
-                </div>
-
-                <div class="features-grid stagger-3d-grid" style="margin-bottom: 50px;">
-                    <div class="feature-card card-3d-tilt">
-                        <div class="feature-top">
-                            <span class="changelog-pill pill-new">НОВОЕ</span>
-                            <span style="font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);">v2.0.0</span>
-                        </div>
-                        <h3 class="feature-title">26 Продвинутых Твиков</h3>
-                        <p class="feature-desc">
-                            Добавлено отключение алгоритма Нагла (TCP/IP), форсированный High-Performance план, сплиттер svchost для систем с >6 ГБ ОЗУ и снятие блокировок DWM.
-                        </p>
+        <section class="section">
+            <div class="container">
+                <h2>Изменения в версии 2.0.0</h2>
+                <div class="grid-3">
+                    <div class="entry">
+                        <h3>Нативная сборка на Rust</h3>
+                        <p class="entry__desc" style="margin-top: 8px;">Переход с Python на единый автономный exe-файл размером 3.3 МБ без внешних зависимостей.</p>
                     </div>
-
-                    <div class="feature-card card-3d-tilt">
-                        <div class="feature-top">
-                            <span class="changelog-pill pill-new">НОВОЕ</span>
-                            <span style="font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);">v2.0.0</span>
-                        </div>
-                        <h3 class="feature-title">OLED Black & Реверс Обоев</h3>
-                        <p class="feature-desc">
-                            Режим чистого черного рабочего стола с моментальным освобождением видеопамяти проводника. Возможность вернуть пользовательские обои одним кликом.
-                        </p>
+                    <div class="entry">
+                        <h3>26 параметров реестра</h3>
+                        <p class="entry__desc" style="margin-top: 8px;">Добавлены настройки MMCSS, TCPNoDelay, NetworkThrottlingIndex, HAGS и схема электропитания.</p>
                     </div>
-
-                    <div class="feature-card card-3d-tilt">
-                        <div class="feature-top">
-                            <span class="changelog-pill pill-perf">УСКОРЕНИЕ</span>
-                            <span style="font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);">v2.0.0</span>
-                        </div>
-                        <h3 class="feature-title">Очистка Кеша Шейдеров</h3>
-                        <p class="feature-desc">
-                            Удаление поврежденных шейдеров DirectX, NVIDIA GLCache и AMD DXCache, устраняющее статтеры компиляции шейдеров при запуске игр.
-                        </p>
+                    <div class="entry">
+                        <h3>Очистка кэша и откат обоев</h3>
+                        <p class="entry__desc" style="margin-top: 8px;">Очистка кэша шейдеров DirectX/NVIDIA/AMD и переключение на черный фон с сохранением исходного файла.</p>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- Быстрый FAQ -->
-                <div class="section-head fly-in-left">
-                    <span class="badge-tag">ЧАСТЫЕ ВОПРОСЫ</span>
-                    <h2 class="section-title">Вопросы и ответы перед установкой</h2>
-                </div>
-
-                <div class="faq-box" style="margin-bottom: 60px;">
+        <section class="section">
+            <div class="container">
+                <h2>Вопросы перед установкой</h2>
+                <div class="faq-list">
                     <div class="faq-row">
-                        <div class="faq-header">
-                            <span>Требуется ли перезагрузка после применения твиков?</span>
+                        <button class="faq-header" type="button">
+                            <span>Нужна ли перезагрузка после применения настроек?</span>
                             <span class="faq-symbol">+</span>
-                        </div>
+                        </button>
                         <div class="faq-body">
-                            Большинство настроек интерфейса и служб вступают в силу немедленно. Однако параметры сетевого стека TCP/IP, разделение процессов svchost и приоритеты мультимедийного планировщика требуют разового перезапуска компьютера.
+                            Остановка служб и настройки интерфейса срабатывают сразу. Параметры сетевого стека TCP/IP, HAGS и приоритеты планировщика требуют перезагрузки системы.
                         </div>
                     </div>
 
                     <div class="faq-row">
-                        <div class="faq-header">
-                            <span>Можно ли вернуть настройки Windows в исходное состояние?</span>
+                        <button class="faq-header" type="button">
+                            <span>Можно ли полностью откатить изменения?</span>
                             <span class="faq-symbol">+</span>
-                        </div>
+                        </button>
                         <div class="faq-body">
-                            Да. Во-первых, приложение автоматически сохраняет бэкап всех изменяемых ключей в <code>backup/state.json</code>. Во-вторых, встроенный инструмент создания Точки Восстановления позволяет откатить всю систему целиком средствами
-                            самой Windows.
+                            Да. Все исходные значения реестра и путь к обоям сохраняются в <code>backup/state.json</code>. Также можно откатить систему целиком через созданную точку восстановления Windows.
                         </div>
                     </div>
 
                     <div class="faq-row">
-                        <div class="faq-header">
-                            <span>Не заблокирует ли антивирус запуск программы?</span>
+                        <button class="faq-header" type="button">
+                            <span>Почему Windows SmartScreen может показать предупреждение?</span>
                             <span class="faq-symbol">+</span>
-                        </div>
+                        </button>
                         <div class="faq-body">
-                            WinOptimizer — это инструмент с открытым исходным кодом (Rust / Python). Программа запрашивает права Администратора исключительно для работы со службами Windows и ветками реестра HKEY_LOCAL_MACHINE. Исходный код доступен для публичной ревизии на GitHub.
+                            У exe-файла нет платной коммерческой подписи EV Code Signing, поэтому SmartScreen предупреждает о новом исполняемом файле. Исходный код полностью открыт — при желании программу можно проверить и скомпилировать самостоятельно.
                         </div>
                     </div>
                 </div>
@@ -465,31 +202,26 @@
         </section>
     </main>
 
-    <!-- ПОДВАЛ -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-top">
-                <a href="index.html" class="logo">
-                    <span class="logo-icon">⚡</span>
-                    <span>WinOptimizer</span>
-                </a>
-                <nav class="footer-nav">
-                    <a href="tweaks.html">Твики (26)</a>
-                    <a href="services.html">Службы (18)</a>
-                    <a href="benchmarks.html">Тесты FPS</a>
+            <div class="footer__top">
+                <a href="index.html" class="logo">WinOptimizer</a>
+                <nav class="footer__nav">
+                    <a href="tweaks.html">Твики</a>
+                    <a href="services.html">Службы</a>
+                    <a href="benchmarks.html">Тесты</a>
                     <a href="guides.html">Гайды</a>
                     <a href="download.html">Скачать</a>
+                    <a href="https://github.com/f1ndeer/optimization" target="_blank" rel="noopener">GitHub</a>
                 </nav>
             </div>
-            <div class="footer-bottom">
-                <span>© <span id="year"></span> WinOptimizer. Бесплатный инструмент оптимизации Windows.</span>
-                <span>Безопасный откат · 0 детектов VirusTotal · Open Source</span>
+            <div class="footer__bottom">
+                <span>WinOptimizer, <span id="year"></span>. MIT License.</span>
+                <span>Windows 10 / 11 x64</span>
             </div>
         </div>
     </footer>
 
-    <script src="js/three-scene.js"></script>
     <script src="js/main.js"></script>
 </body>
-
 </html>

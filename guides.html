@@ -1,296 +1,223 @@
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>База 15 Гайдов по Оптимизации Windows — WinOptimizer</title>
-    <meta name="description" content="Полная библиотека 15 подробных руководств: настройка BIOS, профили памяти XMP/EXPO, ReBAR, драйверы GPU и сетевой стек.">
-    <meta name="theme-color" content="#000000">
+    <title>Гайды по настройке системы — WinOptimizer</title>
+    <meta name="description" content="15 руководств по настройке Windows, BIOS, XMP/EXPO, ReBAR, драйверов видеокарты, сети и диагностике сбоев.">
+    <meta name="theme-color" content="#0a0b0d">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/variables.css">
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/animations.css">
-    <link rel="stylesheet" href="css/layout.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/sections.css">
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-    <div id="webgl-canvas-container"></div>
-    <div class="bg-grid-lines" aria-hidden="true"></div>
-
-    <!-- ШАПКА -->
-    <header class="header" id="header">
+    <header class="header">
         <div class="container header__inner">
-            <a href="index.html" class="logo">
-                <span class="logo-icon">⚡</span>
-                <span>WinOptimizer</span>
-            </a>
+            <a href="index.html" class="logo">WinOptimizer</a>
 
             <nav class="nav" id="nav">
-                <a href="tweaks.html" class="nav__link">Твики (26)</a>
-                <a href="services.html" class="nav__link">Службы (18)</a>
-                <a href="benchmarks.html" class="nav__link">Тесты & FPS</a>
-                <a href="guides.html" class="nav__link" style="color: #fff;">Гайды (15)</a>
+                <a href="tweaks.html" class="nav__link">Твики</a>
+                <a href="services.html" class="nav__link">Службы</a>
+                <a href="benchmarks.html" class="nav__link">Тесты</a>
+                <a href="guides.html" class="nav__link is-active">Гайды</a>
                 <a href="download.html" class="nav__link">Скачать</a>
             </nav>
 
-            <a href="download.html" class="btn btn--small btn--white">Скачать v2.0</a>
-
-            <button class="burger" id="burger" aria-label="Меню">
+            <button class="burger" id="burger" aria-label="Меню" type="button">
                 <span></span><span></span>
             </button>
         </div>
     </header>
 
-    <main class="perspective-stage" style="padding-top: calc(var(--header-h) + 40px);">
+    <main>
+        <section class="page-intro">
+            <div class="container">
+                <span class="kicker">Справочник · 15 заметок</span>
+                <h1>Гайды по настройке ПК и Windows</h1>
+                <p class="lead">
+                    Краткие технические заметки, которые также встроены прямо в интерфейс программы. Охватывают настройку BIOS, драйверов, сети, накопителей и поиск причин вылетов.
+                </p>
+            </div>
+        </section>
+
         <section class="section">
             <div class="container">
-                <div class="section-head fly-in-left">
-                    <span class="badge-tag">ЭНЦИКЛОПЕДИЯ ЖЕЛЕЗА</span>
-                    <h1 class="section-title">15 Экспертных Гайдов по Разгону</h1>
-                    <p class="section-text">
-                        Руководства, встроенные прямо в интерфейс софта. Наведите на карточку для вывода тезисов и используйте фильтр по категориям.
-                    </p>
+                <div class="toolbar">
+                    <div class="filter-tabs">
+                        <button class="catalog-filter-btn is-active" data-cat="all" type="button">Все (15)</button>
+                        <button class="catalog-filter-btn" data-cat="bios" type="button">BIOS и железо (2)</button>
+                        <button class="catalog-filter-btn" data-cat="gpu" type="button">Видеокарта (4)</button>
+                        <button class="catalog-filter-btn" data-cat="os" type="button">Windows и диски (5)</button>
+                        <button class="catalog-filter-btn" data-cat="net" type="button">Сеть (1)</button>
+                        <button class="catalog-filter-btn" data-cat="diag" type="button">Диагностика (3)</button>
+                    </div>
+
+                    <input class="search-input" type="text" id="catalog-search-input" placeholder="Поиск по теме (XMP, DDU, SSD...)">
                 </div>
 
-                <!-- Фильтры -->
-                <div class="catalog-toolbar fly-in-left">
-                    <div class="catalog-filter-group">
-                        <button class="catalog-filter-btn is-active" data-cat="all">Все статьи (15)</button>
-                        <button class="catalog-filter-btn" data-cat="bios">BIOS & Железо (3)</button>
-                        <button class="catalog-filter-btn" data-cat="gpu">Видеокарта & FPS (3)</button>
-                        <button class="catalog-filter-btn" data-cat="os">ОС & Система (4)</button>
-                        <button class="catalog-filter-btn" data-cat="net">Сеть & Пинг (2)</button>
-                        <button class="catalog-filter-btn" data-cat="diag">Диагностика (3)</button>
+                <div class="grid-3">
+                    <div class="entry" data-category="os">
+                        <div class="entry__head">
+                            <h3>Настройка Windows 10/11</h3>
+                            <span class="entry__meta">01</span>
+                        </div>
+                        <p class="entry__desc">Игровой режим, аппаратное планирование GPU (HAGS), изоляция ядра VBS и чистка автозагрузки.</p>
+                        <div class="entry__code">Отключение целостности памяти (VBS) заметно помогает в процессорозависимых играх.</div>
                     </div>
 
-                    <div class="catalog-search-wrap">
-                        <span class="catalog-search-icon">🔍</span>
-                        <input type="text" id="catalog-search-input" placeholder="Поиск по теме (XMP, ReBAR, SSD)...">
-                    </div>
-                </div>
-
-                <!-- Сетка 15 гайдов -->
-                <div class="guides-grid stagger-3d-grid">
-                    <!-- Гайд 1 -->
-                    <div class="guide-card card-3d-tilt" data-category="os">
-                        <div>
-                            <div class="guide-tag">ОС & СИСТЕМА · 01</div>
-                            <h3 class="guide-title">Глубокая настройка Windows 10/11</h3>
-                            <p class="guide-text">Игровой режим, аппаратное планирование GPU (HAGS), изоляция ядра VBS и автозагрузка программ.</p>
+                    <div class="entry" data-category="gpu">
+                        <div class="entry__head">
+                            <h3>NVIDIA и AMD с минимальной задержкой</h3>
+                            <span class="entry__meta">02</span>
                         </div>
-                        <div class="guide-hover-more">
-                            Отключение целостности памяти (VBS) даёт до +15% прироста FPS в CS2 и Dota 2.
-                        </div>
+                        <p class="entry__desc">Настройка NVIDIA Reflex, Low Latency Mode и увеличение кэша шейдеров до 10 ГБ.</p>
+                        <div class="entry__code">Уменьшает статтеры на движках Unreal Engine 4 и 5 при компиляции эффектов.</div>
                     </div>
 
-                    <!-- Гайд 2 -->
-                    <div class="guide-card card-3d-tilt" data-category="gpu">
-                        <div>
-                            <div class="guide-tag">ВИДЕОКАРТА · 02</div>
-                            <h3 class="guide-title">NVIDIA & AMD без инпут-лага</h3>
-                            <p class="guide-text">Настройка NVIDIA Reflex (On + Boost), Low Latency Mode, расширение кэша шейдеров до 10 ГБ.</p>
+                    <div class="entry" data-category="bios">
+                        <div class="entry__head">
+                            <h3>BIOS, профили XMP/EXPO и ReBAR</h3>
+                            <span class="entry__meta">03</span>
                         </div>
-                        <div class="guide-hover-more">
-                            Устраняет микрофризы на движке Unreal Engine 4/5 при подгрузке новых эффектов.
-                        </div>
+                        <p class="entry__desc">Перевод оперативной памяти со стандартной частоты JEDEC на рабочий профиль XMP или EXPO.</p>
+                        <div class="entry__code">Улучшает 1% Low FPS и открывает процессору прямой доступ к объему VRAM.</div>
                     </div>
 
-                    <!-- Гайд 3 -->
-                    <div class="guide-card card-3d-tilt" data-category="bios">
-                        <div>
-                            <div class="guide-tag">БИОС & ОЗУ · 03</div>
-                            <h3 class="guide-title">BIOS, профили XMP/EXPO и ReBAR</h3>
-                            <p class="guide-text">Перевод оперативной памяти с медленного JEDEC стандарта на заявленный XMP профиль.</p>
+                    <div class="entry" data-category="net">
+                        <div class="entry__head">
+                            <h3>Настройка сетевого адаптера</h3>
+                            <span class="entry__meta">04</span>
                         </div>
-                        <div class="guide-hover-more">
-                            Поднимает 1% Low FPS на 20-25% и включает полноскоростной доступ CPU к VRAM.
-                        </div>
+                        <p class="entry__desc">Отключение Green Ethernet и энергосбережения карты, проверка Interrupt Moderation и DNS 1.1.1.1.</p>
+                        <div class="entry__code">Снижает колебания пинга (jitter) на проводном подключении.</div>
                     </div>
 
-                    <!-- Гайд 4 -->
-                    <div class="guide-card card-3d-tilt" data-category="net">
-                        <div>
-                            <div class="guide-tag">СЕТЬ · 04</div>
-                            <h3 class="guide-title">Оптимизация сети и снижения пинга</h3>
-                            <p class="guide-text">Отключение энергосбережения сетевого адаптера (Green Ethernet), Interrupt Moderation и DNS 1.1.1.1.</p>
+                    <div class="entry" data-category="diag">
+                        <div class="entry__head">
+                            <h3>Разбор твиков программы</h3>
+                            <span class="entry__meta">05</span>
                         </div>
-                        <div class="guide-hover-more">
-                            Снижает дрожание пакетов (Jitter) до минимума по кабельному подключению.
-                        </div>
+                        <p class="entry__desc">Описание каждого ключа реестра, используемого в WinOptimizer, и его влияния на систему.</p>
+                        <div class="entry__code">MMCSS, NetworkThrottlingIndex, Win32PrioritySeparation и откаты.</div>
                     </div>
 
-                    <!-- Гайд 5 -->
-                    <div class="guide-card card-3d-tilt" data-category="diag">
-                        <div>
-                            <div class="guide-tag">ДИАГНОСТИКА · 05</div>
-                            <h3 class="guide-title">Подробный разбор твиков программы</h3>
-                            <p class="guide-text">Техническая документация каждого ключа реестра, используемого в алгоритмах WinOptimizer.</p>
+                    <div class="entry" data-category="os">
+                        <div class="entry__head">
+                            <h3>Накопители SSD и HDD</h3>
+                            <span class="entry__meta">06</span>
                         </div>
-                        <div class="guide-hover-more">
-                            Полное объяснение логики MMCSS, NetworkThrottling и Win32PrioritySeparation.
-                        </div>
+                        <p class="entry__desc">Проверка работы TRIM, запас 15% свободного места на SSD и дефрагментация только для HDD.</p>
+                        <div class="entry__code">Помогает избежать просадок скорости записи SLC-кэша на NVMe.</div>
                     </div>
 
-                    <!-- Гайд 6 -->
-                    <div class="guide-card card-3d-tilt" data-category="os">
-                        <div>
-                            <div class="guide-tag">НАКОПИТЕЛИ · 06</div>
-                            <h3 class="guide-title">SSD и HDD: ускорение загрузок</h3>
-                            <p class="guide-text">Проверка активности команды TRIM, резервирование 15% свободного места и дефрагментация.</p>
+                    <div class="entry" data-category="os">
+                        <div class="entry__head">
+                            <h3>Автозагрузка и планировщик задач</h3>
+                            <span class="entry__meta">07</span>
                         </div>
-                        <div class="guide-hover-more">
-                            Сохраняет полную скорость записи SLC-кэша накопителя M.2 NVMe.
-                        </div>
+                        <p class="entry__desc">Ревизия фоновых задач в <code>taskschd.msc</code> и отключение лишних автообновляторов.</p>
+                        <div class="entry__code">Убирает фоновую нагрузку от редко используемых лаунчеров и утилит.</div>
                     </div>
 
-                    <!-- Гайд 7 -->
-                    <div class="guide-card card-3d-tilt" data-category="os">
-                        <div>
-                            <div class="guide-tag">ОС & СИСТЕМА · 07</div>
-                            <h3 class="guide-title">Автозагрузка и чистка от bloatware</h3>
-                            <p class="guide-text">Удаление скрытых задач в Планировщике (taskschd.msc) и отключение мусорных апдейтеров.</p>
+                    <div class="entry" data-category="gpu">
+                        <div class="entry__head">
+                            <h3>Чистая переустановка драйверов через DDU</h3>
+                            <span class="entry__meta">08</span>
                         </div>
-                        <div class="guide-hover-more">
-                            Освобождает процессорное время от фоновых лаунчеров (Epic, EA, Ubisoft).
-                        </div>
+                        <p class="entry__desc">Удаление старых версий драйвера видеокарты из безопасного режима перед установкой нового.</p>
+                        <div class="entry__code">Помогает при ошибках DXGI_ERROR_DEVICE_REMOVED и нестабильной работе после обновлений.</div>
                     </div>
 
-                    <!-- Гайд 8 -->
-                    <div class="guide-card card-3d-tilt" data-category="gpu">
-                        <div>
-                            <div class="guide-tag">ВИДЕОКАРТА · 08</div>
-                            <h3 class="guide-title">Правильная установка драйверов через DDU</h3>
-                            <p class="guide-text">Чистая переустановка драйверов видеокарты через безопасный режим с удалением старых хвостов.</p>
+                    <div class="entry" data-category="bios">
+                        <div class="entry__head">
+                            <h3>Температуры, троттлинг и андервольтинг</h3>
+                            <span class="entry__meta">09</span>
                         </div>
-                        <div class="guide-hover-more">
-                            Решает проблемы сбоев DXGI_ERROR_DEVICE_REMOVED и синих экранов BSOD.
-                        </div>
+                        <p class="entry__desc">Контроль Hot Spot через HWiNFO64 и настройка кривой напряжения GPU в MSI Afterburner.</p>
+                        <div class="entry__code">Часто снижает нагрев на 8-15 градусов без потери рабочих частот.</div>
                     </div>
 
-                    <!-- Гайд 9 -->
-                    <div class="guide-card card-3d-tilt" data-category="bios">
-                        <div>
-                            <div class="guide-tag">ЖЕЛЕЗО · 09</div>
-                            <h3 class="guide-title">Перегрев, троттлинг и андервольтинг</h3>
-                            <p class="guide-text">Мониторинг температур Hot Spot в HWiNFO64 и настройка кривой напряжений GPU в MSI Afterburner.</p>
+                    <div class="entry" data-category="gpu">
+                        <div class="entry__head">
+                            <h3>Мониторы 144/240 Гц и G-Sync / FreeSync</h3>
+                            <span class="entry__meta">10</span>
                         </div>
-                        <div class="guide-hover-more">
-                            Снижает температуры на 10–15°C при сохранении максимальной частоты Boost.
-                        </div>
+                        <p class="entry__desc">Настройка VRR с ограничением кадров на 3-4 FPS ниже частоты обновления монитора.</p>
+                        <div class="entry__code">Убирает разрывы картинки без задержки классического V-Sync.</div>
                     </div>
 
-                    <!-- Гайд 10 -->
-                    <div class="guide-card card-3d-tilt" data-category="gpu">
-                        <div>
-                            <div class="guide-tag">ВИДЕОКАРТА · 10</div>
-                            <h3 class="guide-title">Мониторы 144/240 Гц и G-Sync / FreeSync</h3>
-                            <p class="guide-text">Правильная настройка адаптивной синхронизации VRR: лимит FPS на 3-4 кадра ниже частоты герцовки.</p>
+                    <div class="entry" data-category="gpu">
+                        <div class="entry__head">
+                            <h3>Какие настройки графики реально влияют на FPS</h3>
+                            <span class="entry__meta">11</span>
                         </div>
-                        <div class="guide-hover-more">
-                            Устраняет разрывы кадров (Tearing) без инпут-лага классического V-Sync.
-                        </div>
+                        <p class="entry__desc">Сравнение влияния теней, объемного света и трассировки лучей против качества текстур и фильтрации.</p>
+                        <div class="entry__code">Текстуры почти не снижают FPS, если хватает VRAM; тени и объемный свет дают основную нагрузку.</div>
                     </div>
 
-                    <!-- Гайд 11 -->
-                    <div class="guide-card card-3d-tilt" data-category="gpu">
-                        <div>
-                            <div class="guide-tag">ИГРЫ · 11</div>
-                            <h3 class="guide-title">Настройки графики: что реально даёт FPS</h3>
-                            <p class="guide-text">Разбор тяжелых параметров: тени, объемный свет, трассировка лучей против текстур и анизотропии.</p>
+                    <div class="entry" data-category="os">
+                        <div class="entry__head">
+                            <h3>Настройка игровых ноутбуков</h3>
+                            <span class="entry__meta">12</span>
                         </div>
-                        <div class="guide-hover-more">
-                            Текстуры не влияют на FPS, если хватает видеопамяти. Тени жрут до 40% ресурсов.
-                        </div>
+                        <p class="entry__desc">Переключение MUX Switch на дискретную видеокарту и проверка двухканального режима ОЗУ.</p>
+                        <div class="entry__code">Вывод картинки в обход встроенной графики убирает лишнее узкое место.</div>
                     </div>
 
-                    <!-- Гайд 12 -->
-                    <div class="guide-card card-3d-tilt" data-category="os">
-                        <div>
-                            <div class="guide-tag">НОУТБУКИ · 12</div>
-                            <h3 class="guide-title">Оптимизация игровых ноутбуков</h3>
-                            <p class="guide-text">Переключение режима MUX Switch (Discrete GPU Only) и двухканальный режим оперативной памяти.</p>
+                    <div class="entry" data-category="os">
+                        <div class="entry__head">
+                            <h3>Оперативная память и файл подкачки</h3>
+                            <span class="entry__meta">13</span>
                         </div>
-                        <div class="guide-hover-more">
-                            Обход встроенного видеоядра процессора добавляет от 10% до 25% чистой производительности.
-                        </div>
+                        <p class="entry__desc">Почему не стоит полностью отключать <code>pagefile.sys</code> и когда полезен фиксированный размер.</p>
+                        <div class="entry__code">Часть игр на DirectX 12 падает с ошибкой памяти при отключенном файле подкачки.</div>
                     </div>
 
-                    <!-- Гайд 13 -->
-                    <div class="guide-card card-3d-tilt" data-category="os">
-                        <div>
-                            <div class="guide-tag">ПАМЯТЬ · 13</div>
-                            <h3 class="guide-title">Оперативная память и файл подкачки</h3>
-                            <p class="guide-text">Почему нельзя отключать файл подкачки Windows и как правильно задать его фиксированный размер.</p>
+                    <div class="entry" data-category="diag">
+                        <div class="entry__head">
+                            <h3>Исключения в Windows Defender</h3>
+                            <span class="entry__meta">14</span>
                         </div>
-                        <div class="guide-hover-more">
-                            Игры на движках DirectX 12 крашатся без виртуальной памяти pagefile.sys.
-                        </div>
+                        <p class="entry__desc">Добавление папок библиотек Steam и Epic Games в исключения проверки в реальном времени.</p>
+                        <div class="entry__code">Снижает нагрузку на процессор и диск при подгрузке крупных архивов ассетов.</div>
                     </div>
 
-                    <!-- Гайд 14 -->
-                    <div class="guide-card card-3d-tilt" data-category="diag">
-                        <div>
-                            <div class="guide-tag">БЕЗОПАСНОСТЬ · 14</div>
-                            <h3 class="guide-title">Антивирус Защитник без потери FPS</h3>
-                            <p class="guide-text">Добавление папок игровых библиотек Steam/Epic Games в список исключений Windows Defender.</p>
+                    <div class="entry" data-category="diag">
+                        <div class="entry__head">
+                            <h3>Диагностика вылетов и BSOD</h3>
+                            <span class="entry__meta">15</span>
                         </div>
-                        <div class="guide-hover-more">
-                            Защитник перестает сканировать каждый ассет текстур при запуске карты.
-                        </div>
-                    </div>
-
-                    <!-- Гайд 15 -->
-                    <div class="guide-card card-3d-tilt" data-category="diag">
-                        <div>
-                            <div class="guide-tag">ДИАГНОСТИКА · 15</div>
-                            <h3 class="guide-title">Диагностика вылетов, крашей и BSOD</h3>
-                            <p class="guide-text">Анализ журналов Event Viewer, проверка стабильности памяти MemTest86 и восстановление файлов SFC.</p>
-                        </div>
-                        <div class="guide-hover-more">
-                            Команды DISM /RestoreHealth и sfc /scannow возвращают здоровье системных файлов.
-                        </div>
+                        <p class="entry__desc">Проверка журнала Event Viewer, тестирование памяти и восстановление системных файлов.</p>
+                        <div class="entry__code"><strong>DISM /Online /Cleanup-Image /RestoreHealth</strong> и <strong>sfc /scannow</strong></div>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- ПОДВАЛ -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-top">
-                <a href="index.html" class="logo">
-                    <span class="logo-icon">⚡</span>
-                    <span>WinOptimizer</span>
-                </a>
-                <nav class="footer-nav">
-                    <a href="tweaks.html">Твики (26)</a>
-                    <a href="services.html">Службы (18)</a>
-                    <a href="benchmarks.html">Тесты FPS</a>
+            <div class="footer__top">
+                <a href="index.html" class="logo">WinOptimizer</a>
+                <nav class="footer__nav">
+                    <a href="tweaks.html">Твики</a>
+                    <a href="services.html">Службы</a>
+                    <a href="benchmarks.html">Тесты</a>
                     <a href="guides.html">Гайды</a>
                     <a href="download.html">Скачать</a>
+                    <a href="https://github.com/f1ndeer/optimization" target="_blank" rel="noopener">GitHub</a>
                 </nav>
             </div>
-            <div class="footer-bottom">
-                <span>© <span id="year"></span> WinOptimizer. 15 руководств доступны прямо в приложении.</span>
-                <span>Каждая статья протестирована на реальных игровых конфигурациях.</span>
+            <div class="footer__bottom">
+                <span>WinOptimizer, <span id="year"></span>. MIT License.</span>
+                <span>Windows 10 / 11 x64</span>
             </div>
         </div>
     </footer>
 
-    <script src="js/three-scene.js"></script>
     <script src="js/main.js"></script>
 </body>
-
 </html>

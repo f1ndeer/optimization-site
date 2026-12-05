@@ -1,337 +1,249 @@
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>База 18 Фоновых Служб Windows — WinOptimizer</title>
-    <meta name="description" content="Полный анализ 18 фоновых служб Windows 10/11: почему безопасно отключать, сколько ОЗУ освобождается и команды управления.">
-    <meta name="theme-color" content="#000000">
+    <title>18 фоновых служб Windows — WinOptimizer</title>
+    <meta name="description" content="Список 18 фоновых служб Windows 10 и 11, которые WinOptimizer останавливает на текущий сеанс без изменения типа запуска.">
+    <meta name="theme-color" content="#0a0b0d">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/variables.css">
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/animations.css">
-    <link rel="stylesheet" href="css/layout.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/sections.css">
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-    <div id="webgl-canvas-container"></div>
-    <div class="bg-grid-lines" aria-hidden="true"></div>
-
-    <!-- ШАПКА -->
-    <header class="header" id="header">
+    <header class="header">
         <div class="container header__inner">
-            <a href="index.html" class="logo">
-                <span class="logo-icon">⚡</span>
-                <span>WinOptimizer</span>
-            </a>
+            <a href="index.html" class="logo">WinOptimizer</a>
 
             <nav class="nav" id="nav">
-                <a href="tweaks.html" class="nav__link">Твики (26)</a>
-                <a href="services.html" class="nav__link" style="color: #fff;">Службы (18)</a>
-                <a href="benchmarks.html" class="nav__link">Тесты & FPS</a>
-                <a href="guides.html" class="nav__link">Гайды (15)</a>
+                <a href="tweaks.html" class="nav__link">Твики</a>
+                <a href="services.html" class="nav__link is-active">Службы</a>
+                <a href="benchmarks.html" class="nav__link">Тесты</a>
+                <a href="guides.html" class="nav__link">Гайды</a>
                 <a href="download.html" class="nav__link">Скачать</a>
             </nav>
 
-            <a href="download.html" class="btn btn--small btn--white">Скачать v2.0</a>
-
-            <button class="burger" id="burger" aria-label="Меню">
+            <button class="burger" id="burger" aria-label="Меню" type="button">
                 <span></span><span></span>
             </button>
         </div>
     </header>
 
-    <main class="perspective-stage" style="padding-top: calc(var(--header-h) + 40px);">
+    <main>
+        <section class="page-intro">
+            <div class="container">
+                <span class="kicker">Временная остановка · 18 служб</span>
+                <h1>Фоновые службы Windows</h1>
+                <p class="lead">
+                    Службы останавливаются только на текущий сеанс работы Windows. Тип запуска в системе не меняется, поэтому после перезагрузки все службы возвращаются в стандартное состояние.
+                </p>
+            </div>
+        </section>
+
         <section class="section">
             <div class="container">
-                <div class="section-head fly-in-left">
-                    <span class="badge-tag">СЛУЖБЫ WINDOWS</span>
-                    <h1 class="section-title">Анализ 18 Фоновых Служб</h1>
-                    <p class="section-text">
-                        Службы в WinOptimizer останавливаются только на текущий сеанс (до перезагрузки). Тип запуска в системе не ломается. Наведите на службу для вывода команд управления.
-                    </p>
+                <div class="toolbar">
+                    <div class="filter-tabs">
+                        <button class="catalog-filter-btn is-active" data-cat="all" type="button">Все (18)</button>
+                        <button class="catalog-filter-btn" data-cat="telemetry" type="button">Телеметрия (3)</button>
+                        <button class="catalog-filter-btn" data-cat="disk" type="button">Диск и ОЗУ (3)</button>
+                        <button class="catalog-filter-btn" data-cat="xbox" type="button">Xbox (3)</button>
+                        <button class="catalog-filter-btn" data-cat="legacy" type="button">Прочие (9)</button>
+                    </div>
+
+                    <input class="search-input" type="text" id="catalog-search-input" placeholder="Поиск службы (SysMain, WSearch...)">
                 </div>
 
-                <!-- Интерактивный баннер служб с зумом -->
-                <div class="img-zoom-hover fly-in-depth" data-lightbox="assets/images/preview-services.svg" data-title="Таблица отключения 18 фоновых служб Windows" style="margin-bottom: 32px; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--border-strong); box-shadow: 0 16px 40px rgba(0,0,0,0.6);">
-                    <img src="assets/images/preview-services.svg" alt="Менеджер 18 фоновых служб">
-                    <div class="img-zoom-badge">🔍 Нажмите для полноэкранного просмотра таблицы служб</div>
-                </div>
-
-                <!-- Панель поиска -->
-                <div class="catalog-toolbar fly-in-left">
-                    <div class="catalog-filter-group">
-                        <button class="catalog-filter-btn is-active" data-cat="all">Все службы (18)</button>
-                        <button class="catalog-filter-btn" data-cat="telemetry">Телеметрия (3)</button>
-                        <button class="catalog-filter-btn" data-cat="disk">Диск & ОЗУ (3)</button>
-                        <button class="catalog-filter-btn" data-cat="xbox">Xbox сервисы (3)</button>
-                        <button class="catalog-filter-btn" data-cat="legacy">Устаревшие (9)</button>
+                <div class="grid-2">
+                    <div class="entry" data-category="disk">
+                        <div class="entry__head">
+                            <h3>SysMain (SuperFetch)</h3>
+                            <span class="entry__meta">SysMain</span>
+                        </div>
+                        <p class="entry__desc">Фоновая предзагрузка программ в ОЗУ. На SSD часто создает лишние операции чтения и микрофризы.</p>
+                        <div class="entry__code"><strong>net stop SysMain /y</strong> · освобождает до 400-1200 МБ ОЗУ</div>
                     </div>
 
-                    <div class="catalog-search-wrap">
-                        <span class="catalog-search-icon">🔍</span>
-                        <input type="text" id="catalog-search-input" placeholder="Поиск службы (SysMain, WSearch...)">
-                    </div>
-                </div>
-
-                <!-- Сетка служб -->
-                <div class="services-catalog-grid stagger-3d-grid">
-                    <!-- Служба 1 -->
-                    <div class="service-card-item card-3d-tilt" data-category="disk">
-                        <div class="service-card-header">
-                            <span class="service-title">SysMain (SuperFetch)</span>
-                            <span class="service-name-tag">SysMain</span>
+                    <div class="entry" data-category="disk">
+                        <div class="entry__head">
+                            <h3>Windows Search</h3>
+                            <span class="entry__meta">WSearch</span>
                         </div>
-                        <p class="service-desc">Фоновая предзагрузка программ в ОЗУ. На SSD дисках вызывает микрофризы и бесполезную фоновую перезапись ячеек памяти.</p>
-                        <div class="service-hover-box">
-                            Команда: <b>net stop SysMain /y</b><br> Освобождает: <b>~400–1200 МБ ОЗУ</b> · Риск: <b>Нулевой</b>
-                        </div>
+                        <p class="entry__desc">Фоновая индексация файлов на дисках. Может вызывать просадки при подгрузке локаций в играх.</p>
+                        <div class="entry__code"><strong>net stop WSearch /y</strong> · убирает фоновую нагрузку на диск</div>
                     </div>
 
-                    <!-- Служба 2 -->
-                    <div class="service-card-item card-3d-tilt" data-category="disk">
-                        <div class="service-card-header">
-                            <span class="service-title">Windows Search</span>
-                            <span class="service-name-tag">WSearch</span>
+                    <div class="entry" data-category="telemetry">
+                        <div class="entry__head">
+                            <h3>Телеметрия Windows</h3>
+                            <span class="entry__meta">DiagTrack</span>
                         </div>
-                        <p class="service-desc">Непрерывная фоновая индексация файлов на всех дисках. В играх с открытым миром вызывает статтеры при подгрузке ассетов.</p>
-                        <div class="service-hover-box">
-                            Команда: <b>net stop WSearch /y</b><br> Снижает: <b>Нагрузку на накопитель до 0%</b> · Риск: <b>Нулевой</b>
-                        </div>
+                        <p class="entry__desc">Сбор диагностических логов и отправка телеметрии на серверы Microsoft.</p>
+                        <div class="entry__code"><strong>net stop DiagTrack /y</strong></div>
                     </div>
 
-                    <!-- Служба 3 -->
-                    <div class="service-card-item card-3d-tilt" data-category="telemetry">
-                        <div class="service-card-header">
-                            <span class="service-title">Телеметрия Windows (DiagTrack)</span>
-                            <span class="service-name-tag">DiagTrack</span>
+                    <div class="entry" data-category="telemetry">
+                        <div class="entry__head">
+                            <h3>Маршрутизация push-сообщений</h3>
+                            <span class="entry__meta">dmwappushservice</span>
                         </div>
-                        <p class="service-desc">Сбор телеметрии, логов нажатий и активности пользователя для отправки на сервера Microsoft.</p>
-                        <div class="service-hover-box">
-                            Команда: <b>net stop DiagTrack /y</b><br> Устраняет: <b>Фоновые сетевые запросы</b> · Риск: <b>Нулевой</b>
-                        </div>
+                        <p class="entry__desc">Вспомогательная служба телеметрии, работающая вместе с DiagTrack.</p>
+                        <div class="entry__code"><strong>net stop dmwappushservice /y</strong></div>
                     </div>
 
-                    <!-- Служба 4 -->
-                    <div class="service-card-item card-3d-tilt" data-category="telemetry">
-                        <div class="service-card-header">
-                            <span class="service-title">Маршрутизация push-сообщений</span>
-                            <span class="service-name-tag">dmwappushservice</span>
+                    <div class="entry" data-category="telemetry">
+                        <div class="entry__head">
+                            <h3>Отчеты об ошибках (WER)</h3>
+                            <span class="entry__meta">WerSvc</span>
                         </div>
-                        <p class="service-desc">Вспомогательный сервис телеметрии, работающий в связке с DiagTrack.</p>
-                        <div class="service-hover-box">
-                            Команда: <b>net stop dmwappushservice /y</b><br> Безопасность: <b>100% безопасное отключение</b>
-                        </div>
+                        <p class="entry__desc">Сбор и запись дампов при падении приложений, что может надолго нагружать диск при сбое.</p>
+                        <div class="entry__code"><strong>net stop WerSvc /y</strong></div>
                     </div>
 
-                    <!-- Служба 5 -->
-                    <div class="service-card-item card-3d-tilt" data-category="telemetry">
-                        <div class="service-card-header">
-                            <span class="service-title">Отчёты об ошибках (WER)</span>
-                            <span class="service-name-tag">WerSvc</span>
+                    <div class="entry" data-category="legacy">
+                        <div class="entry__head">
+                            <h3>Диспетчер печати</h3>
+                            <span class="entry__meta">Spooler</span>
                         </div>
-                        <p class="service-desc">Сбор и генерация дампов сбоев. В момент вылета или бага игры перегружает диск записью гигабайтных дампов памяти.</p>
-                        <div class="service-hover-box">
-                            Команда: <b>net stop WerSvc /y</b><br> Устраняет: <b>Зависания ПК при падении приложений</b>
-                        </div>
+                        <p class="entry__desc">Очередь печати принтера. Если печать в этом сеансе не нужна, службу можно безопасно остановить.</p>
+                        <div class="entry__code"><strong>net stop Spooler /y</strong> · возврат: net start Spooler</div>
                     </div>
 
-                    <!-- Служба 6 -->
-                    <div class="service-card-item card-3d-tilt" data-category="legacy">
-                        <div class="service-card-header">
-                            <span class="service-title">Диспетчер печати (Print Spooler)</span>
-                            <span class="service-name-tag">Spooler</span>
+                    <div class="entry" data-category="legacy">
+                        <div class="entry__head">
+                            <h3>Диспетчер скачанных карт</h3>
+                            <span class="entry__meta">MapsBroker</span>
                         </div>
-                        <p class="service-desc">Очередь печати принтера. Если вы играете и не печатаете документы на принтере, служба вхолостую занимает системные потоки.</p>
-                        <div class="service-hover-box">
-                            Команда: <b>net stop Spooler /y</b><br> Восстановление: <b>net start Spooler</b>
-                        </div>
+                        <p class="entry__desc">Фоновое обновление офлайн-карт для встроенного приложения Карты.</p>
+                        <div class="entry__code"><strong>net stop MapsBroker /y</strong></div>
                     </div>
 
-                    <!-- Служба 7 -->
-                    <div class="service-card-item card-3d-tilt" data-category="legacy">
-                        <div class="service-card-header">
-                            <span class="service-title">Диспетчер скачанных карт</span>
-                            <span class="service-name-tag">MapsBroker</span>
+                    <div class="entry" data-category="legacy">
+                        <div class="entry__head">
+                            <h3>Служба геолокации</h3>
+                            <span class="entry__meta">lfsvc</span>
                         </div>
-                        <p class="service-desc">Синхронизация офлайн-карт UWP карт Windows. В играх не используется ни одним процессом.</p>
-                        <div class="service-hover-box">
-                            Команда: <b>net stop MapsBroker /y</b><br> Освобождает фоновый сетевой опрос.
-                        </div>
+                        <p class="entry__desc">Определение координат ПК через Wi-Fi и сетевые интерфейсы.</p>
+                        <div class="entry__code"><strong>net stop lfsvc /y</strong></div>
                     </div>
 
-                    <!-- Служба 8 -->
-                    <div class="service-card-item card-3d-tilt" data-category="legacy">
-                        <div class="service-card-header">
-                            <span class="service-title">Служба геолокации</span>
-                            <span class="service-name-tag">lfsvc</span>
+                    <div class="entry" data-category="legacy">
+                        <div class="entry__head">
+                            <h3>Удаленный реестр</h3>
+                            <span class="entry__meta">RemoteRegistry</span>
                         </div>
-                        <p class="service-desc">Определение координат ПК через сетевые вышки/Wi-Fi для приложений погоды и карт.</p>
-                        <div class="service-hover-box">
-                            Команда: <b>net stop lfsvc /y</b><br> Устраняет фоновое позиционирование.
-                        </div>
+                        <p class="entry__desc">Удаленный доступ к реестру по сети. Для домашнего ПК не нужен.</p>
+                        <div class="entry__code"><strong>net stop RemoteRegistry /y</strong></div>
                     </div>
 
-                    <!-- Служба 9 -->
-                    <div class="service-card-item card-3d-tilt" data-category="legacy">
-                        <div class="service-card-header">
-                            <span class="service-title">Удалённый реестр</span>
-                            <span class="service-name-tag">RemoteRegistry</span>
+                    <div class="entry" data-category="legacy">
+                        <div class="entry__head">
+                            <h3>Демонстрационный режим</h3>
+                            <span class="entry__meta">RetailDemo</span>
                         </div>
-                        <p class="service-desc">Позволяет сетевым пользователям изменять настройки реестра на вашем ПК. Потенциальная уязвимость.</p>
-                        <div class="service-hover-box">
-                            Команда: <b>net stop RemoteRegistry /y</b><br> Повышает безопасность системы в локальной сети.
-                        </div>
+                        <p class="entry__desc">Витринный режим для демонстрационных компьютеров в магазинах электроники.</p>
+                        <div class="entry__code"><strong>net stop RetailDemo /y</strong></div>
                     </div>
 
-                    <!-- Служба 10 -->
-                    <div class="service-card-item card-3d-tilt" data-category="legacy">
-                        <div class="service-card-header">
-                            <span class="service-title">Демонстрация магазина (RetailDemo)</span>
-                            <span class="service-name-tag">RetailDemo</span>
+                    <div class="entry" data-category="legacy">
+                        <div class="entry__head">
+                            <h3>Служба факсов</h3>
+                            <span class="entry__meta">Fax</span>
                         </div>
-                        <p class="service-desc">Витринный режим для демонстрационных компьютеров на полках супермаркетов электроники.</p>
-                        <div class="service-hover-box">
-                            Команда: <b>net stop RetailDemo /y</b><br> Обычному пользователю не требуется никогда.
-                        </div>
+                        <p class="entry__desc">Устаревшая служба отправки и приема факсов через модем.</p>
+                        <div class="entry__code"><strong>net stop Fax /y</strong></div>
                     </div>
 
-                    <!-- Служба 11 -->
-                    <div class="service-card-item card-3d-tilt" data-category="legacy">
-                        <div class="service-card-header">
-                            <span class="service-title">Служба факсов</span>
-                            <span class="service-name-tag">Fax</span>
+                    <div class="entry" data-category="legacy">
+                        <div class="entry__head">
+                            <h3>Windows Insider Service</h3>
+                            <span class="entry__meta">wisvc</span>
                         </div>
-                        <p class="service-desc">Устаревшая служба отправки и приёма факсов по телефонным модемам.</p>
-                        <div class="service-hover-box">
-                            Команда: <b>net stop Fax /y</b><br> Рудимент систем 90-х годов.
-                        </div>
+                        <p class="entry__desc">Служба программы предварительной оценки Windows. Нужна только участникам Insider Preview.</p>
+                        <div class="entry__code"><strong>net stop wisvc /y</strong></div>
                     </div>
 
-                    <!-- Служба 12 -->
-                    <div class="service-card-item card-3d-tilt" data-category="legacy">
-                        <div class="service-card-header">
-                            <span class="service-title">Windows Insider Service</span>
-                            <span class="service-name-tag">wisvc</span>
+                    <div class="entry" data-category="disk">
+                        <div class="entry__head">
+                            <h3>Помощник по совместимости программ</h3>
+                            <span class="entry__meta">PcaSvc</span>
                         </div>
-                        <p class="service-desc">Служба программы предварительной оценки Windows. Нужна только бета-тестерам сборок.</p>
-                        <div class="service-hover-box">
-                            Команда: <b>net stop wisvc /y</b><br> Безопасно для стабильных версий Windows.
-                        </div>
+                        <p class="entry__desc">Отслеживает запуск старых приложений и добавляет проверку при старте exe-файлов.</p>
+                        <div class="entry__code"><strong>net stop PcaSvc /y</strong></div>
                     </div>
 
-                    <!-- Служба 13 -->
-                    <div class="service-card-item card-3d-tilt" data-category="disk">
-                        <div class="service-card-header">
-                            <span class="service-title">Помощник по совместимости программ</span>
-                            <span class="service-name-tag">PcaSvc</span>
+                    <div class="entry" data-category="legacy">
+                        <div class="entry__head">
+                            <h3>Сенсорная клавиатура и рукописный ввод</h3>
+                            <span class="entry__meta">TabletInputService</span>
                         </div>
-                        <p class="service-desc">Анализирует запуск старых программ. В играх создаёт микрозадержку при инициализации exe-файла.</p>
-                        <div class="service-hover-box">
-                            Команда: <b>net stop PcaSvc /y</b><br> Ускоряет холодный старт игровых лаунчеров.
-                        </div>
+                        <p class="entry__desc">Служба экранной клавиатуры для планшетов и ноутбуков с сенсорным экраном.</p>
+                        <div class="entry__code"><strong>net stop TabletInputService /y</strong></div>
                     </div>
 
-                    <!-- Служба 14 -->
-                    <div class="service-card-item card-3d-tilt" data-category="legacy">
-                        <div class="service-card-header">
-                            <span class="service-title">Сенсорная клавиатура и рукописный ввод</span>
-                            <span class="service-name-tag">TabletInputService</span>
+                    <div class="entry" data-category="xbox">
+                        <div class="entry__head">
+                            <h3>Сетевая служба сохранений Xbox</h3>
+                            <span class="entry__meta">XblGameSave</span>
                         </div>
-                        <p class="service-desc">Сервис экранной клавиатуры для сенсорных ноутбуков и планшетов 2-в-1.</p>
-                        <div class="service-hover-box">
-                            Команда: <b>net stop TabletInputService /y</b><br> Не требуется на обычных десктопных ПК.
-                        </div>
+                        <p class="entry__desc">Синхронизация сохранений Game Pass. Можно отключать, если вы играете через Steam или другие лаунчеры.</p>
+                        <div class="entry__code"><strong>net stop XblGameSave /y</strong></div>
                     </div>
 
-                    <!-- Служба 15 -->
-                    <div class="service-card-item card-3d-tilt" data-category="xbox">
-                        <div class="service-card-header">
-                            <span class="service-title">Сетевая служба сохранений Xbox</span>
-                            <span class="service-name-tag">XblGameSave</span>
+                    <div class="entry" data-category="xbox">
+                        <div class="entry__head">
+                            <h3>Сетевая служба Xbox Live</h3>
+                            <span class="entry__meta">XboxNetApiSvc</span>
                         </div>
-                        <p class="service-desc">Синхронизация сохранений Game Pass. Безопасно отключать, если играете в Steam / Epic Games / Battle.net.</p>
-                        <div class="service-hover-box">
-                            Команда: <b>net stop XblGameSave /y</b><br> Освобождает сетевые потоки.
-                        </div>
+                        <p class="entry__desc">Аутентификация сетевых функций приложения Xbox.</p>
+                        <div class="entry__code"><strong>net stop XboxNetApiSvc /y</strong></div>
                     </div>
 
-                    <!-- Служба 16 -->
-                    <div class="service-card-item card-3d-tilt" data-category="xbox">
-                        <div class="service-card-header">
-                            <span class="service-title">Сетевая служба Xbox Live</span>
-                            <span class="service-name-tag">XboxNetApiSvc</span>
+                    <div class="entry" data-category="xbox">
+                        <div class="entry__head">
+                            <h3>Управление аксессуарами Xbox</h3>
+                            <span class="entry__meta">XboxGipSvc</span>
                         </div>
-                        <p class="service-desc">Аутентификация мультиплеера в приложении Xbox. Отключается для Steam-гейминга.</p>
-                        <div class="service-hover-box">
-                            Команда: <b>net stop XboxNetApiSvc /y</b><br> Экономит ОЗУ.
-                        </div>
+                        <p class="entry__desc">Служебное обновление прошивок геймпадов Xbox по кабелю.</p>
+                        <div class="entry__code"><strong>net stop XboxGipSvc /y</strong></div>
                     </div>
 
-                    <!-- Служба 17 -->
-                    <div class="service-card-item card-3d-tilt" data-category="xbox">
-                        <div class="service-card-header">
-                            <span class="service-title">Управление аксессуарами Xbox</span>
-                            <span class="service-name-tag">XboxGipSvc</span>
+                    <div class="entry" data-category="legacy">
+                        <div class="entry__head">
+                            <h3>Служба Bluetooth (опционально)</h3>
+                            <span class="entry__meta">bthserv</span>
                         </div>
-                        <p class="service-desc">Обновление прошивок геймпадов Xbox по кабелю. Не требуется при обычной игре.</p>
-                        <div class="service-hover-box">
-                            Команда: <b>net stop XboxGipSvc /y</b>
-                        </div>
-                    </div>
-
-                    <!-- Служба 18 -->
-                    <div class="service-card-item card-3d-tilt" data-category="legacy">
-                        <div class="service-card-header">
-                            <span class="service-title">Служба Bluetooth (Опционально)</span>
-                            <span class="service-name-tag">bthserv</span>
-                        </div>
-                        <p class="service-desc">Фоновый стек Bluetooth. Отключается ТОЛЬКО если вы играете на проводной клавиатуре и мыши без беспроводных наушников.</p>
-                        <div class="service-hover-box">
-                            Команда: <b>net stop bthserv /y</b><br> Опциональный твик для киберспорта.
-                        </div>
+                        <p class="entry__desc">Стек Bluetooth. Стоит останавливать только если вся периферия и звук подключены по проводу.</p>
+                        <div class="entry__code"><strong>net stop bthserv /y</strong></div>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- ПОДВАЛ -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-top">
-                <a href="index.html" class="logo">
-                    <span class="logo-icon">⚡</span>
-                    <span>WinOptimizer</span>
-                </a>
-                <nav class="footer-nav">
-                    <a href="tweaks.html">Твики (26)</a>
-                    <a href="services.html">Службы (18)</a>
-                    <a href="benchmarks.html">Тесты FPS</a>
+            <div class="footer__top">
+                <a href="index.html" class="logo">WinOptimizer</a>
+                <nav class="footer__nav">
+                    <a href="tweaks.html">Твики</a>
+                    <a href="services.html">Службы</a>
+                    <a href="benchmarks.html">Тесты</a>
                     <a href="guides.html">Гайды</a>
                     <a href="download.html">Скачать</a>
+                    <a href="https://github.com/f1ndeer/optimization" target="_blank" rel="noopener">GitHub</a>
                 </nav>
             </div>
-            <div class="footer-bottom">
-                <span>© <span id="year"></span> WinOptimizer. Службы останавливаются только на сеанс.</span>
-                <span>Никаких вечных блокировок — после ребута всё возвращается.</span>
+            <div class="footer__bottom">
+                <span>WinOptimizer, <span id="year"></span>. MIT License.</span>
+                <span>Windows 10 / 11 x64</span>
             </div>
         </div>
     </footer>
 
-    <script src="js/three-scene.js"></script>
     <script src="js/main.js"></script>
 </body>
-
 </html>

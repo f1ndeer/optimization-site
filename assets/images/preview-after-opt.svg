@@ -94,6 +94,6 @@
 
     <!-- Bottom summary status -->
     <rect x="28" y="325" width="1042" height="38" rx="6" fill="#0d2417" />
-    <text x="44" y="349" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="12">✔ РЕЗУЛЬТАТ: Плавность 240/360 Гц монитора раскрыта на 100% · Чистый киберспортивный отклик 1:1</text>
+    <text x="44" y="349" fill="#00e676" font-family="'JetBrains Mono', monospace" font-size="12">РЕЗУЛЬТАТ: Ровное время кадра без фоновых скачков · Стабильный 1% Low</text>
   </g>
 </svg>

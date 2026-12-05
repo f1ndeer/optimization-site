@@ -1,465 +1,322 @@
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>База 26 Твиков Реестра — WinOptimizer</title>
-    <meta name="description" content="Полная база 26 системных и игровых твиков реестра: точные параметры HKLM/HKCU, влияние на задержку и безопасность.">
-    <meta name="theme-color" content="#000000">
+    <title>26 твиков реестра — WinOptimizer</title>
+    <meta name="description" content="Список всех 26 параметров реестра и системных команд в WinOptimizer с точными путями HKLM/HKCU и исходными значениями.">
+    <meta name="theme-color" content="#0a0b0d">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/variables.css">
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/animations.css">
-    <link rel="stylesheet" href="css/layout.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/sections.css">
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-    <div id="webgl-canvas-container"></div>
-    <div class="bg-grid-lines" aria-hidden="true"></div>
-
-    <!-- ШАПКА -->
-    <header class="header" id="header">
+    <header class="header">
         <div class="container header__inner">
-            <a href="index.html" class="logo">
-                <span class="logo-icon">⚡</span>
-                <span>WinOptimizer</span>
-            </a>
+            <a href="index.html" class="logo">WinOptimizer</a>
 
             <nav class="nav" id="nav">
-                <a href="tweaks.html" class="nav__link" style="color: #fff;">Твики (26)</a>
-                <a href="services.html" class="nav__link">Службы (18)</a>
-                <a href="benchmarks.html" class="nav__link">Тесты & FPS</a>
-                <a href="guides.html" class="nav__link">Гайды (15)</a>
+                <a href="tweaks.html" class="nav__link is-active">Твики</a>
+                <a href="services.html" class="nav__link">Службы</a>
+                <a href="benchmarks.html" class="nav__link">Тесты</a>
+                <a href="guides.html" class="nav__link">Гайды</a>
                 <a href="download.html" class="nav__link">Скачать</a>
             </nav>
 
-            <a href="download.html" class="btn btn--small btn--white">Скачать v2.0</a>
-
-            <button class="burger" id="burger" aria-label="Меню">
+            <button class="burger" id="burger" aria-label="Меню" type="button">
                 <span></span><span></span>
             </button>
         </div>
     </header>
 
-    <main class="perspective-stage" style="padding-top: calc(var(--header-h) + 40px);">
+    <main>
+        <section class="page-intro">
+            <div class="container">
+                <span class="kicker">Реестр и системные команды · 26 пунктов</span>
+                <h1>Параметры реестра</h1>
+                <p class="lead">
+                    Полный список изменений, которые умеет применять WinOptimizer. Для каждого пункта указан точный путь в реестре или команда — при желании всё можно проверить и применить вручную.
+                </p>
+            </div>
+        </section>
+
         <section class="section">
             <div class="container">
-                <div class="section-head fly-in-left">
-                    <span class="badge-tag">РЕЕСТР И ПАРАМЕТРЫ</span>
-                    <h1 class="section-title">Каталог 26 Системных Твиков</h1>
-                    <p class="section-text">
-                        Полная база проверенных параметров реестра Windows 10 & 11. Наведите мышь на любую карточку для отображения точного пути ключа реестра и сравнения «Было ➔ Стало».
-                    </p>
+                <div class="toolbar">
+                    <div class="filter-tabs">
+                        <button class="catalog-filter-btn is-active" data-cat="all" type="button">Все (26)</button>
+                        <button class="catalog-filter-btn" data-cat="games" type="button">Игры (9)</button>
+                        <button class="catalog-filter-btn" data-cat="network" type="button">Сеть (3)</button>
+                        <button class="catalog-filter-btn" data-cat="system" type="button">Система (5)</button>
+                        <button class="catalog-filter-btn" data-cat="privacy" type="button">Приватность (5)</button>
+                        <button class="catalog-filter-btn" data-cat="ui" type="button">Интерфейс (4)</button>
+                    </div>
+
+                    <input class="search-input" type="text" id="catalog-search-input" placeholder="Поиск по названию или ключу">
                 </div>
 
-                <!-- Интерактивный баннер твиков с зумом -->
-                <div class="img-zoom-hover fly-in-depth" data-lightbox="assets/images/preview-tweaks.svg" data-title="Матрица 26 системных твиков реестра" style="margin-bottom: 32px; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--border-strong); box-shadow: 0 16px 40px rgba(0,0,0,0.6);">
-                    <img src="assets/images/preview-tweaks.svg" alt="Матрица 26 системных твиков">
-                    <div class="img-zoom-badge">🔍 Нажмите для полноэкранного просмотра матрицы</div>
-                </div>
-
-                <!-- Панель фильтрации и поиска -->
-                <div class="catalog-toolbar fly-in-left">
-                    <div class="catalog-filter-group">
-                        <button class="catalog-filter-btn is-active" data-cat="all">Все твики (26)</button>
-                        <button class="catalog-filter-btn" data-cat="games">Игры & FPS (9)</button>
-                        <button class="catalog-filter-btn" data-cat="network">Сеть & Пинг (3)</button>
-                        <button class="catalog-filter-btn" data-cat="system">Система & SSD (5)</button>
-                        <button class="catalog-filter-btn" data-cat="privacy">Приватность (5)</button>
-                        <button class="catalog-filter-btn" data-cat="ui">Интерфейс (4)</button>
+                <div class="grid-2">
+                    <div class="entry" data-category="games">
+                        <div class="entry__head">
+                            <h3>Xbox GameDVR и AppCapture</h3>
+                            <span class="entry__meta">Игры</span>
+                        </div>
+                        <p class="entry__desc">Отключает фоновую запись экрана Windows и оверлей захвата.</p>
+                        <div class="entry__code">HKCU\System\GameConfigStore<br><strong>GameDVR_Enabled = 0</strong> (по умолчанию: 1)</div>
                     </div>
 
-                    <div class="catalog-search-wrap">
-                        <span class="catalog-search-icon">🔍</span>
-                        <input type="text" id="catalog-search-input" placeholder="Поиск по названию или ключу...">
-                    </div>
-                </div>
-
-                <!-- Сетка твиков -->
-                <div class="tweaks-compact-list stagger-3d-grid">
-                    <!-- ИГРЫ -->
-                    <div class="tweak-card-item card-3d-tilt" data-category="games">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Xbox GameDVR & AppCapture</div>
-                                <div class="tweak-card-desc">Отключает фоновую непрерывную запись экрана Windows.</div>
-                            </div>
-                            <span class="badge-tag">ИГРЫ</span>
+                    <div class="entry" data-category="games">
+                        <div class="entry__head">
+                            <h3>Приоритет MMCSS Gaming</h3>
+                            <span class="entry__meta">Игры</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKCU\System\GameConfigStore</b><br> Значение: <b>GameDVR_Enabled = 0</b> (Исходное: 1)
-                        </div>
+                        <p class="entry__desc">Выделяет максимальный приоритет GPU (8) и потоков (6) для игровых задач.</p>
+                        <div class="entry__code">HKLM\...\Multimedia\SystemProfile\Tasks\Games<br><strong>SystemResponsiveness = 0; GPU Priority = 8</strong></div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="games">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Приоритет MMCSS Gaming</div>
-                                <div class="tweak-card-desc">Максимальный приоритет GPU (8) и высокий приоритет потоков (6).</div>
-                            </div>
-                            <span class="badge-tag">ИГРЫ</span>
+                    <div class="entry" data-category="games">
+                        <div class="entry__head">
+                            <h3>Win32PrioritySeparation</h3>
+                            <span class="entry__meta">Игры</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKLM\...\Multimedia\SystemProfile\Tasks\Games</b><br> Значение: <b>SystemResponsiveness = 0; GPU Priority = 8</b>
-                        </div>
+                        <p class="entry__desc">Приоритет кванта процессорного времени для активного окна.</p>
+                        <div class="entry__code">HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl<br><strong>Win32PrioritySeparation = 0x26</strong> (по умолчанию: 2)</div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="games">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Win32PrioritySeparation</div>
-                                <div class="tweak-card-desc">Приоритет кванта процессорного времени для активного окна (игры).</div>
-                            </div>
-                            <span class="badge-tag">ИГРЫ</span>
+                    <div class="entry" data-category="games">
+                        <div class="entry__head">
+                            <h3>Отключение Power Throttling</h3>
+                            <span class="entry__meta">Игры · ребут</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl</b><br> Значение: <b>Win32PrioritySeparation = 0x26</b> (Было: 2)
-                        </div>
+                        <p class="entry__desc">Запрещает Windows снижать частоты процессора для фоновых и игровых процессов.</p>
+                        <div class="entry__code">HKLM\...\Control\Power\PowerThrottling<br><strong>PowerThrottlingOff = 1</strong> (по умолчанию: 0)</div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="games">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Отключение Power Throttling</div>
-                                <div class="tweak-card-desc">Запрещает Windows урезать тактовую частоту ЦП для игровых лаунчеров.</div>
-                            </div>
-                            <span class="badge-tag">РЕБУТ</span>
+                    <div class="entry" data-category="games">
+                        <div class="entry__head">
+                            <h3>Оптимизация полноэкранного режима (FSO)</h3>
+                            <span class="entry__meta">Игры</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKLM\...\Control\Power\PowerThrottling</b><br> Значение: <b>PowerThrottlingOff = 1</b> (Было: 0)
-                        </div>
+                        <p class="entry__desc">Снижает задержку вывода в режиме окна без рамки.</p>
+                        <div class="entry__code">HKCU\System\GameConfigStore<br><strong>GameDVR_FSEBehavior = 2; GameDVR_HonorUserFSEBehaviorMode = 1</strong></div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="games">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Оптимизация оконного режима (FSO)</div>
-                                <div class="tweak-card-desc">Снижает инпут-лаг в режиме «Окно без рамки» до уровня Exclusive Fullscreen.</div>
-                            </div>
-                            <span class="badge-tag">ИГРЫ</span>
+                    <div class="entry" data-category="games">
+                        <div class="entry__head">
+                            <h3>Аппаратное планирование GPU (HAGS)</h3>
+                            <span class="entry__meta">Игры · ребут</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKCU\System\GameConfigStore</b><br> Значение: <b>GameDVR_FSEBehavior = 2; GameDVR_HonorUserFSEBehaviorMode = 1</b>
-                        </div>
+                        <p class="entry__desc">Передает управление очередью видеопамяти напрямую видеокарте. Требуется для генерации кадров DLSS 3.</p>
+                        <div class="entry__code">HKLM\...\GraphicsDrivers<br><strong>HwSchMode = 2</strong></div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="games">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Аппаратное планирование GPU (HAGS)</div>
-                                <div class="tweak-card-desc">Видеокарта напрямую управляет VRAM. Требуется для генерации кадров DLSS 3.</div>
-                            </div>
-                            <span class="badge-tag">РЕБУТ</span>
+                    <div class="entry" data-category="games">
+                        <div class="entry__head">
+                            <h3>Отключение акселерации мыши</h3>
+                            <span class="entry__meta">Игры</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKLM\...\GraphicsDrivers</b><br> Значение: <b>HwSchMode = 2</b>
-                        </div>
+                        <p class="entry__desc">Убирает нелинейное ускорение курсора для предсказуемого движения 1:1.</p>
+                        <div class="entry__code">HKCU\Control Panel\Mouse<br><strong>MouseSpeed = 0; MouseThreshold1 = 0</strong></div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="games">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Линейный отклик мыши 1:1</div>
-                                <div class="tweak-card-desc">Отключение акселерации мыши для строго линейного аима в шутерах.</div>
-                            </div>
-                            <span class="badge-tag">ШУТЕРЫ</span>
+                    <div class="entry" data-category="games">
+                        <div class="entry__head">
+                            <h3>Отклик клавиатуры</h3>
+                            <span class="entry__meta">Игры</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKCU\Control Panel\Mouse</b><br> Значение: <b>MouseSpeed = 0; MouseThreshold1 = 0</b>
-                        </div>
+                        <p class="entry__desc">Уменьшает задержку перед повтором нажатий и ускоряет частоту повтора.</p>
+                        <div class="entry__code">HKCU\Control Panel\Keyboard<br><strong>KeyboardDelay = 0; KeyboardSpeed = 31</strong></div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="games">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Быстрый отклик клавиатуры</div>
-                                <div class="tweak-card-desc">Минимальная задержка перед автоповтором клавиш (KeyboardDelay = 0).</div>
-                            </div>
-                            <span class="badge-tag">ИГРЫ</span>
+                    <div class="entry" data-category="games">
+                        <div class="entry__head">
+                            <h3>Отключение залипания клавиш (StickyKeys)</h3>
+                            <span class="entry__meta">Игры</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKCU\Control Panel\Keyboard</b><br> Значение: <b>KeyboardDelay = 0; KeyboardSpeed = 31</b>
-                        </div>
+                        <p class="entry__desc">Убирает системное окно при пятикратном нажатии Shift.</p>
+                        <div class="entry__code">HKCU\Control Panel\Accessibility\StickyKeys<br><strong>Flags = 506</strong></div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="games">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Блокировка залипания клавиш (StickyKeys)</div>
-                                <div class="tweak-card-desc">Больше никаких случайных сворачиваний игры по пятикратному нажатию Shift.</div>
-                            </div>
-                            <span class="badge-tag">ИГРЫ</span>
+                    <div class="entry" data-category="network">
+                        <div class="entry__head">
+                            <h3>Снятие сетевого троттлинга</h3>
+                            <span class="entry__meta">Сеть</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKCU\Control Panel\Accessibility\StickyKeys</b><br> Значение: <b>Flags = 506</b>
-                        </div>
+                        <p class="entry__desc">Убирает ограничение Windows на обработку не-мультимедийного сетевого трафика.</p>
+                        <div class="entry__code">HKLM\...\Multimedia\SystemProfile<br><strong>NetworkThrottlingIndex = 0xFFFFFFFF</strong> (по умолчанию: 10)</div>
                     </div>
 
-                    <!-- СЕТЬ -->
-                    <div class="tweak-card-item card-3d-tilt" data-category="network">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Снятие сетевого троттлинга</div>
-                                <div class="tweak-card-desc">Снимает искусственный лимит обработки сетевых пакетов Windows.</div>
-                            </div>
-                            <span class="badge-tag">СЕТЬ</span>
+                    <div class="entry" data-category="network">
+                        <div class="entry__head">
+                            <h3>Алгоритм Нейгла (TCPNoDelay)</h3>
+                            <span class="entry__meta">Сеть · ребут</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKLM\...\Multimedia\SystemProfile</b><br> Значение: <b>NetworkThrottlingIndex = 0xFFFFFFFF</b> (Было: 10)
-                        </div>
+                        <p class="entry__desc">Отправляет мелкие TCP-пакеты сразу без накопления в буфере.</p>
+                        <div class="entry__code">HKLM\Services\Tcpip\Parameters\Interfaces<br><strong>TcpAckFrequency = 1; TCPNoDelay = 1</strong></div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="network">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Алгоритм Нейгла (TCPNoDelay)</div>
-                                <div class="tweak-card-desc">Пакеты TCP уходят мгновенно без буферизации, снижая задержку в онлайн-играх.</div>
-                            </div>
-                            <span class="badge-tag">СЕТЬ</span>
+                    <div class="entry" data-category="network">
+                        <div class="entry__head">
+                            <h3>Приоритет локального DNS</h3>
+                            <span class="entry__meta">Сеть</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKLM\Services\Tcpip\Parameters\Interfaces</b><br> Значение: <b>TcpAckFrequency = 1; TCPNoDelay = 1</b>
-                        </div>
+                        <p class="entry__desc">Повышает приоритет системного DNS-резолвера и файла hosts.</p>
+                        <div class="entry__code">HKLM\...\Tcpip\ServiceProvider<br><strong>DnsPriority = 6; HostsPriority = 5</strong></div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="network">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Приоритет локального DNS</div>
-                                <div class="tweak-card-desc">Ускоряет разрешение сетевых адресов и вход на игровые сервера.</div>
-                            </div>
-                            <span class="badge-tag">СЕТЬ</span>
+                    <div class="entry" data-category="system">
+                        <div class="entry__head">
+                            <h3>Схема питания «Высокая производительность»</h3>
+                            <span class="entry__meta">Система</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKLM\...\Tcpip\ServiceProvider</b><br> Значение: <b>DnsPriority = 6; HostsPriority = 5</b>
-                        </div>
+                        <p class="entry__desc">Отключает парковку ядер и сброс частот при питании от сети.</p>
+                        <div class="entry__code"><strong>powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c</strong><br>CPMINCORES = 100; PROCTHROTTLEMIN = 100</div>
                     </div>
 
-                    <!-- СИСТЕМА -->
-                    <div class="tweak-card-item card-3d-tilt" data-category="system">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Схема «Максимальная производительность»</div>
-                                <div class="tweak-card-desc">Запрещает парковку ядер процессора и сброс частоты при питании от сети.</div>
-                            </div>
-                            <span class="badge-tag">СИСТЕМА</span>
+                    <div class="entry" data-category="system">
+                        <div class="entry__head">
+                            <h3>Задержка автозагрузки</h3>
+                            <span class="entry__meta">Система</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Команда: <b>powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c</b><br> Параметры: <b>CPMINCORES = 100; PROCTHROTTLEMIN = 100</b>
-                        </div>
+                        <p class="entry__desc">Убирает 10-секундную паузу Windows перед запуском программ при входе в систему.</p>
+                        <div class="entry__code">HKCU\...\Explorer\Serialize<br><strong>StartupDelayInMSec = 0</strong></div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="system">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Отключение задержки автозагрузки</div>
-                                <div class="tweak-card-desc">Убирает 10-секундную системную паузу перед запуском программ при входе в Windows.</div>
-                            </div>
-                            <span class="badge-tag">СИСТЕМА</span>
+                    <div class="entry" data-category="system">
+                        <div class="entry__head">
+                            <h3>Метки последнего доступа NTFS</h3>
+                            <span class="entry__meta">Система · ребут</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKCU\...\Explorer\Serialize</b><br> Значение: <b>StartupDelayInMSec = 0</b>
-                        </div>
+                        <p class="entry__desc">Отключает запись времени последнего чтения файла, сокращая лишние обращения к SSD.</p>
+                        <div class="entry__code">HKLM\SYSTEM\CurrentControlSet\Control\FileSystem<br><strong>NtfsDisableLastAccessUpdate = 0x80000001</strong></div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="system">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Отключение меток доступа NTFS</div>
-                                <div class="tweak-card-desc">Windows не записывает метку времени при каждом чтении файла, снижая износ SSD.</div>
-                            </div>
-                            <span class="badge-tag">РЕБУТ</span>
+                    <div class="entry" data-category="system">
+                        <div class="entry__head">
+                            <h3>Таймаут завершения служб</h3>
+                            <span class="entry__meta">Система</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKLM\SYSTEM\CurrentControlSet\Control\FileSystem</b><br> Значение: <b>NtfsDisableLastAccessUpdate = 0x80000001</b>
-                        </div>
+                        <p class="entry__desc">Сокращает ожидание зависших служб при выключении ПК с 5000 мс до 2000 мс.</p>
+                        <div class="entry__code">HKLM\SYSTEM\CurrentControlSet\Control<br><strong>WaitToKillServiceTimeout = 2000</strong></div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="system">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Ускоренное выключение ПК</div>
-                                <div class="tweak-card-desc">Сокращает ожидание завершения зависших служб с 5000 мс до 2000 мс.</div>
-                            </div>
-                            <span class="badge-tag">СИСТЕМА</span>
+                    <div class="entry" data-category="system">
+                        <div class="entry__head">
+                            <h3>Отключение гибернации (hiberfil.sys)</h3>
+                            <span class="entry__meta">Система</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKLM\SYSTEM\CurrentControlSet\Control</b><br> Значение: <b>WaitToKillServiceTimeout = 2000</b>
-                        </div>
+                        <p class="entry__desc">Удаляет файл гибернации, освобождая на системном диске объем, сопоставимый с объемом ОЗУ.</p>
+                        <div class="entry__code"><strong>powercfg -h off</strong></div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="system">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Отключение файла гибернации (hiberfil.sys)</div>
-                                <div class="tweak-card-desc">Освобождает от 4 до 16+ ГБ свободного пространства на системном SSD.</div>
-                            </div>
-                            <span class="badge-tag">ДИСК</span>
+                    <div class="entry" data-category="privacy">
+                        <div class="entry__head">
+                            <h3>Ограничение телеметрии</h3>
+                            <span class="entry__meta">Приватность</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Команда: <b>powercfg -h off</b><br> Освобождает размер равный объёму вашей ОЗУ.
-                        </div>
+                        <p class="entry__desc">Снижает объем диагностических данных, отправляемых в фоне на серверы Microsoft.</p>
+                        <div class="entry__code">HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection<br><strong>AllowTelemetry = 0</strong></div>
                     </div>
 
-                    <!-- ПРИВАТНОСТЬ -->
-                    <div class="tweak-card-item card-3d-tilt" data-category="privacy">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Ограничение телеметрии DiagTrack</div>
-                                <div class="tweak-card-desc">Блокирует отправку отчётов и диагностических пакетов Microsoft в фоне.</div>
-                            </div>
-                            <span class="badge-tag">ПРИВАТ</span>
+                    <div class="entry" data-category="privacy">
+                        <div class="entry__head">
+                            <h3>Отключение рекламного ID</h3>
+                            <span class="entry__meta">Приватность</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection</b><br> Значение: <b>AllowTelemetry = 0</b>
-                        </div>
+                        <p class="entry__desc">Запрещает приложениям использовать системный идентификатор для персонализации рекламы.</p>
+                        <div class="entry__code">HKCU\...\AdvertisingInfo<br><strong>Enabled = 0</strong></div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="privacy">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Отключение рекламного ID</div>
-                                <div class="tweak-card-desc">Запрещает Windows профилировать вас для таргетированной рекламы.</div>
-                            </div>
-                            <span class="badge-tag">ПРИВАТ</span>
+                    <div class="entry" data-category="privacy">
+                        <div class="entry__head">
+                            <h3>Отключение рекомендаций и тихих установок</h3>
+                            <span class="entry__meta">Приватность</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKCU\...\AdvertisingInfo</b><br> Значение: <b>Enabled = 0</b>
-                        </div>
+                        <p class="entry__desc">Убирает советы в меню «Пуск» и автоматическую подгрузку рекламных UWP-приложений.</p>
+                        <div class="entry__code">HKCU\...\ContentDeliveryManager<br><strong>SilentInstalledAppsEnabled = 0; SystemPaneSuggestionsEnabled = 0</strong></div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="privacy">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Отключение рекламы и советов в Пуске</div>
-                                <div class="tweak-card-desc">Убирает тихую установку сторонних приложений (Candy Crush и т.п.).</div>
-                            </div>
-                            <span class="badge-tag">ПРИВАТ</span>
+                    <div class="entry" data-category="privacy">
+                        <div class="entry__head">
+                            <h3>Отключение поиска Bing в меню «Пуск»</h3>
+                            <span class="entry__meta">Приватность</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKCU\...\ContentDeliveryManager</b><br> Значение: <b>SilentInstalledAppsEnabled = 0; SystemPaneSuggestionsEnabled = 0</b>
-                        </div>
+                        <p class="entry__desc">Оставляет в поиске только локальные файлы и программы без сетевых запросов.</p>
+                        <div class="entry__code">HKCU\Software\Microsoft\Windows\CurrentVersion\Search<br><strong>BingSearchEnabled = 0</strong></div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="privacy">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Отключение поиска Bing в Пуске</div>
-                                <div class="tweak-card-desc">Поиск по меню «Пуск» работает локально без сетевых задержек веб-запросов.</div>
-                            </div>
-                            <span class="badge-tag">ПРИВАТ</span>
+                    <div class="entry" data-category="privacy">
+                        <div class="entry__head">
+                            <h3>Запрет фоновой работы UWP-приложений</h3>
+                            <span class="entry__meta">Приватность</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKCU\Software\Microsoft\Windows\CurrentVersion\Search</b><br> Значение: <b>BingSearchEnabled = 0</b>
-                        </div>
+                        <p class="entry__desc">Не дает приложениям Microsoft Store оставаться активными в фоне после закрытия.</p>
+                        <div class="entry__code">HKCU\...\BackgroundAccessApplications<br><strong>GlobalUserDisabled = 1</strong></div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="privacy">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Запрет фоновой работы UWP-приложений</div>
-                                <div class="tweak-card-desc">Приложения Store не висят в фоновых потоках без вашего ведома.</div>
-                            </div>
-                            <span class="badge-tag">ПРИВАТ</span>
+                    <div class="entry" data-category="ui">
+                        <div class="entry__head">
+                            <h3>Задержка контекстных меню</h3>
+                            <span class="entry__meta">Интерфейс</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKCU\...\BackgroundAccessApplications</b><br> Значение: <b>GlobalUserDisabled = 1</b>
-                        </div>
+                        <p class="entry__desc">Убирает стандартную задержку раскрытия меню с 400 мс до 0 мс.</p>
+                        <div class="entry__code">HKCU\Control Panel\Desktop<br><strong>MenuShowDelay = 0</strong> (по умолчанию: 400)</div>
                     </div>
 
-                    <!-- ИНТЕРФЕЙС -->
-                    <div class="tweak-card-item card-3d-tilt" data-category="ui">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Мгновенный отклик меню (MenuShowDelay)</div>
-                                <div class="tweak-card-desc">Уменьшает задержку раскрытия контекстных меню с 400 мс до 0 мс.</div>
-                            </div>
-                            <span class="badge-tag">UI</span>
+                    <div class="entry" data-category="ui">
+                        <div class="entry__head">
+                            <h3>Отключение эффектов прозрачности</h3>
+                            <span class="entry__meta">Интерфейс</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKCU\Control Panel\Desktop</b><br> Значение: <b>MenuShowDelay = 0</b> (Было: 400)
-                        </div>
+                        <p class="entry__desc">Снижает нагрузку на композитор окон DWM и экономит видеопамять.</p>
+                        <div class="entry__code">HKCU\...\Themes\Personalize<br><strong>EnableTransparency = 0</strong> (по умолчанию: 1)</div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="ui">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Отключение эффектов прозрачности</div>
-                                <div class="tweak-card-desc">Снижает нагрузку на процесс DWM и освобождает видеопамять VRAM.</div>
-                            </div>
-                            <span class="badge-tag">UI</span>
+                    <div class="entry" data-category="ui">
+                        <div class="entry__head">
+                            <h3>Отключение анимации сворачивания окон</h3>
+                            <span class="entry__meta">Интерфейс · ребут</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKCU\...\Themes\Personalize</b><br> Значение: <b>EnableTransparency = 0</b> (Было: 1)
-                        </div>
+                        <p class="entry__desc">Окна сворачиваются и разворачиваются без плавной задержки.</p>
+                        <div class="entry__code">HKCU\Control Panel\Desktop\WindowMetrics<br><strong>MinAnimate = 0</strong></div>
                     </div>
 
-                    <div class="tweak-card-item card-3d-tilt" data-category="ui">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Мгновенные анимации окон</div>
-                                <div class="tweak-card-desc">Окна сворачиваются и разворачиваются без задержек анимации.</div>
-                            </div>
-                            <span class="badge-tag">РЕБУТ</span>
+                    <div class="entry" data-category="ui">
+                        <div class="entry__head">
+                            <h3>Сплошной черный фон рабочего стола</h3>
+                            <span class="entry__meta">Интерфейс</span>
                         </div>
-                        <div class="tweak-card-secret">
-                            Путь: <b>HKCU\Control Panel\Desktop\WindowMetrics</b><br> Значение: <b>MinAnimate = 0</b>
-                        </div>
-                    </div>
-
-                    <div class="tweak-card-item card-3d-tilt" data-category="ui">
-                        <div class="tweak-card-head">
-                            <div>
-                                <div class="tweak-card-name">Обои OLED Pure Black</div>
-                                <div class="tweak-card-desc">Чистый чёрный цвет без отрисовки тяжелых графических картинок.</div>
-                            </div>
-                            <span class="badge-tag">UI</span>
-                        </div>
-                        <div class="tweak-card-secret">
-                            WinAPI: <b>SystemParametersInfoW (SPI_SETDESKWALLPAPER)</b><br> Исходный путь к обоям сохраняется в backup/state.json
-                        </div>
+                        <p class="entry__desc">Устанавливает черный фон через WinAPI и сохраняет исходные обои для отката.</p>
+                        <div class="entry__code"><strong>SystemParametersInfoW (SPI_SETDESKWALLPAPER)</strong><br>Копия исходного файла сохраняется в backup/state.json</div>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- ПОДВАЛ -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-top">
-                <a href="index.html" class="logo">
-                    <span class="logo-icon">⚡</span>
-                    <span>WinOptimizer</span>
-                </a>
-                <nav class="footer-nav">
-                    <a href="tweaks.html">Твики (26)</a>
-                    <a href="services.html">Службы (18)</a>
-                    <a href="benchmarks.html">Тесты FPS</a>
+            <div class="footer__top">
+                <a href="index.html" class="logo">WinOptimizer</a>
+                <nav class="footer__nav">
+                    <a href="tweaks.html">Твики</a>
+                    <a href="services.html">Службы</a>
+                    <a href="benchmarks.html">Тесты</a>
                     <a href="guides.html">Гайды</a>
                     <a href="download.html">Скачать</a>
+                    <a href="https://github.com/f1ndeer/optimization" target="_blank" rel="noopener">GitHub</a>
                 </nav>
             </div>
-            <div class="footer-bottom">
-                <span>© <span id="year"></span> WinOptimizer. Все 26 твиков полностью обратимы.</span>
-                <span>Создавайте точку восстановления перед первой оптимизацией.</span>
+            <div class="footer__bottom">
+                <span>WinOptimizer, <span id="year"></span>. MIT License.</span>
+                <span>Windows 10 / 11 x64</span>
             </div>
         </div>
     </footer>
 
-    <script src="js/three-scene.js"></script>
     <script src="js/main.js"></script>
 </body>
-
 </html>

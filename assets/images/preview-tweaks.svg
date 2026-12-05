@@ -32,7 +32,7 @@
       <rect width="520" height="105" rx="8" fill="#11141f" stroke="#1f2538" stroke-width="1" />
       <text x="20" y="32" fill="#ffffff" font-family="'Inter', sans-serif" font-size="14" font-weight="700">MMCSS Multimedia Scheduler</text>
       <text x="20" y="54" fill="#8892a6" font-family="'JetBrains Mono', monospace" font-size="11">SystemResponsiveness = 0 · GPU Priority = 8 (MAX)</text>
-      <text x="20" y="82" fill="#00e676" font-family="'Inter', sans-serif" font-size="11">● Активен · Приоритет игрового процесса над фоном</text>
+      <text x="20" y="82" fill="#00e676" font-family="'Inter', sans-serif" font-size="11">Активен · Приоритет игрового процесса над фоном</text>
       <!-- Toggle ON -->
       <rect x="440" y="35" width="56" height="28" rx="14" fill="#00e676" />
       <circle cx="478" cy="49" r="11" fill="#000000" />
@@ -43,7 +43,7 @@
       <rect width="520" height="105" rx="8" fill="#11141f" stroke="#1f2538" stroke-width="1" />
       <text x="20" y="32" fill="#ffffff" font-family="'Inter', sans-serif" font-size="14" font-weight="700">TCPNoDelay &amp; QoS Unthrottling</text>
       <text x="20" y="54" fill="#8892a6" font-family="'JetBrains Mono', monospace" font-size="11">NetworkThrottlingIndex = 0xFFFFFFFF · TcpAckFrequency = 1</text>
-      <text x="20" y="82" fill="#00e676" font-family="'Inter', sans-serif" font-size="11">● Активен · Мгновенный сброс сетевого буфера</text>
+      <text x="20" y="82" fill="#00e676" font-family="'Inter', sans-serif" font-size="11">Активен · Мгновенный сброс сетевого буфера</text>
       <!-- Toggle ON -->
       <rect x="440" y="35" width="56" height="28" rx="14" fill="#00e676" />
       <circle cx="478" cy="49" r="11" fill="#000000" />
@@ -54,7 +54,7 @@
       <rect width="520" height="105" rx="8" fill="#11141f" stroke="#1f2538" stroke-width="1" />
       <text x="20" y="32" fill="#ffffff" font-family="'Inter', sans-serif" font-size="14" font-weight="700">Xbox GameDVR Screen Recording</text>
       <text x="20" y="54" fill="#8892a6" font-family="'JetBrains Mono', monospace" font-size="11">GameDVR_Enabled = 0 · AppCaptureEnabled = 0</text>
-      <text x="20" y="82" fill="#00e676" font-family="'Inter', sans-serif" font-size="11">● Отключен · Инпут-лаг мыши ликвидирован</text>
+      <text x="20" y="82" fill="#00e676" font-family="'Inter', sans-serif" font-size="11">Отключен · Инпут-лаг мыши ликвидирован</text>
       <!-- Toggle ON -->
       <rect x="440" y="35" width="56" height="28" rx="14" fill="#00e676" />
       <circle cx="478" cy="49" r="11" fill="#000000" />
@@ -65,7 +65,7 @@
       <rect width="520" height="105" rx="8" fill="#11141f" stroke="#1f2538" stroke-width="1" />
       <text x="20" y="32" fill="#ffffff" font-family="'Inter', sans-serif" font-size="14" font-weight="700">Disable Power Throttling</text>
       <text x="20" y="54" fill="#8892a6" font-family="'JetBrains Mono', monospace" font-size="11">PowerThrottlingOff = 1 · 0% сброса частоты ядер</text>
-      <text x="20" y="82" fill="#00e676" font-family="'Inter', sans-serif" font-size="11">● Активен · Полная тактовая частота ЦП</text>
+      <text x="20" y="82" fill="#00e676" font-family="'Inter', sans-serif" font-size="11">Активен · Полная тактовая частота ЦП</text>
       <!-- Toggle ON -->
       <rect x="440" y="35" width="56" height="28" rx="14" fill="#00e676" />
       <circle cx="478" cy="49" r="11" fill="#000000" />
@@ -76,7 +76,7 @@
       <rect width="520" height="105" rx="8" fill="#11141f" stroke="#1f2538" stroke-width="1" />
       <text x="20" y="32" fill="#ffffff" font-family="'Inter', sans-serif" font-size="14" font-weight="700">OLED Pure Black Desktop Mod</text>
       <text x="20" y="54" fill="#8892a6" font-family="'JetBrains Mono', monospace" font-size="11">DWM Composition = Ultra-Low · 0% VRAM Overhead</text>
-      <text x="20" y="82" fill="#00e676" font-family="'Inter', sans-serif" font-size="11">● Активен · Энергосбережение и чистый контраст</text>
+      <text x="20" y="82" fill="#00e676" font-family="'Inter', sans-serif" font-size="11">Активен · Энергосбережение и чистый контраст</text>
       <!-- Toggle ON -->
       <rect x="440" y="35" width="56" height="28" rx="14" fill="#00e676" />
       <circle cx="478" cy="49" r="11" fill="#000000" />
@@ -87,7 +87,7 @@
       <rect width="520" height="105" rx="8" fill="#11141f" stroke="#1f2538" stroke-width="1" />
       <text x="20" y="32" fill="#ffffff" font-family="'Inter', sans-serif" font-size="14" font-weight="700">Working Set Memory Flush</text>
       <text x="20" y="54" fill="#8892a6" font-family="'JetBrains Mono', monospace" font-size="11">WinAPI EmptyWorkingSet · Автоочистка каждые 15 мин</text>
-      <text x="20" y="82" fill="#00e676" font-family="'Inter', sans-serif" font-size="11">● Активен · 2.4 ГБ физической ОЗУ освобождено</text>
+      <text x="20" y="82" fill="#00e676" font-family="'Inter', sans-serif" font-size="11">Активен · 2.4 ГБ физической ОЗУ освобождено</text>
       <!-- Toggle ON -->
       <rect x="440" y="35" width="56" height="28" rx="14" fill="#00e676" />
       <circle cx="478" cy="49" r="11" fill="#000000" />
