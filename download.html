@@ -217,7 +217,7 @@
                     <span class="badge-tag">ОФИЦИАЛЬНЫЙ РЕЛИЗ 2026</span>
                     <h1 class="section-title">Загрузка WinOptimizer v2.0</h1>
                     <p class="section-text">
-                        Полная свобода от фоновой нагрузки Windows 10 & 11. Без скрытых майнеров, без сторонней телеметрии и рекламы. Прозрачный исходный код на Python с автоматическим резервным копированием реестра и обоев рабочего стола.
+                        Полная свобода от фоновой нагрузки Windows 10 & 11. Без скрытых майнеров, без сторонней телеметрии и рекламы. Нативная сборка на Rust (единый .exe без установки зависимостей) и открытый исходный код с автоматическим резервным копированием реестра и обоев рабочего стола.
                     </p>
                 </div>
 
@@ -235,7 +235,7 @@
                                         WinOptimizer Professional Suite
                                     </h2>
                                     <div style="font-family: var(--font-mono); color: var(--text-dim); font-size: 13px; margin-top: 4px;">
-                                        Сборка: v2.0.0-PROD (64-bit Edition) · ~24.8 МБ
+                                        Сборка: v2.0.0-PROD (64-bit Native Rust) · 3.3 МБ
                                     </div>
                                 </div>
                                 <div style="font-size: 40px;">⚡</div>
@@ -259,10 +259,10 @@
                         </div>
 
                         <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-                            <a href="#" onclick="alert('Для запуска программы в рабочей папке выполните:\npython main.py\n\nИли скомпилируйте единый exe:\npyinstaller --noconsole --onefile main.py'); return false;" class="btn btn--white" style="flex: 1; min-width: 200px; font-size: 15px;">
-                                Скачать WinOptimizer.exe (24.8 МБ)
+                            <a href="https://github.com/f1ndeer/optimization/releases/download/v2.0.0/WinOptimizer.exe" download="WinOptimizer.exe" class="btn btn--white" style="flex: 1; min-width: 200px; font-size: 15px;">
+                                Скачать WinOptimizer.exe (3.3 МБ)
                             </a>
-                            <a href="https://github.com" target="_blank" rel="noopener" class="btn btn--outline" style="min-width: 150px;">
+                            <a href="https://github.com/f1ndeer/optimization" target="_blank" rel="noopener" class="btn btn--outline" style="min-width: 150px;">
                                 Исходный код (GitHub)
                             </a>
                         </div>
@@ -279,8 +279,8 @@
 
                             <div class="hash-card">
                                 <b>SHA-256 CHECKSUM</b>
-                                <span id="sha-hash">9f84a1e3b52d9082c3c4f74a819b4e723011cfae5828e83162b1a5e1cf42a0b8</span>
-                                <button class="copy-hash-btn" data-copy="9f84a1e3b52d9082c3c4f74a819b4e723011cfae5828e83162b1a5e1cf42a0b8">
+                                <span id="sha-hash">483ce59fe37696b6f6f7ffacc176fefaf2ab3622d92a5c3f13b7645124a09d28</span>
+                                <button class="copy-hash-btn" data-copy="483ce59fe37696b6f6f7ffacc176fefaf2ab3622d92a5c3f13b7645124a09d28">
                                     Скопировать SHA-256
                                 </button>
                             </div>
@@ -457,7 +457,7 @@
                             <span class="faq-symbol">+</span>
                         </div>
                         <div class="faq-body">
-                            WinOptimizer — это открытый инструмент на Python. Программа запрашивает права Администратора исключительно для работы со службами Windows и ветками реестра HKEY_LOCAL_MACHINE. Исходный код доступен для публичной ревизии.
+                            WinOptimizer — это инструмент с открытым исходным кодом (Rust / Python). Программа запрашивает права Администратора исключительно для работы со службами Windows и ветками реестра HKEY_LOCAL_MACHINE. Исходный код доступен для публичной ревизии на GitHub.
                         </div>
                     </div>
                 </div>
